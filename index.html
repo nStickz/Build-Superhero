@@ -1714,7 +1714,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
       </div>
       <div class="changelog-subtitle">Fairer rankings when playing with every character</div>
       <ul>
-        <li>Perfect Hero in All now judges each pick against the whole roster, not universe by universe, so strong picks from any universe get full credit.</li>
+        <li>Perfect Hero in All now compares strong picks across the whole roster, not universe by universe, so a great pick from any universe gets full credit.</li>
         <li>Fixed a missing perfect pick in the Anime lists.</li>
         <li>Rules and rank tiers are unchanged.</li>
       </ul>
@@ -4839,10 +4839,11 @@ v28LoadApiImages().catch(()=>{});
   });
   overlay.addEventListener("click",e=>{if(e.target===overlay)phClose();});
   phRenderBoard();
-  /* ALL universe: real cross-universe lists instead of the universes stacked end to end.
-     Merit in a slot = the hero's stat for it, plus a smaller bonus from that hero's own
-     universe list (in its perfect pool, and how high in its hidden order). Pool sizes stay
-     the same, so All is no easier or harder; only who counts as perfect changes. */
+  /* ALL universe: the perfect pools are the owner's All lists (kept exactly as written).
+     Only the hidden quality order is rebuilt: the universes used to be stacked end to end,
+     so every Marvel/DC hero sat above every other universe. Now the order is by merit across
+     the whole roster (the hero's stat for the slot plus a bonus from their own universe's
+     list), perfect picks first. */
   (function phBuildAllLists(){
     const all=PH_EXTRA.All; if(!all || !window.heroes) return;
     const groups=[[PH_MARVEL_NAMES,PH_PERFECT_POOLS,PH_ORDERS],[PH_DC_NAMES,PH_DC_PERFECT_POOLS,PH_DC_ORDERS]];
@@ -4850,7 +4851,6 @@ v28LoadApiImages().catch(()=>{});
     const home={}; groups.forEach(g=>g[0].forEach(n=>{ if(!home[n]) home[n]=g; }));
     const byName={}; heroes.forEach(h=>{ byName[h.name]=h; });
     PH_CATS.forEach(c=>{
-      const size=(all.pools[c]||[]).length;
       const ranked=all.names.map((n,i)=>{
         const h=byName[n], g=home[n];
         let score=h&&h.s?Number(h.s[c])||0:0;
@@ -4861,8 +4861,8 @@ v28LoadApiImages().catch(()=>{});
         }
         return {n,score,i};
       }).sort((a,b)=>b.score-a.score||a.i-b.i);
-      all.orders[c]=ranked.map(x=>x.n);
-      all.pools[c]=all.orders[c].slice(0,size);
+      const pool=new Set(all.pools[c]||[]);
+      all.orders[c]=ranked.filter(x=>pool.has(x.n)).map(x=>x.n).concat(ranked.filter(x=>!pool.has(x.n)).map(x=>x.n));
     });
   })();
   window.PH_CATS = PH_CATS;
