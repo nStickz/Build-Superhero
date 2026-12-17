@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 11.8.1</title>
+<title>Build-A-Superhero 11.9.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -1508,7 +1508,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
 <button type="button" class="mode" data-filter="Comics">COMICS</button>
 <button type="button" class="mode" data-filter="Cartoons">CARTOONS</button>
 <button type="button" class="mode" data-filter="Fantasy">FANTASY</button>
-<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.8.1</span></button>
+<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.9.0</span></button>
   </div>
 </header>
 <div id="perfectHeroLauncher" aria-hidden="true">
@@ -1709,6 +1709,17 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
     </div>
 
     <div class="changelog-entry current"><div class="changelog-entry-head">
+        <div class="changelog-version">V11.9.0</div>
+        <div class="changelog-date">Your custom hero</div>
+      </div>
+      <div class="changelog-subtitle">Your build now has its own hero in the tournament</div>
+      <ul>
+        <li>After Build-A-Hero, the tournament shows a drawn hero made from your 13 picks instead of a logo.</li>
+        <li>Your standout stats choose the look: speedster, tank, mystic, tech, brawler, leader and more. Colors, gear, aura and backdrop follow your build and its power level.</li>
+        <li>Every hero gets a codename. The same build always makes the same hero.</li>
+      </ul>
+    </div>
+    <div class="changelog-entry"><div class="changelog-entry-head">
         <div class="changelog-version">V11.8.1</div>
         <div class="changelog-date">Fixes and polish</div>
       </div>
@@ -3989,24 +4000,204 @@ function roundHighlights(r){
     .slice(0,3);
   return cats.map(x=>`<div class="round-highlight"><b>${x.c}</b><span>${Math.round(x.ours)} vs ${Math.round(x.theirs)} • ${x.delta>=0?"+":""}${Math.round(x.delta)}</span></div>`).join("");
 }
-function customBattleAvatarHtml(){
-  const avg=Math.round(buildOverall());
-  const top=categories.map(c=>({c,v:buildSlotValue(c)})).sort((a,b)=>b.v-a.v).slice(0,2);
-  const letters=top.map(x=>({Strength:"S",Speed:"V",Durability:"D",Combat:"C","Battle IQ":"IQ",Intelligence:"I",Leadership:"L",Stamina:"ST",Powers:"P",Magic:"M",Hax:"HX",Build:"B",Weakness:"R"}[x.c]||"H")).join("/");
-  const tier=avg>=90?"ELITE":avg>=82?"SUPERHUMAN":avg>=72?"POWERED":"ROOKIE";
-  const c1=avg>=90?"#19d3ff":avg>=82?"#7c5cff":"#4d8dff";
-  const c2=avg>=90?"#7c5cff":avg>=82?"#19d3ff":"#273e86";
-  return `<svg class="custom-build-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Custom hero power core">
-    <defs><radialGradient id="cbg" cx="50%" cy="30%"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="#080d1a"/></radialGradient><linearGradient id="ccore" x1="0" x2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="180" height="180" rx="26" fill="url(#cbg)"/>
-    <circle cx="90" cy="78" r="52" fill="none" stroke="${c1}" stroke-opacity=".18" stroke-width="12"/>
-    <circle cx="90" cy="78" r="43" fill="none" stroke="${c1}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 6"/>
-    <path d="M90 35 L111 65 L102 65 L118 91 L90 78 L62 91 L78 65 L69 65 Z" fill="url(#ccore)" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
-    <path d="M54 122 Q90 96 126 122 L142 166 H38Z" fill="#0b1222" stroke="${c1}" stroke-opacity=".65" stroke-width="2"/>
-    <circle cx="90" cy="128" r="18" fill="#0a1020" stroke="${c1}" stroke-width="2"/>
-    <text x="90" y="133" text-anchor="middle" fill="#fff" font-size="${letters.length>3?11:15}" font-weight="900" font-family="Arial,sans-serif">${letters||"HERO"}</text>
-    <text x="90" y="154" text-anchor="middle" fill="#dce7ff" font-size="9" font-weight="900" letter-spacing="1.4" font-family="Arial,sans-serif">${tier} • ${avg}</text>
-  </svg>`;
+// Custom hero portrait for "YOUR BUILD": a drawn hero bust whose look comes from the build.
+// The stats that stand out most (compared with the whole roster) choose the archetype and colors,
+// the next ones add gear (cape, armor, aura...), the build's overall sets the backdrop.
+// Same 13 picks always give the same hero.
+let customHeroSvgN=0;
+function customHeroStatsBase(){
+  if(customHeroStatsBase.cache) return customHeroStatsBase.cache;
+  const out={};
+  categories.forEach(c=>{ out[c]=heroes.map(h=>scoreValue(h,c)).sort((a,b)=>a-b); });
+  return customHeroStatsBase.cache=out;
+}
+function customHeroProfile(b){
+  b=b||board;
+  const heroAt=c=>{const x=b&&b[c];return (x&&x.hero)||x||null;};
+  const val=c=>scoreValue(heroAt(c),c);
+  const avg=Math.round(categories.reduce((n,c)=>n+safeStat(val(c),0),0)/categories.length);
+  let h=2166136261;
+  categories.forEach(c=>{const s=c+":"+((heroAt(c)||{}).name||"");for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}});
+  let st=(h>>>0)||1;
+  const rnd=()=>{st=(Math.imul(st,1664525)+1013904223)>>>0;return st/4294967296;};
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const base=customHeroStatsBase();
+  const STYLE=["Strength","Build","Durability","Stamina","Speed","Combat","Battle IQ","Intelligence","Leadership","Powers","Magic","Hax"];
+  // where this slot's value sits in the roster (0..1), so a rare stat counts as much as a common one
+  const pct=c=>{const v=val(c),arr=base[c];let lo=0,eq=0;for(const x of arr){if(x<v)lo++;else if(x===v)eq++;}return (lo+eq*0.5)/Math.max(1,arr.length);};
+  const z=c=>pct(c);
+  const ranked=STYLE.map(c=>({c,z:pct(c)*(c==="Build"?0.94:1)+rnd()*0.06})).sort((a,b)=>b.z-a.z);
+  const ARCH={
+    Strength:{k:"titan",hue:0,nouns:["Titan","Behemoth","Warlord","Goliath"],em:["hex","chevron","triangle"]},
+    Build:{k:"titan",hue:18,nouns:["Monolith","Goliath","Titan","Leviathan"],em:["hex","triangle"]},
+    Durability:{k:"sentinel",hue:42,nouns:["Bulwark","Aegis","Warden","Bastion"],em:["shield","hex"]},
+    Stamina:{k:"sentinel",hue:150,nouns:["Revenant","Ironclad","Undying","Unbroken"],em:["shield","chevron"]},
+    Speed:{k:"speedster",hue:50,nouns:["Blur","Streak","Comet","Tempest"],em:["bolt"]},
+    Combat:{k:"vigilante",hue:205,nouns:["Ronin","Striker","Reaper","Duelist"],em:["diamond","chevron","triangle"]},
+    "Battle IQ":{k:"vigilante",hue:170,nouns:["Tactician","Strategist","Vanguard","Gambiteer"],em:["diamond","hex"]},
+    Intelligence:{k:"tech",hue:188,nouns:["Cipher","Architect","Vector","Circuit"],em:["hex","ring"]},
+    Leadership:{k:"captain",hue:222,nouns:["Commander","Paragon","Herald","Sovereign"],em:["star","chevron"]},
+    Powers:{k:"energy",hue:24,nouns:["Pulsar","Flare","Surge","Radiant"],em:["sun","bolt"]},
+    Magic:{k:"mystic",hue:276,nouns:["Sorcerer","Oracle","Hexblade","Conjurer"],em:["eye","ring"]},
+    Hax:{k:"anomaly",hue:312,nouns:["Anomaly","Paradox","Glitch","Singularity"],em:["eye","diamond","ring"]}
+  };
+  const main=ranked[0].c, A=ARCH[main];
+  const extras=new Set(ranked.slice(1,3).filter(r=>r.c!==main&&r.z>0.6).map(r=>r.c));
+  const hue=((A.hue+(rnd()-0.5)*34)%360+360)%360;
+  const ADJ=[[15,["Crimson","Ember","Inferno"]],[45,["Blazing","Solar","Molten"]],[70,["Golden","Thunder","Gilded"]],[165,["Jade","Emerald","Toxic"]],[200,["Neon","Quantum","Arc"]],[250,["Azure","Storm","Cobalt"]],[290,["Void","Astral","Umbral"]],[345,["Phantom","Prism","Rift"]],[361,["Crimson","Ember","Inferno"]]];
+  const adj=pick(ADJ.find(x=>hue<x[0])[1]);
+  const name=adj+" "+pick(A.nouns);
+  const tier=avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";
+  const bulkZ=((z("Strength")+z("Build")+z("Durability"))/3-0.5)*2.4;
+  return {avg,tier,name,arch:A.k,main,extras,hue,bulkZ,rnd,pick,em:pick(A.em)};
+}
+function customBattleAvatarHtml(b){
+  const P=customHeroProfile(b);
+  const {hue,rnd,pick,arch,extras}=P;
+  const id="chv"+(++customHeroSvgN);
+  const hs=(s,l,a)=>`hsl(${Math.round(hue)} ${s}% ${l}%${a!=null?" / "+a:""})`;
+  const pri=hs(78,52), priL=hs(100,72), mid=hs(46,30), dark=hs(42,14), deep=hs(50,8);
+  const accH=(hue+(arch==="energy"||arch==="mystic"?0:150))%360;
+  const acc=`hsl(${Math.round(accH)} 95% 64%)`;
+  const ink="#05070d";
+  const skins=["#f3cfb0","#e0aa82","#c08458","#94613f","#62402a"];
+  const skin=pick(skins), hair=pick(["#151515","#3b2414","#6b3d1e","#d8b25a","#e9e3d6","#7a1f1f"]);
+  const W=Math.max(50,Math.min(76,58+P.bulkZ*9));
+  const hw=arch==="titan"?26:23;
+  const cx=90, sy=120, nw=arch==="titan"?15:12;
+  const L=x=>cx-x, R=x=>cx+x;
+  const headPath=(w,t,c)=>`M${L(w)} 66 C${L(w)} ${t+9} ${L(w*0.6)} ${t} ${cx} ${t} C${R(w*0.6)} ${t} ${R(w)} ${t+9} ${R(w)} 66 C${R(w)} 84 ${R(w*0.56)} ${c-3} ${cx} ${c} C${L(w*0.56)} ${c-3} ${L(w)} 84 ${L(w)} 66Z`;
+  const head=headPath(hw,36,101);
+  const eyes=(y,col,sl,big)=>{const k=big?1.25:1;return `<g filter="url(#${id}g)" fill="${col}">
+    <path d="M${L(18*k)} ${y} Q${L(11)} ${y-5*k-sl} ${L(4)} ${y-1} Q${L(10)} ${y+3*k} ${L(18*k)} ${y}Z"/>
+    <path d="M${R(18*k)} ${y} Q${R(11)} ${y-5*k-sl} ${R(4)} ${y-1} Q${R(10)} ${y+3*k} ${R(18*k)} ${y}Z"/></g>`;};
+  const mouth=`<path d="M${L(6)} 91 Q${cx} 93.5 ${R(6)} 91" fill="none" stroke="${ink}" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>`;
+  const jawShade=`<path d="M${R(hw)} 66 C${R(hw)} 84 ${R(hw*0.56)} 98 ${cx} 101 L${cx} 96 C${R(hw*0.45)} 93 ${R(hw-4)} 82 ${R(hw-3)} 66Z" fill="${ink}" opacity=".16"/>`;
+  const back=[], front=[], headL=[];
+  // ---- backdrop
+  back.push(`<rect width="180" height="180" rx="26" fill="url(#${id}bg)"/>`);
+  if(P.avg>=90){
+    let rays="";for(let i=0;i<14;i++){const a=i/14*Math.PI*2+rnd()*.2,a2=a+.09;rays+=`M${cx} 66 L${cx+120*Math.cos(a)} ${66+120*Math.sin(a)} L${cx+120*Math.cos(a2)} ${66+120*Math.sin(a2)}Z`;}
+    back.push(`<path d="${rays}" fill="${priL}" opacity="${P.avg>=96?.13:.09}"/>`);
+  }
+  if(P.avg>=96){let s="";for(let i=0;i<18;i++)s+=`<circle cx="${(rnd()*170+5).toFixed(1)}" cy="${(rnd()*110+5).toFixed(1)}" r="${(0.6+rnd()*1.3).toFixed(1)}" fill="#fff" opacity="${(0.5+rnd()*0.5).toFixed(2)}"/>`;back.push(s);}
+  back.push(`<circle cx="${cx}" cy="70" r="66" fill="url(#${id}aura)"/>`);
+  if(arch==="speedster"||extras.has("Speed")){
+    let s="";for(let i=0;i<6;i++){const y=20+i*24+rnd()*10,x=rnd()*40;s+=`<path d="M${180-x} ${y} L${100-x-rnd()*60} ${y+18}" stroke="${priL}" stroke-width="${(1+rnd()*2).toFixed(1)}" stroke-linecap="round" opacity="${(0.25+rnd()*0.35).toFixed(2)}"/>`;}
+    back.push(s);
+  }
+  if(arch==="mystic"||extras.has("Magic")){
+    let ticks="";for(let i=0;i<24;i++){const a=i/24*Math.PI*2;ticks+=`M${cx+44*Math.cos(a)} ${68+44*Math.sin(a)} L${cx+(i%3?48:52)*Math.cos(a)} ${68+(i%3?48:52)*Math.sin(a)}`;}
+    back.push(`<g fill="none" stroke="${priL}" opacity=".55" filter="url(#${id}g)"><circle cx="${cx}" cy="68" r="44" stroke-width="1.5"/><circle cx="${cx}" cy="68" r="56" stroke-width="1" stroke-dasharray="2 5"/><path d="${ticks}" stroke-width="1.4"/><path d="M${cx} 12 L${cx+48} 96 L${cx-48} 96Z" stroke-width=".8" opacity=".6"/></g>`);
+  }
+  if(arch==="anomaly"||extras.has("Hax")){
+    let arcs="";for(let i=0;i<5;i++){const a=i/5*Math.PI*2+rnd(),a2=a+0.7+rnd()*0.4,r=40+rnd()*10,dy=(rnd()-0.5)*6;
+      arcs+=`<path d="M${cx+r*Math.cos(a)} ${68+dy+r*Math.sin(a)} A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${68+dy+r*Math.sin(a2)}" />`;}
+    back.push(`<g fill="none" stroke="${acc}" stroke-width="3" stroke-linecap="round" opacity=".8" filter="url(#${id}g)">${arcs}</g>`);
+  }
+  if(arch==="energy"||extras.has("Powers")){
+    let pts=[];const n=22;for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2,r=(i%2?34:46+rnd()*12);pts.push(`${(cx+r*Math.cos(a)*0.95).toFixed(1)},${(66+r*Math.sin(a)).toFixed(1)}`);}
+    back.push(`<polygon points="${pts.join(" ")}" fill="${pri}" opacity=".75" filter="url(#${id}b)"/><polygon points="${pts.join(" ")}" fill="${priL}" opacity=".35" transform="translate(${cx} 66) scale(.82) translate(${-cx} -66)"/>`);
+  }
+  // ---- cape (Leadership)
+  if(arch==="captain"||extras.has("Leadership")){
+    const capeC=arch==="captain"?hs(80,34):`hsl(${Math.round(accH)} 70% 30%)`;
+    back.push(`<path d="M${L(W-8)} ${sy-4} C${L(W+6)} 140 ${L(W+18)} 165 ${L(W+22)} 180 L${R(W+22)} 180 C${R(W+18)} 165 ${R(W+6)} 140 ${R(W-8)} ${sy-4}Z" fill="${capeC}" stroke="${ink}" stroke-width="2.5"/>`);
+  }
+  // ---- torso
+  const torso=`M${L(W)} 182 L${L(W)} ${sy+20} Q${L(W)} ${sy} ${L(W-22)} ${sy-5} L${L(nw)} ${sy-12} L${R(nw)} ${sy-12} L${R(W-22)} ${sy-5} Q${R(W)} ${sy} ${R(W)} ${sy+20} L${R(W)} 182Z`;
+  const helmeted=["sentinel","tech","energy","anomaly","mystic"].includes(arch);
+  back.push(`<rect x="${L(nw)}" y="88" width="${nw*2}" height="${sy-80}" fill="${helmeted?mid:skin}" stroke="${ink}" stroke-width="2.5"/>`);
+  if(!helmeted) back.push(`<rect x="${L(nw)}" y="98" width="${nw*2}" height="8" fill="${ink}" opacity=".18"/>`);
+  back.push(`<path d="${torso}" fill="url(#${id}suit)" stroke="${ink}" stroke-width="2.5"/>`);
+  back.push(`<path d="M${L(W-16)} ${sy-3} L${cx} ${sy+30} L${R(W-16)} ${sy-3}" fill="none" stroke="${pri}" stroke-width="6" stroke-linejoin="round"/>`);
+  back.push(`<path d="M${L(nw+2)} ${sy-11} Q${cx} ${sy+2} ${R(nw+2)} ${sy-11}" fill="none" stroke="${ink}" stroke-width="2" opacity=".7"/>`);
+  if(extras.has("Combat")||extras.has("Battle IQ")) back.push(`<path d="M${L(W-14)} ${sy+2} L${R(W-26)} 182" stroke="${ink}" stroke-width="7" opacity=".55"/><path d="M${L(W-14)} ${sy+2} L${R(W-26)} 182" stroke="${acc}" stroke-width="2" opacity=".8"/>`);
+  if(extras.has("Intelligence")) back.push(`<path d="M${L(W-10)} 160 h14 l6 -8 h10 M${R(W-10)} 166 h-12 l-6 -9 h-9" fill="none" stroke="${priL}" stroke-width="1.6" opacity=".8" filter="url(#${id}g)"/>`);
+  // shoulders / armor
+  if(arch==="sentinel"||arch==="titan"||extras.has("Durability")||extras.has("Stamina")){
+    [L(W-14),R(W-14)].forEach(x=>back.push(`<path d="M${x-19} ${sy+12} Q${x-18} ${sy-10} ${x} ${sy-9} Q${x+18} ${sy-10} ${x+19} ${sy+12} Q${x} ${sy+4} ${x-19} ${sy+12}Z" fill="${mid}" stroke="${ink}" stroke-width="2.5"/><path d="M${x-12} ${sy-2} Q${x} ${sy-8} ${x+12} ${sy-2}" fill="none" stroke="${priL}" stroke-width="1.6" opacity=".8"/>`));
+  }
+  // emblem
+  const ex=cx, ey=sy+30, s=12;
+  const EM={
+    star:()=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?s*0.45:s*1.05;p+=(i?"L":"M")+(ex+r*Math.cos(a)).toFixed(1)+" "+(ey+r*Math.sin(a)).toFixed(1);}return `<path d="${p}Z"/>`;},
+    bolt:()=>`<path d="M${ex+4} ${ey-s} L${ex-7} ${ey+2} L${ex} ${ey+2} L${ex-4} ${ey+s} L${ex+7} ${ey-2} L${ex} ${ey-2}Z"/>`,
+    diamond:()=>`<path d="M${ex} ${ey-s} L${ex+s*0.8} ${ey} L${ex} ${ey+s} L${ex-s*0.8} ${ey}Z"/><path d="M${ex} ${ey-s*0.45} L${ex+s*0.35} ${ey} L${ex} ${ey+s*0.45} L${ex-s*0.35} ${ey}Z" fill="${dark}"/>`,
+    chevron:()=>`<path d="M${ex-s} ${ey-s*0.6} L${ex} ${ey+s*0.2} L${ex+s} ${ey-s*0.6} L${ex+s} ${ey} L${ex} ${ey+s*0.85} L${ex-s} ${ey}Z"/>`,
+    triangle:()=>`<path d="M${ex} ${ey-s} L${ex+s} ${ey+s*0.75} L${ex-s} ${ey+s*0.75}Z"/><path d="M${ex} ${ey-s*0.2} L${ex+s*0.4} ${ey+s*0.5} L${ex-s*0.4} ${ey+s*0.5}Z" fill="${dark}"/>`,
+    shield:()=>`<path d="M${ex-s*0.85} ${ey-s} L${ex+s*0.85} ${ey-s} L${ex+s*0.85} ${ey} C${ex+s*0.85} ${ey+s*0.6} ${ex} ${ey+s*1.05} ${ex} ${ey+s*1.05} C${ex} ${ey+s*1.05} ${ex-s*0.85} ${ey+s*0.6} ${ex-s*0.85} ${ey}Z"/><path d="M${ex} ${ey-s*0.7} V${ey+s*0.7}" stroke="${dark}" stroke-width="3"/>`,
+    hex:()=>{let p="";for(let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;p+=(i?"L":"M")+(ex+s*Math.cos(a)).toFixed(1)+" "+(ey+s*Math.sin(a)).toFixed(1);}return `<path d="${p}Z"/><circle cx="${ex}" cy="${ey}" r="${s*0.38}" fill="${dark}"/>`;},
+    ring:()=>`<circle cx="${ex}" cy="${ey}" r="${s}" fill="none" stroke="${priL}" stroke-width="4"/><circle cx="${ex}" cy="${ey}" r="${s*0.38}"/>`,
+    eye:()=>`<path d="M${ex-s*1.1} ${ey} Q${ex} ${ey-s*1.1} ${ex+s*1.1} ${ey} Q${ex} ${ey+s*1.1} ${ex-s*1.1} ${ey}Z"/><circle cx="${ex}" cy="${ey}" r="${s*0.38}" fill="${dark}"/>`,
+    sun:()=>{let r="";for(let i=0;i<8;i++){const a=i*Math.PI/4;r+=`M${ex+s*0.6*Math.cos(a)} ${ey+s*0.6*Math.sin(a)} L${ex+s*1.15*Math.cos(a)} ${ey+s*1.15*Math.sin(a)}`;}return `<path d="${r}" stroke="${priL}" stroke-width="3" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${s*0.5}"/>`;}
+  };
+  back.push(`<circle cx="${ex}" cy="${ey}" r="17" fill="${deep}" stroke="${pri}" stroke-width="2.5"/><g fill="${priL}" filter="url(#${id}g)">${EM[P.em]()}</g>`);
+  // ---- head by archetype
+  const H=(d,fill,extra)=>`<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="2.5" ${extra||""}/>`;
+  if(arch==="titan"){
+    headL.push(H(headPath(hw,36,103),skin), jawShade, mouth);
+    if(rnd()<0.6) [-1,1].forEach(d=>headL.push(H(`M${cx+d*(hw-4)} 46 Q${cx+d*(hw+16)} 42 ${cx+d*(hw+20)} 18 Q${cx+d*(hw+8)} 34 ${cx+d*(hw-8)} 40Z`,priL)));
+    headL.push(H(`M${L(hw+2)} 80 C${L(hw+3)} 42 ${L(hw*0.6)} 31 ${cx} 31 C${R(hw*0.6)} 31 ${R(hw+3)} 42 ${R(hw+2)} 80 L${R(hw-5)} 80 L${R(hw-6)} 68 L${R(5)} 60 L${cx} 66 L${L(5)} 60 L${L(hw-6)} 68 L${L(hw-5)} 80Z`,mid));
+    headL.push(`<path d="M${L(hw-3)} 52 Q${cx} 42 ${R(hw-3)} 52" fill="none" stroke="${pri}" stroke-width="4"/>`);
+    headL.push(eyes(67,priL,3,true));
+  }else if(arch==="sentinel"){
+    headL.push(H(headPath(hw+2,33,104),`url(#${id}helm)`));
+    headL.push(`<path d="M${cx} 34 V58" stroke="${pri}" stroke-width="5"/>`);
+    headL.push(`<path d="M${L(hw-3)} 61 H${R(hw-3)} V70 H${R(5)} V94 H${L(5)} V70 H${L(hw-3)}Z" fill="${ink}"/>`);
+    headL.push(`<g filter="url(#${id}g)"><rect x="${L(hw-6)}" y="64" width="${(hw-6)*2}" height="3" rx="1.5" fill="${acc}"/></g>`);
+  }else if(arch==="speedster"){
+    headL.push(H(head,skin), jawShade, mouth);
+    [-1,1].forEach(d=>headL.push(H(`M${cx+d*(hw-2)} 56 L${cx+d*(hw+18)} 42 L${cx+d*(hw+8)} 58 L${cx+d*(hw+20)} 58 L${cx+d*(hw)} 72Z`,priL)));
+    headL.push(H(`M${L(hw+1)} 84 C${L(hw+2)} 44 ${L(hw*0.6)} 34 ${cx} 34 C${R(hw*0.6)} 34 ${R(hw+2)} 44 ${R(hw+1)} 84 Q${R(hw*0.5)} 81 ${R(6)} 77 L${cx} 80 L${L(6)} 77 Q${L(hw*0.5)} 81 ${L(hw+1)} 84Z`,pri));
+    headL.push(`<path d="M${cx} 34 L${cx-6} 50 L${cx+3} 50 L${cx-3} 62" fill="none" stroke="${priL}" stroke-width="2.4" stroke-linejoin="round"/>`);
+    headL.push(eyes(66,"#ffffff",2));
+  }else if(arch==="vigilante"){
+    headL.push(H(head,skin), jawShade, mouth);
+    headL.push(H(`M${L(hw+1)} 86 C${L(hw+2)} 44 ${L(hw*0.6)} 34 ${cx} 34 C${R(hw*0.6)} 34 ${R(hw+2)} 44 ${R(hw+1)} 86 Q${R(hw*0.5)} 82 ${R(6)} 77 L${cx} 80 L${L(6)} 77 Q${L(hw*0.5)} 82 ${L(hw+1)} 86Z`,dark));
+    if(rnd()<0.6) headL.push(H(`M${L(4)} 36 Q${cx} 22 ${R(4)} 36 L${R(3)} 58 L${cx} 62 L${L(3)} 58Z`,pri));
+    else headL.push(`<path d="M${L(hw-2)} 56 L${L(6)} 52 L${cx} 56 L${R(6)} 52 L${R(hw-2)} 56" fill="none" stroke="${pri}" stroke-width="2.6" stroke-linejoin="round"/>`);
+    headL.push(eyes(66,"#f4f7ff",4));
+  }else if(arch==="tech"){
+    headL.push(H(headPath(hw+1,34,103),`url(#${id}helm)`));
+    [-1,1].forEach(d=>headL.push(`<circle cx="${cx+d*(hw+1)}" cy="70" r="6" fill="${mid}" stroke="${ink}" stroke-width="2.5"/><circle cx="${cx+d*(hw+1)}" cy="70" r="2.2" fill="${priL}" filter="url(#${id}g)"/>`));
+    headL.push(`<path d="M${L(hw-2)} 60 Q${cx} 55 ${R(hw-2)} 60 L${R(hw-4)} 72 Q${cx} 77 ${L(hw-4)} 72Z" fill="${priL}" stroke="${ink}" stroke-width="2.5" filter="url(#${id}g)"/>`);
+    headL.push(`<path d="M${L(hw-8)} 62.5 Q${cx} 58.5 ${R(hw-8)} 62.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>`);
+    headL.push(`<path d="M${L(10)} 86 H${R(10)} M${L(7)} 91 H${R(7)}" stroke="${ink}" stroke-width="1.6" opacity=".6"/>`);
+  }else if(arch==="captain"){
+    headL.push(H(head,skin), jawShade, mouth);
+    headL.push(H(`M${L(hw+1)} 62 C${L(hw+4)} 36 ${L(hw*0.5)} 27 ${cx} 28 C${R(hw*0.6)} 27 ${R(hw+4)} 38 ${R(hw+1)} 62 C${R(hw-4)} 48 ${R(4)} 44 ${L(6)} 42 C${L(12)} 47 ${L(hw-2)} 51 ${L(hw+1)} 62Z`,hair));
+    headL.push(H(`M${L(hw+2)} 62 Q${L(hw*0.5)} 55 ${cx} 61 Q${R(hw*0.5)} 55 ${R(hw+2)} 62 L${R(hw)} 72 Q${R(hw*0.5)} 77 ${cx} 70 Q${L(hw*0.5)} 77 ${L(hw)} 72Z`,pri));
+    headL.push(eyes(66.5,"#ffffff",1));
+  }else if(arch==="energy"){
+    headL.push(H(head,deep));
+    headL.push(`<path d="M${L(8)} 44 L${L(3)} 56 L${L(9)} 60 M${R(10)} 84 L${R(4)} 92 M${L(14)} 82 L${L(8)} 88" fill="none" stroke="${priL}" stroke-width="1.6" opacity=".9" filter="url(#${id}g)"/>`);
+    headL.push(eyes(66,"#ffffff",3,true));
+    headL.push(eyes(66,priL,3,true).replace('fill="'+priL+'"','fill="'+priL+'" opacity=".6"'));
+  }else if(arch==="mystic"){
+    headL.push(H(head,deep));
+    headL.push(eyes(68,priL,2));
+    headL.push(H(`M${L(hw+16)} 124 C${L(hw+18)} 62 ${L(hw+2)} 24 ${cx} 20 C${R(hw+2)} 24 ${R(hw+18)} 62 ${R(hw+16)} 124 L${R(hw-1)} 116 C${R(hw+3)} 84 ${R(hw)} 52 ${cx} 46 C${L(hw)} 52 ${L(hw+3)} 84 ${L(hw-1)} 116Z`,`url(#${id}hood)`,'fill-rule="evenodd"'));
+    headL.push(`<circle cx="${cx}" cy="40" r="3.2" fill="${priL}" filter="url(#${id}g)"/>`);
+  }else{ // anomaly
+    headL.push(H(headPath(hw+1,34,103),`url(#${id}helm)`));
+    headL.push(`<path d="M${L(hw-6)} 46 Q${L(hw*0.3)} 74 ${L(4)} 98 M${R(hw-2)} 58 L${R(8)} 74 L${R(12)} 92" fill="none" stroke="${acc}" stroke-width="1.4" opacity=".75"/>`);
+    headL.push(eyes(68,acc,1));
+    headL.push(`<g filter="url(#${id}g)"><path d="M${cx} 40 Q${cx+5} 48 ${cx} 56 Q${cx-5} 48 ${cx} 40Z" fill="${acc}"/><circle cx="${cx}" cy="48" r="1.8" fill="${ink}"/></g>`);
+  }
+  // rim light
+  front.push(`<path d="${torso}" fill="none" stroke="${priL}" stroke-opacity=".35" stroke-width="1.2" transform="translate(0 0)"/>`);
+  const defs=`<defs>
+    <radialGradient id="${id}bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="${hs(55,24)}"/><stop offset=".6" stop-color="${hs(50,10)}"/><stop offset="1" stop-color="#04060c"/></radialGradient>
+    <radialGradient id="${id}aura"><stop offset="0" stop-color="${pri}" stop-opacity="${P.avg>=82?.55:.35}"/><stop offset="1" stop-color="${pri}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <linearGradient id="${id}helm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hs(40,46)}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <linearGradient id="${id}hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hs(45,30)}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+    <filter id="${id}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="${id}c"><rect width="180" height="180" rx="26"/></clipPath>
+  </defs>`;
+  return `<svg class="custom-build-svg" viewBox="12 8 156 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(P.name)}, your custom hero">${defs}<g clip-path="url(#${id}c)">${back.join("")}${headL.join("")}${front.join("")}</g></svg>`;
 }
 function showRound(){
   const r=tournamentState.rounds[tournamentState.index],n=tournamentState.index+1;
@@ -4014,9 +4205,11 @@ function showRound(){
   $("tournamentStage").textContent=`TOURNAMENT • ROUND ${n} OF ${tournamentState.rounds.length}`;
   $("tournamentTitle").textContent=`Round ${n}: ${r.scenario.name}`;
   $("tournamentSummary").textContent=r.scenario.desc;
+  const me=customHeroProfile();
   $("customFighterAvatar").innerHTML=customBattleAvatarHtml();
   $("customFighterAvatar").classList.add("custom-build-avatar");
-  $("customFighterName").textContent="YOUR BUILD";
+  $("customFighterName").textContent=me.name;
+  $("customBuildLabel").textContent=`YOUR BUILD • ${me.avg} OVERALL`;
   $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${r.opponent.name}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)">`;
   $("opponentName").textContent=r.opponent.name;
   $("opponentBuildLabel").textContent=`${heroSourceLabel(r.opponent)} • ${Math.round(heroOverall(r.opponent))} OVERALL`;
