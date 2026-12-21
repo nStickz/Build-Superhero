@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 11.12.0</title>
+<title>Build-A-Superhero 11.12.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -1509,7 +1509,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
 <button type="button" class="mode" data-filter="Cartoons">CARTOONS</button>
 <button type="button" class="mode" data-filter="Fantasy">FANTASY</button>
 <button type="button" class="doomsday-cat" id="doomsdayOpen" aria-label="Doomsday mode: build an Avengers Doomsday team to stop Doctor Doom"><span>DOOMSDAY</span><small>AVENGERS: DOOMSDAY • STOP THE INCURSIONS</small></button>
-<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.12.0</span></button>
+<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.12.1</span></button>
   </div>
 </header>
 <div id="perfectHeroLauncher" aria-hidden="true">
@@ -1710,6 +1710,20 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
     </div>
 
     <div class="changelog-entry current"><div class="changelog-entry-head">
+        <div class="changelog-version">V11.12.1</div>
+        <div class="changelog-date">Auction fix</div>
+      </div>
+      <div class="changelog-subtitle">No more peeking at power or money</div>
+      <ul>
+        <li>Power ratings are no longer sent between players during an auction. Each screen works them out only for the results.</li>
+        <li>While bidding, player cards show paddle numbers instead of 1st/2nd/3rd/4th places.</li>
+        <li>You only see your own cash. Other players' cash, and what they paid for each hero, stay hidden until the results.</li>
+        <li>The results show every hero's power under their picture, next to what was paid.</li>
+        <li>Players on an old copy of the game can't join an auction room. The game tells them to refresh, and the host can't start until everyone matches.</li>
+        <li>If your page is out of date, a banner offers a one-tap refresh.</li>
+      </ul>
+    </div>
+    <div class="changelog-entry"><div class="changelog-entry-head">
         <div class="changelog-version">V11.12.0</div>
         <div class="changelog-date">Auction sounds</div>
       </div>
@@ -8188,6 +8202,7 @@ v28LoadApiImages().catch(()=>{});
 #auctionOverlay .auc-paddle{float:right;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1d1205;background:linear-gradient(180deg,#ffe7a8,#c99a42)}
 #auctionOverlay .auc-chip img{border:1px solid rgba(242,207,134,.35)}
 #auctionOverlay .auc-chip em{display:block;font-style:normal;font-weight:800;color:#e3b65c;font-size:10px}
+#auctionOverlay .auc-chip-power{display:block;margin-top:2px;font-size:10px;font-weight:900;letter-spacing:.04em;color:#1d1205;background:linear-gradient(180deg,#ffe7a8,#c99a42);border-radius:6px;padding:1px 0}
 
 /* finale */
 #auctionOverlay .auc-finale{margin-top:12px;padding:18px 14px;border-radius:16px;text-align:center;border:1px solid rgba(242,207,134,.3);
@@ -8227,6 +8242,11 @@ v28LoadApiImages().catch(()=>{});
   let db, roomRef, code, uid, iAmHost=false, room=null, tick=null;
   let serverOffset=0, offsetRef=null, aucUnsub=null, shownSale=null, soldTimer=null;
   const LOTS=18, CLOCK=10000;
+  /* Rooms are tagged with the room format and the game version. Copies of the game from before
+     v11.12.1 only look for mode "auction", so they can't join these rooms, and players on two
+     different versions are told to refresh instead of playing with mismatched screens. */
+  const AUC_MODE="auction2";
+  const APP_V=((document.querySelector(".version-pill")||{}).textContent||"").trim();
   function srvNow(){ return Date.now()+serverOffset; }
   const $=id=>document.getElementById(id);
 
@@ -8294,7 +8314,7 @@ v28LoadApiImages().catch(()=>{});
       }catch(e){ return true; }
     });
   }
-  function slim(h){ return {name:h.name, power:power(h)}; }
+  function slim(h){ return {name:h.name}; }
   function seatList(val){
     return Object.values(val.players||{}).sort((a,b)=>(a.seat||0)-(b.seat||0));
   }
@@ -8303,10 +8323,14 @@ v28LoadApiImages().catch(()=>{});
     if(!lot) return [];
     return Array.isArray(lot)?lot:Object.keys(lot).sort((a,b)=>a-b).map(k=>lot[k]);
   }
-  function ownedList(p){
+  function rawOwned(p){
     const o=p&&p.owned;
     if(!o) return [];
     return Array.isArray(o)?o.filter(Boolean):Object.keys(o).sort((a,b)=>a-b).map(k=>o[k]).filter(Boolean);
+  }
+  /* owned heroes with their power, worked out on this screen (power is never stored in the room) */
+  function ownedList(p){
+    return rawOwned(p).map(h=>{ const full=(window.heroes||[]).find(x=>x.name===h.name); return Object.assign({},h,{power:full?power(full):0}); });
   }
 
   /* ---- lot rules (run inside transactions) ----
@@ -8330,8 +8354,8 @@ v28LoadApiImages().catch(()=>{});
     if(hero && val.bidder && val.players && val.players[val.bidder]){
       const p=val.players[val.bidder];
       p.cash=(Number(p.cash)||0)-(Number(val.bid)||0);
-      const owned=ownedList(p);
-      owned.push({name:hero.name, power:hero.power||0, price:val.bid||0});
+      const owned=rawOwned(p);
+      owned.push({name:hero.name, price:val.bid||0});
       p.owned=owned;
       val.lastSale={index:i, name:hero.name, uid:val.bidder, who:p.name||"", price:val.bid||0, at:now};
     }else{
@@ -8434,8 +8458,9 @@ v28LoadApiImages().catch(()=>{});
     $("aucLobbyStatus").textContent="Room "+code+" · "+seats.length+"/4 · "+(val.universe||"");
     $("aucSeats").innerHTML=seats.map((p,n)=>`<div class="auc-seat ${p.uid===uid?"me":""}"><span class="auc-paddle">${n+1}</span><b>${esc(p.name)}</b><span>${p.uid===val.hostUid?"HOST":"PLAYER"}</span></div>`).join("") || "<div class='auc-note'>Waiting for players.</div>";
     const start=$("aucStart");
-    start.disabled=!(iAmHost && seats.length>=2 && seats.length<=4);
-    start.textContent=seats.length<2?"NEED 2 PLAYERS":(iAmHost?"START AUCTION":"WAITING FOR HOST");
+    const stale=staleSeats(val);
+    start.disabled=!(iAmHost && seats.length>=2 && seats.length<=4 && !stale.length);
+    start.textContent=seats.length<2?"NEED 2 PLAYERS":stale.length?(stale.map(p=>p.name).join(" & ").toUpperCase()+" MUST REFRESH"):(iAmHost?"START AUCTION":"WAITING FOR HOST");
   }
   function teamPower(p){
     return ownedList(p).reduce((n,h)=>n+(Number(h.power)||0),0);
@@ -8445,8 +8470,11 @@ v28LoadApiImages().catch(()=>{});
     return seats.map(p=>({p, power:teamPower(p), place:uniq.indexOf(teamPower(p))+1}));
   }
   const PLACE=["","1ST","2ND","3RD","4TH"];
-  function chips(owned){
-    return (owned||[]).map(h=>`<div class="auc-chip">${img(h)}<span>${esc(h.name)}</span>${h.price!=null?`<em>$${Number(h.price)||0}</em>`:""}</div>`).join("");
+  /* show.price: what was paid (hidden on other players' cards while bidding, so nobody can work out their cash);
+     show.power: each hero's power (only once the auction is over) */
+  function chips(owned,show){
+    show=show||{};
+    return (owned||[]).map(h=>`<div class="auc-chip">${img(h)}<span>${esc(h.name)}</span>${show.power?`<strong class="auc-chip-power">${Number(h.power)||0} PWR</strong>`:""}${show.price&&h.price!=null?`<em>$${Number(h.price)||0}</em>`:""}</div>`).join("");
   }
   function showSold(val){
     const s=val.lastSale;
@@ -8548,11 +8576,13 @@ v28LoadApiImages().catch(()=>{});
     }
     showSold(val);
     sfxFromRoom(val);
-    $("aucBoard").innerHTML=ranked.map(r=>{
-      const label=PLACE[r.place]||(r.place+"TH");
+    /* While bidding, cards stay in seat order with paddle numbers: places would give away who holds the stronger team. */
+    const boardRows=finished?ranked:ranked.slice().sort((a,b)=>(a.p.seat||0)-(b.p.seat||0));
+    $("aucBoard").innerHTML=boardRows.map(r=>{
+      const label=finished?(PLACE[r.place]||(r.place+"TH")):"PADDLE "+(seats.indexOf(r.p)+1);
       const bidding=!finished && val.bidder===r.p.uid;
       const passed=!finished && val.passes && val.passes[r.p.uid]===i;
-      return `<div class="auc-seat ${r.p.uid===uid?"me":""} ${r.place===1?"lead":""} ${bidding?"bidding":""}"><div class="auc-place">${label}${r.p.uid===uid?" · YOU":""}${finished?" · "+r.power+" POWER":""}</div><b>${esc(r.p.name)}</b>${finished?"":`<div class="auc-seat-cash">$${Number(r.p.cash)||0}${bidding?" · HIGH BID":passed?" · PASSED":""}</div>`}<div class="auc-owned">${chips(ownedList(r.p))}</div></div>`;
+      return `<div class="auc-seat ${r.p.uid===uid?"me":""} ${finished&&r.place===1?"lead":""} ${bidding?"bidding":""}"><div class="auc-place">${label}${r.p.uid===uid?" · YOU":""}${finished?" · "+r.power+" POWER":""}</div><b>${esc(r.p.name)}</b>${finished?"":`<div class="auc-seat-cash">${r.p.uid===uid?"$"+(Number(r.p.cash)||0)+(bidding||passed?" · ":""):""}${bidding?"HIGH BID":passed?"PASSED":(r.p.uid===uid?"":"&nbsp;")}</div>`}<div class="auc-owned">${chips(ownedList(r.p),{price:finished||r.p.uid===uid, power:finished})}</div></div>`;
     }).join("");
     room=val;
   }
@@ -8578,8 +8608,8 @@ v28LoadApiImages().catch(()=>{});
     const name=($("aucName").value||"Host").trim().slice(0,12);
     roomRef=db.ref("rooms/"+code);
     await roomRef.set({
-      mode:"auction", universe:league(), status:"lobby", hostUid:uid, createdAt:srvNow(),
-      players:{[uid]:{uid:uid, name:name, seat:0, cash:30, owned:[]}},
+      mode:AUC_MODE, ver:APP_V, universe:league(), status:"lobby", hostUid:uid, createdAt:srvNow(),
+      players:{[uid]:{uid:uid, name:name, seat:0, cash:30, owned:[], ver:APP_V}},
       lot:{}, index:0, bid:0, bidder:"", endsAt:0
     });
     shownSale=null;
@@ -8592,11 +8622,19 @@ v28LoadApiImages().catch(()=>{});
     if(!code) return;
     roomRef=db.ref("rooms/"+code);
     const snap=await roomRef.get();
-    if(!snap.exists() || snap.val().mode!=="auction"){
+    if(snap.exists() && snap.val().mode==="auction"){
+      $("aucLobbyStatus").textContent="That room was made on an older copy of the game. Everyone should refresh the page, then make a new room.";
+      return;
+    }
+    if(!snap.exists() || snap.val().mode!==AUC_MODE){
       $("aucLobbyStatus").textContent="No auction room with that code.";
       return;
     }
     const val=snap.val();
+    if((val.ver||"")!==APP_V){
+      $("aucLobbyStatus").textContent="That room is on game version "+(val.ver||"?")+" and you have "+APP_V+". Refresh the page (on a computer, Ctrl+F5 or Cmd+Shift+R), then try again. If it still doesn't match, the host should refresh and make a new room.";
+      return;
+    }
     const players=val.players||{};
     shownSale=null;
     if(players[uid]){ iAmHost=val.hostUid===uid; listen(); overlay.classList.add("on"); return; }
@@ -8611,7 +8649,7 @@ v28LoadApiImages().catch(()=>{});
       const list=Object.values(cur.players);
       if(list.length>=4) return;
       const seat=list.reduce((m,p)=>Math.max(m,(p.seat||0)+1),0);
-      cur.players[uid]={uid, name, seat, cash:30, owned:[]};
+      cur.players[uid]={uid, name, seat, cash:30, owned:[], ver:APP_V};
       return cur;
     });
     if(!res || !res.committed){ $("aucLobbyStatus").textContent="Room is full or already started."; return; }
@@ -8619,8 +8657,12 @@ v28LoadApiImages().catch(()=>{});
     listen();
     overlay.classList.add("on");
   }
+  function staleSeats(val){
+    return seatList(val).filter(p=>(p.ver||"")!==APP_V);
+  }
   async function start(){
     if(!roomRef||!iAmHost) return;
+    if(room && staleSeats(room).length) return;
     const picks=[];
     const bag=pool().slice();
     while(picks.length<LOTS && bag.length){
@@ -9269,6 +9311,37 @@ if(typeof document!=="undefined"){
   window.openDoomsday=dsOpen;
 }
 
+})();
+</script>
+<style id="updateBannerCss">
+#basUpdate{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:#1b1408;color:#fff3cf;border:1px solid #e3b65c;box-shadow:0 10px 40px rgba(0,0,0,.6);font:700 14px/1.3 "Outfit",system-ui,sans-serif}
+#basUpdate.on{display:flex}
+#basUpdate button{min-height:40px;border-radius:10px;border:0;padding:8px 14px;font-weight:900;letter-spacing:.06em;cursor:pointer;background:linear-gradient(180deg,#ffe7a8,#c99a42);color:#1d1205}
+#basUpdate button.x{background:transparent;color:#fff3cf;border:1px solid rgba(255,243,207,.35)}
+</style>
+<div id="basUpdate" role="status" aria-live="polite"><span>A new version of the game is out.</span><button type="button" id="basUpdateGo">REFRESH</button><button type="button" class="x" id="basUpdateLater" aria-label="Dismiss">LATER</button></div>
+<script id="updateCheckJs">
+/* Spot a stale copy of the page (an old open tab or browser cache): ask the server when the page last
+   changed (a tiny HEAD request, not a download) and offer a refresh if it's newer than this copy. */
+(function(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  const box=document.getElementById("basUpdate");
+  const mine=Date.parse(document.lastModified)||0;
+  let dismissed=false;
+  async function check(){
+    if(dismissed||document.hidden) return;
+    try{
+      const r=await fetch(location.pathname+"?u="+Date.now(),{method:"HEAD",cache:"no-store"});
+      const lm=Date.parse(r.headers.get("last-modified")||"")||0;
+      if(lm && mine && lm-mine>60000) box.classList.add("on");
+    }catch(e){}
+  }
+  document.getElementById("basUpdateGo").onclick=()=>{ location.replace(location.pathname+"?r="+Date.now()+location.hash); };
+  document.getElementById("basUpdateLater").onclick=()=>{ dismissed=true; box.classList.remove("on"); };
+  setTimeout(check,4000);
+  setInterval(check,5*60*1000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) check(); });
 })();
 </script>
 </body>
