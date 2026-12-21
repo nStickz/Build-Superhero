@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 11.12.2</title>
+<title>Build-A-Superhero 11.13.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -1509,7 +1509,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
 <button type="button" class="mode" data-filter="Cartoons">CARTOONS</button>
 <button type="button" class="mode" data-filter="Fantasy">FANTASY</button>
 <button type="button" class="doomsday-cat" id="doomsdayOpen" aria-label="Doomsday mode: build an Avengers Doomsday team to stop Doctor Doom"><span>DOOMSDAY</span><small>AVENGERS: DOOMSDAY • STOP THE INCURSIONS</small></button>
-<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.12.2</span></button>
+<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.13.0</span></button>
   </div>
 </header>
 <div id="perfectHeroLauncher" aria-hidden="true">
@@ -1677,7 +1677,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
         <div class="duo-kicker">BUILD-A-SUPERHERO 2V2</div>
         <div class="duo-title" id="duoTitle">2V2</div>
       </div>
-      <button type="button" class="duo-close" id="duoClose" aria-label="Close">×</button>
+      <div class="ok-head-tools"><button type="button" class="ok-snd" aria-pressed="true">Sound on</button><button type="button" class="duo-close" id="duoClose" aria-label="Close">×</button></div>
     </div>
     <div id="duoBody"></div>
   </div>
@@ -1690,7 +1690,7 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
         <div class="pvp-kicker">BUILD-A-SUPERHERO</div>
         <div class="pvp-title" id="pvpTitle">MARVEL 1V1</div>
       </div>
-      <button type="button" class="pvp-close" id="pvpClose" aria-label="Close">×</button>
+      <div class="ok-head-tools"><button type="button" class="ok-snd" aria-pressed="true">Sound on</button><button type="button" class="pvp-close" id="pvpClose" aria-label="Close">×</button></div>
     </div>
     <div id="pvpBody"></div>
   </div>
@@ -1710,6 +1710,26 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
     </div>
 
     <div class="changelog-entry current"><div class="changelog-entry-head">
+        <div class="changelog-version">V11.13.0</div>
+        <div class="changelog-date">Online overhaul</div>
+      </div>
+      <div class="changelog-subtitle">1V1 Online, every 2v2 mode and the Arena get a new look and sound</div>
+      <ul>
+        <li>Every universe has its own look in online play. Marvel is red with poster titles, DC is blue on a starfield, Anime is pink with speed lines, Gaming is neon green on a grid, Comics is yellow halftone, Cartoons is orange and sky blue, Fantasy is emerald and gold, and Every universe is a rainbow.</li>
+        <li>New lobbies open with three real heroes from that universe's pool and a plain explanation of the mode.</li>
+        <li>In a match, a versus header shows both sides and lights up whoever's turn it is.</li>
+        <li>New sounds: the spin ticks, a hero reveal, placing a hero, skips, steals, Captain locks, your turn, a player joining, Arena hits and misses, and a win, loss or draw sting. A sound button in each mode turns them on or off.</li>
+        <li>1V1 results compare each role head to head with both heroes' pictures, their fit scores and any team bonus.</li>
+        <li>Each 2v2 mode has its own touches. PH Relay shows the turn order, Steal stamps a handed-over hero STOLEN, Captain's Call crowns the Captain, and Blind Partner hides your teammate's picks behind fog.</li>
+        <li>2v2 now has Leave and Play again (same room, same seats) buttons. Leaving the lobby frees your seat.</li>
+        <li>The Arena has health bars that fill to 11, hit and miss reactions, and online the Attack button only lights up on your turn.</li>
+        <li>The solo Arena rival now picks the best of three heroes for each slot, instead of a random one. It used to lose almost every fight.</li>
+        <li>Balance pass. Characters rated below what they do in their own stories got buffs, including Rick Sanchez, Ant-Man, Moon Knight, Harley Quinn, Sub-Zero, Johnny Cage, Violet, Bubbles, Killua, Krillin, Tanjiro, Gimli's stamina and Din Djarin's beskar armor.</li>
+        <li>Online Hero Team no longer deals DC villains with blank stats. DC stays heroes-only, matching solo Hero Team.</li>
+        <li>Online rooms check the game version. An out-of-date copy is told to refresh instead of joining a match it would get wrong.</li>
+      </ul>
+    </div>
+    <div class="changelog-entry"><div class="changelog-entry-head">
         <div class="changelog-version">V11.12.2</div>
         <div class="changelog-date">Auction fix</div>
       </div>
@@ -2977,6 +2997,40 @@ for(const h of heroes){ if(v11122Balance[h.name]) Object.assign(h.s,v11122Balanc
    Applied last, so it wins over the earlier layers. Perfect Hero lists do not use these stats. */
 const v1191Balance={"Spider-Man":{"Durability":82,"Battle IQ":94,"Build":66,"Leadership":70},"Hulk":{"Speed":72,"Intelligence":62,"Hax":30},"Iron Man":{"Strength":82,"Hax":55},"Captain America":{"Strength":80,"Durability":84},"Deadpool":{"Powers":82,"Hax":80},"Silver Surfer":{"Magic":15,"Hax":92},"Wolverine":{"Hax":45,"Build":70},"Nightcrawler":{"Hax":80,"Build":55},"Gambit":{"Hax":72},"Colossus":{"Hax":20,"Build":94},"Star-Lord":{"Powers":66},"Mantis":{"Hax":86},"Rocket Raccoon":{"Powers":64,"Hax":40,"Build":15},"Groot":{"Hax":55,"Build":90},"Sersi":{"Hax":92},"Makkari":{"Hax":55},"Shang-Chi":{"Hax":58},"Moon Knight":{"Magic":40,"Hax":50,"Build":75},"Captain Marvel":{"Hax":62},"Namor":{"Hax":36},"Quicksilver":{"Hax":62},"Daredevil":{"Combat":96,"Hax":50},"Hawkeye":{"Combat":92,"Battle IQ":94,"Leadership":76,"Build":66},"Superman":{"Battle IQ":90,"Hax":62,"Weakness":52},"Green Lantern":{"Hax":90},"Nightwing":{"Battle IQ":94,"Leadership":90},"Beast Boy":{"Hax":76,"Build":55},"Blue Beetle":{"Hax":80},"Catwoman":{"Combat":90},"Mister Terrific":{"Powers":72,"Hax":60},"Black Canary":{"Powers":82,"Hax":56,"Weakness":72},"Robin (Damian Wayne)":{"Combat":92,"Build":35},"Black Lightning":{"Leadership":82},"Katana":{"Magic":42,"Hax":55},"Goku":{"Hax":72},"Saitama":{"Combat":92,"Battle IQ":66,"Hax":62,"Build":66},"Luffy":{"Leadership":88,"Build":62,"Hax":55},"Vegeta":{"Hax":66,"Build":72},"Kenpachi Zaraki":{"Hax":40},"Piccolo":{"Hax":76,"Build":84},"Deku":{"Hax":60},"Gon Freecss":{"Hax":56,"Build":35},"Yuji Itadori":{"Hax":60},"Roronoa Zoro":{"Hax":50},"Master Chief":{"Leadership":90,"Build":90},"Samus Aran":{"Intelligence":90,"Powers":92,"Hax":70},"Mega Man":{"Hax":72,"Build":35},"Mario":{"Hax":72,"Build":35},"Rorschach":{"Combat":86,"Build":45},"Kim Possible":{"Combat":86},"Starlight":{"Hax":56,"Build":60},"The Crow (Eric Draven)":{"Hax":70},"Elastigirl":{"Hax":60},"Danny Phantom":{"Hax":80,"Build":45},"Samurai Jack":{"Battle IQ":94},"Blossom":{"Strength":84,"Durability":82,"Magic":5,"Build":10,"Hax":60},"Buttercup":{"Strength":90,"Durability":86,"Magic":5,"Build":12,"Hax":55},"Bubbles":{"Strength":82,"Durability":80,"Magic":5,"Build":10,"Hax":60},"Mace Windu":{"Magic":94},"Gimli":{"Build":15,"Speed":28,"Stamina":40,"Hax":5},"Frodo":{"Hax":60,"Build":18},"Sonic":{"Build":20,"Hax":70},"Jimmy Neutron":{"Build":25},"Barnacle Boy":{"Build":25},"Dash Parr":{"Build":28},"Ben 10":{"Build":30},"Mermaid Man":{"Build":35},"Krillin":{"Build":35},"Aang":{"Build":35},"Killua":{"Build":35,"Hax":55},"Kick-Ass":{"Build":45},"Violet":{"Build":45},"Leia Organa":{"Build":45},"Rick Sanchez":{"Build":45},"Static":{"Build":50,"Hax":65},"Raven":{"Build":55},"Kimiko":{"Build":55,"Hax":40},"Jenny (My Life as a Teenage Robot)":{"Build":55,"Hax":70},"Tanjiro Kamado":{"Build":58},"Link":{"Build":60,"Hax":75},"Invisible Woman":{"Build":62,"Hax":80},"Ron Weasley":{"Build":62},"Ant-Man":{"Build":62,"Hax":80},"Cloud Strife":{"Build":66,"Hax":70},"Ichigo":{"Build":70},"Korra":{"Build":70},"Sun Wukong":{"Build":70},"Gojo":{"Build":72},"Alucard":{"Build":72},"Supergirl":{"Build":72,"Hax":50},"Invincible":{"Build":74},"Starfire":{"Build":76,"Hax":45},"The Punisher":{"Build":78},"Aragorn":{"Build":78},"Beast":{"Build":82},"Wonder Woman":{"Build":84,"Hax":60},"Aquaman":{"Build":84},"Cyborg":{"Build":84,"Hax":75},"Venom":{"Build":85,"Hax":50},"Hellboy":{"Build":86},"Martian Manhunter":{"Build":86,"Hax":88},"Steel":{"Build":86},"Doom Slayer":{"Build":86,"Hax":50},"Drax":{"Build":88},"Omni-Man":{"Build":88,"Hax":50},"Chewbacca":{"Build":92},"Thor":{"Hax":75},"Black Panther":{"Hax":30},"Mister Fantastic":{"Hax":70},"Human Torch":{"Hax":60},"Storm":{"Hax":80},"Cyclops":{"Hax":40},"Nebula":{"Hax":35},"Ikaris":{"Hax":60},"Vision":{"Hax":75},"Batman":{"Hax":25},"Black Adam":{"Hax":70},"Shazam":{"Hax":72},"Plastic Man":{"Hax":85},"Power Girl":{"Hax":50},"Red Tornado":{"Hax":65},"Lobo":{"Hax":50},"Sung Jin-Woo":{"Hax":88},"Naruto":{"Hax":70},"Rex Splode":{"Hax":50},"Hancock":{"Hax":45},"Optimus Prime":{"Hax":55}};
 for(const h of heroes){ if(v1191Balance[h.name]) Object.assign(h.s,v1191Balance[h.name]); }
+/* V11.13.0 BALANCE PASS: buffs characters whose ratings undersold what they do in their own stories,
+   so no online draft pick is a dead turn. Weaknesses that define a character stay. */
+const v1113Balance={
+"Rick Sanchez":{"Combat":72,"Durability":62,"Stamina":66,"Leadership":62,"Weakness":60},
+"Ant-Man":{"Strength":72,"Durability":66,"Combat":78},
+"Mantis":{"Combat":82,"Magic":28,"Durability":60},
+"Moon Knight":{"Magic":62,"Strength":72,"Durability":82},
+"Rogue":{"Leadership":68,"Intelligence":70},
+"The Punisher":{"Durability":66,"Weakness":78},
+"Harley Quinn":{"Strength":58,"Durability":66,"Weakness":66},
+"Poison Ivy":{"Leadership":70,"Magic":42},
+"Captain Boomerang":{"Combat":84,"Speed":72,"Weakness":76},
+"Lara Croft":{"Strength":58,"Durability":64,"Weakness":70},
+"Mario":{"Strength":85,"Magic":45},
+"Mega Man":{"Strength":76},
+"Sub-Zero":{"Powers":92,"Durability":86},
+"Johnny Cage":{"Powers":80,"Strength":70,"Durability":76,"Leadership":72},
+"Kick-Ass":{"Durability":62,"Combat":70,"Stamina":66,"Weakness":85},
+"Rex Splode":{"Hax":65,"Strength":66},
+"Violet":{"Powers":88,"Hax":78,"Intelligence":74},
+"Jimmy Neutron":{"Hax":88,"Powers":90},
+"Bubbles":{"Strength":88,"Durability":86,"Powers":90},
+"Mermaid Man":{"Powers":68,"Hax":58,"Leadership":74,"Battle IQ":66},
+"Barnacle Boy":{"Powers":60,"Battle IQ":64,"Combat":74},
+"Krillin":{"Strength":70,"Durability":68},
+"Killua":{"Strength":66,"Durability":70,"Hax":72,"Powers":88},
+"Tanjiro Kamado":{"Strength":78,"Durability":76},
+"Gimli":{"Stamina":78,"Durability":82},
+"Frodo":{"Durability":58,"Stamina":72},
+"Ron Weasley":{"Weakness":74},
+"Han Solo":{"Durability":62},
+"Din Djarin":{"Durability":88}
+};
+for(const h of heroes){ if(v1113Balance[h.name]) Object.assign(h.s,v1113Balance[h.name]); }
 
 const superheroExactImages={
   "The Flash":"265-flash-ii.jpg","Black Panther":"106-black-panther.jpg","Doctor Strange":"226-doctor-strange.jpg",
@@ -6270,6 +6324,346 @@ v28LoadApiImages().catch(()=>{});
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-database-compat.js"></script>
+<style id="onlineKitCss">
+/* V11.13.0 ONLINE KIT — universe identity for 1V1 Online, 2v2 and Arena.
+   --u1 accent, --u2 second accent, --uf title face, --ubg backdrop pattern. */
+/* defaults sit in :where() so each [data-uni] theme below can override them */
+:where(#pvpModal,#duoModal,.arena-modal){
+  --u1:#f7c948; --u2:#4cc3ff; --uf:"Anton",Impact,sans-serif; --uglow:rgba(247,201,72,.18);
+  --ubg:none; --you:#4cc3ff; --them:#ff8a3d; --ink:#090c15; --panel:#111626; --line:rgba(255,255,255,.09);
+}
+#pvpModal,#duoModal,.arena-modal{
+  position:relative; isolation:isolate;
+  background:var(--ink); border:1px solid color-mix(in srgb,var(--u1) 38%,transparent);
+  box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4) inset;
+  font-family:"Outfit",system-ui,sans-serif;
+}
+#pvpModal::before,#duoModal::before,.arena-modal::before{
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(120% 60% at 50% -10%,var(--uglow),transparent 60%),var(--ubg);
+}
+[data-uni="marvel"]{--u1:#ed1d24;--u2:#f7c948;--uf:"Anton",Impact,sans-serif;--uglow:rgba(237,29,36,.24);
+  --ubg:repeating-linear-gradient(-58deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px)}
+[data-uni="dc"]{--u1:#1f7bff;--u2:#c9d3e0;--uf:"Russo One",sans-serif;--uglow:rgba(31,123,255,.26);
+  --ubg:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 68% 14%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.5px 1.5px at 84% 58%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 32% 76%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 52% 44%,rgba(201,211,224,.3),transparent 60%)}
+[data-uni="anime"]{--u1:#ff3d7f;--u2:#a78bfa;--uf:"Outfit",sans-serif;--uglow:rgba(255,61,127,.22);
+  --ubg:repeating-conic-gradient(from 0deg at 50% -20%,rgba(255,255,255,.03) 0 1.2deg,transparent 1.2deg 7deg)}
+[data-uni="gaming"]{--u1:#2bff88;--u2:#00d1ff;--uf:"Orbitron",sans-serif;--uglow:rgba(43,255,136,.16);
+  --ubg:linear-gradient(rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px}
+[data-uni="comics"]{--u1:#ffd400;--u2:#ff2e2e;--uf:"Bangers",cursive;--uglow:rgba(255,212,0,.18);
+  --ubg:radial-gradient(rgba(255,212,0,.09) 1.4px,transparent 1.6px) 0 0/12px 12px}
+[data-uni="cartoons"]{--u1:#ff8a1f;--u2:#2ec5ff;--uf:"Outfit",sans-serif;--uglow:rgba(255,138,31,.22);
+  --ubg:radial-gradient(rgba(46,197,255,.07) 7px,transparent 8px) 0 0/46px 46px,radial-gradient(rgba(255,138,31,.06) 5px,transparent 6px) 23px 23px/46px 46px}
+[data-uni="fantasy"]{--u1:#3fbf8a;--u2:#e8c989;--uf:"Cinzel",serif;--uglow:rgba(63,191,138,.2);
+  --ubg:radial-gradient(80% 50% at 50% 120%,rgba(232,201,137,.12),transparent 70%)}
+[data-uni="all"]{--u1:#ff3d7f;--u2:#2bff88;--uf:"Anton",Impact,sans-serif;--uglow:rgba(124,92,255,.24);
+  --ubg:linear-gradient(115deg,rgba(255,61,127,.07),rgba(43,255,136,.05) 45%,rgba(31,123,255,.08))}
+
+/* header titles take the universe's face */
+#pvpModal .pvp-title,#duoModal .duo-title,.arena-modal .arena-top h2{font-family:var(--uf)!important;letter-spacing:.03em;color:#fff;font-weight:400}
+#pvpModal[data-uni="anime"] .pvp-title,#duoModal[data-uni="anime"] .duo-title,.arena-modal[data-uni="anime"] .arena-top h2{font-weight:800;font-style:italic;transform:skewX(-8deg);transform-origin:left}
+#pvpModal[data-uni="cartoons"] .pvp-title,#duoModal[data-uni="cartoons"] .duo-title,.arena-modal[data-uni="cartoons"] .arena-top h2{font-weight:900;text-shadow:3px 3px 0 var(--u2)}
+#pvpModal[data-uni="gaming"] .pvp-title,#duoModal[data-uni="gaming"] .duo-title,.arena-modal[data-uni="gaming"] .arena-top h2{text-shadow:0 0 14px rgba(43,255,136,.55)}
+#pvpModal[data-uni="marvel"] .pvp-title,#duoModal[data-uni="marvel"] .duo-title,.arena-modal[data-uni="marvel"] .arena-top h2{background:var(--u1);padding:0 10px;display:inline-block;border-radius:3px}
+#pvpModal[data-uni="comics"] .pvp-title,#duoModal[data-uni="comics"] .duo-title,.arena-modal[data-uni="comics"] .arena-top h2{color:var(--u1);text-shadow:2px 2px 0 #000;letter-spacing:.06em}
+#pvpModal[data-uni="all"] .pvp-title,#duoModal[data-uni="all"] .duo-title,.arena-modal[data-uni="all"] .arena-top h2{background:linear-gradient(90deg,#ff3d7f,#f7c948,#2bff88,#1f7bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pvpModal .pvp-kicker,#duoModal .duo-kicker{color:var(--u2);letter-spacing:.14em}
+.ok-head-tools{display:flex;gap:8px;align-items:center}
+.ok-snd{white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfe6f5;border-radius:999px;padding:8px 12px;font:600 12px "Outfit",sans-serif;cursor:pointer}
+.ok-snd[aria-pressed="false"]{color:#8b93a7;text-decoration:line-through}
+#pvpModal .pvp-close,#duoModal .duo-close{border-radius:999px}
+#pvpModal button:focus-visible,#duoModal button:focus-visible,.arena-modal button:focus-visible,#pvpModal input:focus-visible,#duoModal input:focus-visible{outline:2px solid var(--u2);outline-offset:2px}
+
+/* lobby opening */
+.ok-hero{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;margin:4px 0 14px;padding:14px;border-radius:20px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--u1) 16%,transparent),transparent 70%);border:1px solid color-mix(in srgb,var(--u1) 30%,transparent)}
+.ok-fan{position:relative;height:150px}
+.ok-fan img{position:absolute;top:8px;width:92px;height:124px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(0,0,0,.5);background:#1a2030}
+.ok-fan img:nth-child(1){left:0;transform:rotate(-10deg)}
+.ok-fan img:nth-child(2){left:38px;top:0;z-index:2;transform:rotate(0deg);border-color:var(--u1)}
+.ok-fan img:nth-child(3){left:76px;transform:rotate(10deg)}
+.ok-uni-name{font:700 13px "Outfit",sans-serif;color:var(--u2)}
+.ok-mode-name{font-family:var(--uf);font-weight:400;font-size:clamp(28px,5vw,44px);line-height:1;margin:4px 0 8px;color:#fff}
+[data-uni="anime"] .ok-mode-name{font-weight:800;font-style:italic}
+[data-uni="cartoons"] .ok-mode-name{font-weight:900;text-shadow:3px 3px 0 var(--u2)}
+[data-uni="comics"] .ok-mode-name{color:var(--u1);text-shadow:3px 3px 0 #000;letter-spacing:.04em}
+.ok-rule{margin:0 0 6px;color:#e7ebf5;font-size:15px;line-height:1.45;max-width:60ch}
+.ok-uni-line{margin:0;color:#8f98ad;font-size:13px}
+@media(max-width:560px){.ok-hero{grid-template-columns:1fr;text-align:center}.ok-fan{width:170px;margin:0 auto;height:140px}.ok-rule{margin-left:auto;margin-right:auto}}
+
+/* in-match header: both sides face off */
+.ok-marquee{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px;margin:0 0 12px}
+.ok-plate{border-radius:14px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.ok-plate b{display:block;font-family:var(--uf);font-weight:400;font-size:22px;line-height:1.1}
+[data-uni="anime"] .ok-plate b,[data-uni="cartoons"] .ok-plate b{font-weight:800}
+.ok-plate small{display:block;color:#9aa3b8;font-size:12px;margin-top:2px}
+.ok-plate.you{border-left:4px solid var(--you)} .ok-plate.you b{color:var(--you)}
+.ok-plate.them{text-align:right;border-right:4px solid var(--them)} .ok-plate.them b{color:var(--them)}
+.ok-plate.live.you{box-shadow:0 0 0 2px var(--you),0 0 26px rgba(76,195,255,.35)}
+.ok-plate.live.them{box-shadow:0 0 0 2px var(--them),0 0 26px rgba(255,138,61,.3)}
+.ok-plate.live::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;animation:okSweep 1.6s ease-in-out infinite}
+.ok-plate.live.you::after{color:var(--you)} .ok-plate.live.them::after{color:var(--them)}
+@keyframes okSweep{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.1%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.ok-vs{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px}
+.ok-vs span{font-family:var(--uf);font-size:30px;color:var(--u1);line-height:1;font-weight:400}
+[data-uni="anime"] .ok-vs span{font-weight:800;font-style:italic}
+.ok-vs small{font-size:11px;color:#8f98ad;margin-top:4px;white-space:nowrap}
+@media(max-width:560px){.ok-plate{padding:8px 10px}.ok-plate b{font-size:17px}.ok-vs span{font-size:22px}.ok-vs{min-width:44px}}
+
+/* result stamp */
+.ok-verdict{text-align:center;margin:6px 0 10px}
+.ok-verdict span{display:inline-block;font-family:var(--uf);font-weight:400;font-size:clamp(34px,8vw,64px);line-height:1;padding:6px 18px;border-radius:8px;animation:okStamp .5s cubic-bezier(.2,1.6,.4,1) both}
+[data-uni="anime"] .ok-verdict span,[data-uni="cartoons"] .ok-verdict span{font-weight:900}
+.ok-verdict.win span{color:#0b1a10;background:#4ade80;box-shadow:0 0 40px rgba(74,222,128,.35)}
+.ok-verdict.loss span{color:#fff;background:#e11d48}
+.ok-verdict.draw span{color:#1a1405;background:#fbbf24}
+@keyframes okStamp{from{transform:scale(1.8) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ok-verdict span,.ok-plate.live::after,.ok-reel img{animation:none!important}}
+
+/* ---------- 1V1 ONLINE ---------- */
+#pvpModal .pvp-card,#duoModal .duo-card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+#pvpModal .pvp-btn.violet,#pvpModal .pvp-btn.sky,#duoModal .duo-btn.gold{background:var(--u1);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+[data-uni="comics"] .pvp-btn.violet,[data-uni="comics"] .pvp-btn.sky,[data-uni="comics"] .duo-btn.gold,
+[data-uni="gaming"] .pvp-btn.violet,[data-uni="gaming"] .pvp-btn.sky,[data-uni="gaming"] .duo-btn.gold{color:#0a0a0a;text-shadow:none}
+#pvpModal .pvp-btn.sky{background:var(--u2);color:#0a0d16;text-shadow:none}
+.ok-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok-mode-card{display:block;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel);color:#fff;cursor:pointer;font:inherit}
+.ok-mode-card:hover{border-color:var(--u1)}
+.ok-mode-card b{display:block;font-family:var(--uf);font-weight:400;font-size:22px;margin-bottom:4px}
+[data-uni="anime"] .ok-mode-card b,[data-uni="cartoons"] .ok-mode-card b{font-weight:800}
+.ok-mode-card span{display:block;color:#aab3c6;font-size:13px;line-height:1.4}
+.ok-mode-card .ok-go{display:inline-block;margin-top:10px;background:var(--u1);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px}
+[data-uni="comics"] .ok-mode-card .ok-go,[data-uni="gaming"] .ok-mode-card .ok-go{color:#0a0a0a}
+.ok-mode-card.ph .ok-go{background:var(--u2);color:#0a0d16}
+.ok-join{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){.ok-modes{grid-template-columns:1fr}}
+#pvpModal .pvp-code{font-family:var(--uf);color:var(--u1);font-weight:400;font-size:52px;letter-spacing:.2em}
+#pvpModal .pvp-spin{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--u1) 22%,transparent),transparent 60%),var(--panel);border:1px solid var(--line)}
+#pvpModal .pvp-spin-name{font-family:var(--uf);font-weight:400;letter-spacing:.02em}
+[data-uni="anime"] .pvp-spin-name,[data-uni="cartoons"] .pvp-spin-name{font-weight:800!important}
+#pvpModal .pvp-spin-label{color:var(--u2)}
+#pvpModal .pvp-slot{background:rgba(255,255,255,.03);border-color:var(--line)}
+#pvpModal .pvp-slot.pvp-you{border-left:3px solid var(--you)}
+#pvpModal .pvp-slot.pvp-them{border-right:3px solid var(--them)}
+#pvpModal .pvp-slot.open{border-color:var(--u1);box-shadow:0 0 0 2px color-mix(in srgb,var(--u1) 35%,transparent);animation:okPulse 1.4s ease-in-out infinite}
+@keyframes okPulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--u1) 20%,transparent)}}
+#pvpModal .pvp-col-title.you{color:var(--you)} #pvpModal .pvp-col-title.enemy{color:var(--them)}
+#pvpModal .pvp-teams>div{min-width:0}
+#pvpModal .pvp-slot-name{overflow-wrap:anywhere;min-width:0}
+@media(max-width:560px){
+  #pvpModal .pvp-teams{gap:8px}
+  #pvpModal .pvp-slot{flex-wrap:wrap;gap:4px 8px;padding:7px 8px}
+  #pvpModal .pvp-slot-role{width:100%;flex:0 0 100%}
+  #pvpModal .pvp-slot-img{width:34px;height:42px;flex-basis:34px}
+  #pvpModal .pvp-slot-name{font-size:14px;flex:1}
+}
+.ok-fit{margin-left:auto;font-size:11px;font-weight:800;color:#0a0d16;background:var(--u2);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ok-h2h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+.ok-h2h-side{display:flex;gap:10px;align-items:center;min-width:0}
+.ok-h2h-side.them{flex-direction:row-reverse;text-align:right}
+.ok-h2h-side img{width:54px;height:68px;object-fit:cover;object-position:top;border-radius:10px;flex:0 0 54px;background:#1a2030}
+.ok-h2h-side b{display:block;font-size:15px;line-height:1.2}
+.ok-h2h-side small{display:block;font-size:12px;color:#9aa3b8;line-height:1.35}
+.ok-h2h-side.won img{outline:3px solid #4ade80}
+.ok-h2h-side.lost{opacity:.72}
+.ok-h2h-mid{text-align:center;min-width:76px;max-width:104px}
+.ok-h2h-side b{overflow-wrap:anywhere}
+.ok-h2h-mid b{display:block;font-family:var(--uf);font-weight:400;font-size:16px;color:var(--u2)}
+.ok-h2h-mid small{display:block;color:#cfd6e4;font-size:12px}
+.ok-h2h-note{grid-column:1/-1;margin:2px 0 0;color:#b8c0d2;font-size:13px;line-height:1.45}
+@media(max-width:560px){.ok-h2h-side img{width:40px;height:52px;flex-basis:40px}.ok-h2h-side small{display:none}.ok-h2h-mid{min-width:64px}}
+
+/* ---------- 2V2 ---------- */
+#duoModal{--duoA:var(--you);--duoB:var(--them)}
+#duoModal .duo-you{color:var(--you)} #duoModal .duo-enemy{color:var(--them)}
+#duoModal .duo-slot{background:rgba(255,255,255,.03);border-color:var(--line)}
+#duoModal .duo-slot b{color:var(--u2)}
+#duoModal .duo-seat{border-color:var(--line);background:var(--panel);border-radius:14px;padding:12px}
+#duoModal .duo-seat.filled{border-style:solid;border-color:var(--u1)}
+#duoModal .duo-seat.me{box-shadow:0 0 0 2px var(--u2)}
+.ok-stage{display:flex;gap:14px;align-items:center;background:radial-gradient(circle at 15% 50%,color-mix(in srgb,var(--u1) 22%,transparent),transparent 55%),var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin:8px 0;position:relative;overflow:hidden}
+.ok-stage img{width:96px;height:124px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid rgba(255,255,255,.8);flex:0 0 96px;background:#1a2030}
+.ok-stage .ok-stage-name{font-family:var(--uf);font-weight:400;font-size:28px;line-height:1.05;color:#fff}
+[data-uni="anime"] .ok-stage-name,[data-uni="cartoons"] .ok-stage-name{font-weight:800!important}
+.ok-stage p{margin:6px 0 0;color:#c9d0de;font-size:14px;line-height:1.45}
+.ok-stamp{position:absolute;right:14px;top:12px;transform:rotate(8deg);border:3px solid #ff3b3b;color:#ff3b3b;font:900 18px "Anton",Impact,sans-serif;letter-spacing:.08em;padding:2px 10px;border-radius:6px;background:rgba(0,0,0,.35)}
+.ok-relay{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.ok-relay span{border-radius:999px;padding:5px 12px;font-weight:800;font-size:12px;border:1px solid var(--line);color:#9aa3b8}
+.ok-relay span.a{color:var(--you)} .ok-relay span.b{color:var(--them)}
+.ok-relay span.now{background:var(--u1);color:#fff;border-color:transparent}
+.ok-relay span.me{outline:2px solid var(--u2)}
+.ok-crown{color:var(--u2);margin-right:4px}
+#duoModal .duo-cap{color:#fff;font:inherit;border-color:var(--line);background:var(--panel)}
+#duoModal .duo-cap:hover{border-color:var(--u1)}
+#duoModal .duo-btn:disabled{opacity:.5;cursor:not-allowed}
+#duoModal[data-omode="blind"] .duo-hidden{filter:none;color:transparent;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 8px,rgba(255,255,255,.04) 8px 16px);border-radius:6px;padding:0 6px}
+.ok-blind-note{font-size:12px;color:#a78bfa;margin:4px 0 0}
+.ok-pick-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ok-pick-btns .duo-btn{flex:1 1 120px}
+
+/* ---------- ARENA ---------- */
+.arena-modal .arena-field{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--u1) 26%,transparent),transparent 55%),linear-gradient(180deg,#151b2c,#090c15);border-color:var(--line)}
+.ok-bars{position:absolute;top:12px;left:12px;right:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ok-bar{height:16px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.ok-bar i{display:block;height:100%;width:0;transition:width .35s ease}
+.ok-bar.you i{background:linear-gradient(90deg,#1e90ff,var(--you))}
+.ok-bar.them{transform:scaleX(-1)} .ok-bar.them i{background:linear-gradient(90deg,#ff5a1f,var(--them))}
+.ok-bars .arena-score{position:static;font-family:var(--uf);font-weight:400;font-size:26px;letter-spacing:.08em}
+.arena-modal .arena-score span{color:#fff}
+.arena-modal .arena-fighter{bottom:22px}
+.arena-modal .arena-fighter img,.arena-modal .arena-ph{width:96px;height:120px;border-radius:14px;object-position:top;border:3px solid var(--you)}
+.arena-modal .arena-fighter.foe img,.arena-modal .arena-fighter.foe .arena-ph{border-color:var(--them)}
+.arena-modal .arena-fighter b{font-family:var(--uf);font-weight:400;font-size:16px}
+.arena-fighter.ok-hit img{animation:okShake .35s}
+.arena-fighter.ok-strike img{animation:okLunge .35s}
+@keyframes okShake{25%{transform:translateX(-6px)}50%{transform:translateX(6px);filter:brightness(1.8)}75%{transform:translateX(-3px)}}
+@keyframes okLunge{50%{transform:scale(1.12)}}
+.arena-fighter.foe.ok-strike img{animation:okLunge .35s}
+.arena-modal .arena-engage{background:var(--u1);color:#fff;font-family:var(--uf);font-weight:400;font-size:20px;letter-spacing:.08em;padding:12px 34px;border-radius:999px}
+[data-uni="comics"] .arena-engage,[data-uni="gaming"] .arena-engage{color:#0a0a0a}
+.arena-modal .arena-engage:disabled{opacity:.45}
+.arena-modal .arena-tactics button.on{background:var(--u1);color:#fff}
+[data-uni="comics"] .arena-tactics button.on,[data-uni="gaming"] .arena-tactics button.on{color:#0a0a0a}
+.arena-modal .arena-tactics .def.on{background:var(--u2);color:#0a0d16}
+.arena-modal .arena-label{color:var(--u1)} .arena-modal .arena-label.def{color:var(--u2)}
+.arena-modal .arena-kicker,.arena-modal .arena-col h3,.arena-modal .arena-slot b{color:var(--u2)}
+.arena-modal .arena-slot.open{outline-color:var(--u1)}
+.arena-modal .arena-line.you{border-left-color:var(--you)} .arena-modal .arena-line.foe{border-left-color:var(--them)}
+.arena-modal .arena-line .pts{color:var(--u2)}
+.arena-modal .arena-top{gap:10px}
+.ok-turn{text-align:center;font-weight:800;font-size:14px;margin:8px 0}
+.ok-turn.you{color:var(--you)} .ok-turn.them{color:var(--them)}
+</style>
+
+<script id="onlineKitJs">
+/* V11.13.0 ONLINE KIT: one look, one sound set and one version check shared by
+   1V1 Online, every 2v2 mode and the Arena. Each universe gets its own colours,
+   title type and backdrop; each mode keeps its own signature on top. */
+(function(){
+  "use strict";
+  const pill=document.querySelector(".version-pill");
+  const VER=((pill&&pill.textContent)||"").trim()||"dev";
+  const UNIS={
+    Marvel:{slug:"marvel", name:"Marvel", line:"Avengers, X-Men, Guardians and the rest of Earth-616."},
+    DC:{slug:"dc", name:"DC", line:"The Justice League, the Bat-Family and the Titans."},
+    Anime:{slug:"anime", name:"Anime", line:"Dragon Ball, Naruto, One Piece, Jujutsu Kaisen and more."},
+    Gaming:{slug:"gaming", name:"Gaming", line:"Halo, God of War, Zelda, Mortal Kombat and more."},
+    Comics:{slug:"comics", name:"Comics", line:"Invincible, The Boys, Spawn, Hellboy and the Turtles."},
+    Cartoons:{slug:"cartoons", name:"Cartoons", line:"The Incredibles, Avatar, Powerpuff Girls and more."},
+    Fantasy:{slug:"fantasy", name:"Fantasy", line:"Star Wars, Harry Potter and Middle-earth."},
+    All:{slug:"all", name:"Every universe", line:"Every hero from every universe in one pool."}
+  };
+  function uni(u){ return UNIS[u]||UNIS.All; }
+  function theme(el, u, modeKey){
+    if(!el) return;
+    el.setAttribute("data-uni", uni(u).slug);
+    if(modeKey) el.setAttribute("data-omode", modeKey);
+  }
+
+  /* ---------- sound: synthesized, nothing to download ---------- */
+  let ctx=null;
+  function on(){ try{ return localStorage.getItem("basSound")!=="off"; }catch(e){ return true; } }
+  function ac(){
+    if(!on()) return null;
+    try{
+      if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ctx=new C(); }
+      if(ctx.state==="suspended") ctx.resume();
+      return ctx;
+    }catch(e){ return null; }
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    const a=ac(); if(!a) return;
+    const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+(t0||0);
+    o.type=type||"sine"; o.frequency.setValueAtTime(f,t);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+  }
+  function noise(t0, dur, vol, from, to){
+    const a=ac(); if(!a) return;
+    const len=Math.max(1,Math.floor(a.sampleRate*dur)), buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(), t=a.currentTime+(t0||0);
+    s.buffer=buf; f.type="bandpass"; f.Q.value=1.2;
+    f.frequency.setValueAtTime(from||800,t); f.frequency.exponentialRampToValueAtTime(to||3000,t+dur);
+    g.gain.setValueAtTime(vol||0.12,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t+dur+0.02);
+  }
+  const SFX={
+    tick(){ tone(1150,0,.035,"square",.035); },
+    reveal(){ tone(660,0,.12,"triangle",.11); tone(990,.09,.2,"triangle",.11); },
+    place(){ tone(190,0,.16,"sine",.2,70); noise(0,.05,.06,2500,1200); },
+    skip(){ noise(0,.28,.09,500,3800); },
+    turn(){ tone(784,0,.14,"sine",.1); tone(1175,.12,.22,"sine",.1); },
+    join(){ [523,659,784].forEach((f,i)=>tone(f,i*.08,.16,"triangle",.1)); },
+    lock(){ [880,1320,1760].forEach((f,i)=>tone(f,0,.6-i*.15,"sine",.07/(i+1))); },
+    steal(){ tone(520,0,.32,"sawtooth",.06,140); noise(.05,.2,.05,1200,400); },
+    hit(){ noise(0,.12,.16,1800,300); tone(120,0,.18,"sine",.22,50); },
+    miss(){ noise(0,.22,.05,3000,6000); },
+    win(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.34,"triangle",.12)); tone(1568,.48,.5,"sine",.06); },
+    lose(){ [440,392,311].forEach((f,i)=>tone(f,i*.16,.34,"triangle",.1)); },
+    draw(){ tone(587,0,.2,"triangle",.1); tone(587,.22,.3,"triangle",.1); }
+  };
+  function play(name){ try{ if(SFX[name]) SFX[name](); }catch(e){} }
+  function soundButton(){
+    return `<button type="button" class="ok-snd" aria-pressed="${on()}" title="Sound">${on()?"Sound on":"Sound off"}</button>`;
+  }
+  // Every sound button on the page shares one setting.
+  document.addEventListener("click", e=>{
+    const b=e.target.closest&&e.target.closest(".ok-snd");
+    if(!b) return;
+    try{ localStorage.setItem("basSound", on()?"off":"on"); }catch(err){}
+    document.querySelectorAll(".ok-snd").forEach(x=>{ x.textContent=on()?"Sound on":"Sound off"; x.setAttribute("aria-pressed", String(on())); });
+    if(on()) play("turn");
+  });
+  // Phones only allow audio after a tap: unlock on the first one.
+  document.addEventListener("pointerdown", ()=>{ if(on()) ac(); }, {once:true, capture:true});
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+  function src(name){
+    const h=(window.heroes||[]).find(x=>x.name===name)||{name};
+    try{ return (window.phPortraitSrc&&window.phPortraitSrc(h))||(window.portraitData&&window.portraitData(h))||""; }catch(e){ return ""; }
+  }
+  /* The lobby's opening: three real portraits from the pool fanned behind the mode name. */
+  function hero(opts){
+    const names=(opts.names||[]).slice();
+    for(let i=names.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [names[i],names[j]]=[names[j],names[i]]; }
+    const trio=names.slice(0,3).map(n=>{ const s=src(n); return s?`<img src="${s}" alt="" onerror="this.style.visibility='hidden'">`:""; }).join("");
+    const U=uni(opts.universe);
+    return `<div class="ok-hero">
+      <div class="ok-fan" aria-hidden="true">${trio}</div>
+      <div class="ok-hero-text">
+        <div class="ok-uni-name">${esc(U.name)}</div>
+        <h3 class="ok-mode-name">${esc(opts.mode)}</h3>
+        <p class="ok-rule">${esc(opts.rule)}</p>
+        <p class="ok-uni-line">${esc(U.line)}</p>
+      </div>
+    </div>`;
+  }
+  /* The in-match header: both sides face off, the side to act is lit. */
+  function marquee(o){
+    return `<div class="ok-marquee" data-turn="${esc(o.turn||"")}">
+      <div class="ok-plate you${o.turn==="you"?" live":""}"><b>${esc(o.you||"You")}</b>${o.youSub?`<small>${esc(o.youSub)}</small>`:""}</div>
+      <div class="ok-vs"><span>VS</span>${o.code?`<small>Room ${esc(o.code)}</small>`:""}</div>
+      <div class="ok-plate them${o.turn==="them"?" live":""}"><b>${esc(o.them||"Rival")}</b>${o.themSub?`<small>${esc(o.themSub)}</small>`:""}</div>
+    </div>`;
+  }
+  function verdict(outcome, text){
+    return `<div class="ok-verdict ${esc(outcome)}"><span>${esc(text)}</span></div>`;
+  }
+  /* Rooms carry the game version so an old cached copy can never sit in a newer match. */
+  function versionProblem(roomVer){
+    if(!roomVer) return "This room was made on an older copy of the game. Ask your friend to refresh and make a new room.";
+    if(roomVer!==VER) return "This room is on version "+roomVer+" and you are on "+VER+". Whoever is older needs to refresh, then make a new room.";
+    return "";
+  }
+  document.querySelectorAll(".ok-snd").forEach(x=>{ x.textContent=on()?"Sound on":"Sound off"; x.setAttribute("aria-pressed", String(on())); });
+  window.BAS_ONLINE={VER, uni, theme, play, soundButton, hero, marquee, verdict, versionProblem, esc, src};
+})();
+</script>
+
 <script id="marvelPvpLogic">
 (function(){
   "use strict";
@@ -6289,6 +6683,13 @@ v28LoadApiImages().catch(()=>{});
   let pvpUniverse = "Marvel";
 
   function $(html){ bodyEl.innerHTML = html; }
+  const OK = window.BAS_ONLINE || {play(){}, theme(){}, marquee(){return "";}, hero(){return "";}, verdict(o,t){return "<h2>"+t+"</h2>";}, versionProblem(){return "";}, VER:"", src(){return "";}};
+  const MODE_INFO = {
+    heroTeam: {name:"Hero Team Duel", rule:"Take turns spinning heroes into Captain, Vice Captain, Tank, Duelist and Support. The team whose heroes fit their roles best wins."},
+    perfectHero: {name:"Perfect Hero Duel", rule:"Take turns spinning heroes into Strength, Speed, Durability, Intelligence and Powers. The better build gets the lower rank and wins."}
+  };
+  const OPEN_SEAT = "open"; // a guest seat nobody holds yet; copies before 11.13 read it as taken
+  function guestOpen(r){ return !r || !r.guestUid || r.guestUid===OPEN_SEAT; }
   function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
   function heroByName(n){ return (window.heroes||[]).find(h => h.name===n) || {name:n, universe:"Marvel"}; }
   function portrait(n, cls){
@@ -6366,26 +6767,25 @@ v28LoadApiImages().catch(()=>{});
   }
 
   async function showLobby(msg){
+    setPvpChrome();
     try{
       const ok = await ensureFirebase();
       if(!ok){ renderSetup(); return; }
     }catch(e){ renderSetup(e.message); return; }
+    const sample = namesFor("heroTeam");
     $ (`
-      <p class="pvp-sub">${pvpUniverse} 1v1. Create a room and send the code, or join one. Rematch stays on the same code if both accept.</p>
-      ${msg ? `<p class="pvp-warn">${esc(msg)}</p>` : ""}
-      <div class="pvp-card">
-        <b>Create room</b>
-        <p class="pvp-status">You host. Friend types your code.</p>
-        <div class="pvp-row">
-          <button type="button" class="pvp-btn violet" data-mode="heroTeam">HERO TEAM 1V1 — ${pvpUniverse.toUpperCase()}</button>
-          <button type="button" class="pvp-btn sky" data-mode="perfectHero">PERFECT HERO 1V1 — ${pvpUniverse.toUpperCase()}</button>
-        </div>
+      ${OK.hero({universe:pvpUniverse, mode:"1V1 Online", rule:"Make a room, send the 4-letter code, and draft against a friend on their own phone.", names:sample})}
+      ${msg ? `<p class="pvp-warn" role="alert">${esc(msg)}</p>` : ""}
+      <div class="ok-modes">
+        <button type="button" class="ok-mode-card ht" data-mode="heroTeam"><b>${MODE_INFO.heroTeam.name}</b><span>${MODE_INFO.heroTeam.rule}</span><span class="ok-go">Create room</span></button>
+        <button type="button" class="ok-mode-card ph" data-mode="perfectHero"><b>${MODE_INFO.perfectHero.name}</b><span>${MODE_INFO.perfectHero.rule}</span><span class="ok-go">Create room</span></button>
       </div>
       <div class="pvp-card">
-        <b>Join room</b>
-        <div class="pvp-row">
-          <input id="pvpJoinCode" class="pvp-input" maxlength="6" placeholder="CODE">
-          <button type="button" class="pvp-btn green" id="pvpJoinBtn">JOIN</button>
+        <b>Join a friend</b>
+        <p class="pvp-status">Type the code from their screen.</p>
+        <div class="ok-join">
+          <input id="pvpJoinCode" class="pvp-input" maxlength="6" placeholder="CODE" autocomplete="off" aria-label="Room code">
+          <button type="button" class="pvp-btn green" id="pvpJoinBtn">Join room</button>
         </div>
       </div>
       <p class="pvp-status"><button type="button" class="pvp-btn ghost" id="pvpEditCfg">Edit Firebase config</button></p>
@@ -6401,7 +6801,7 @@ v28LoadApiImages().catch(()=>{});
     code = randCode();
     iAm = "host";
     const payload = {
-      mode, universe: pvpUniverse, status:"waiting", hostUid: authUid, guestUid: null,
+      mode, universe: pvpUniverse, status:"waiting", hostUid: authUid, guestUid: OPEN_SEAT, ver: OK.VER,
       hostRematch: false, guestRematch: false,
       createdAt: Date.now(), skipLeft: 1, used: [], turn: "host",
       current: null, hostBoard: {}, guestBoard: {},
@@ -6421,7 +6821,10 @@ v28LoadApiImages().catch(()=>{});
     const snap = await db.ref("rooms/"+typed).get();
     if(!snap.exists()){ showLobby("No room with that code."); return; }
     const data = snap.val();
-    if(data.guestUid && data.guestUid !== authUid && data.hostUid !== authUid){
+    if(!MODE_INFO[data.mode]){ showLobby("That code belongs to a different game mode. Open that mode to join it."); return; }
+    const verMsg = OK.versionProblem(data.ver);
+    if(verMsg){ showLobby(verMsg); return; }
+    if(!guestOpen(data) && data.guestUid !== authUid && data.hostUid !== authUid){
       showLobby("That room already has two players."); return;
     }
     code = typed;
@@ -6431,8 +6834,15 @@ v28LoadApiImages().catch(()=>{});
     if(data.hostUid === authUid){ iAm = "host"; }
     else {
       iAm = "guest";
-      if(!data.guestUid){
-        await roomRef.update({ guestUid: authUid, status: "playing" });
+      if(guestOpen(data)){
+        const res = await roomRef.transaction(cur => {
+          if(!cur) return cur;
+          if(!guestOpen(cur) && cur.guestUid!==authUid) return;
+          cur.guestUid = authUid; cur.guestVer = OK.VER;
+          if(cur.status==="waiting") cur.status = "playing";
+          return cur;
+        });
+        if(!res || !res.committed){ showLobby("That room already has two players."); return; }
       }
     }
     listen();
@@ -6446,24 +6856,43 @@ v28LoadApiImages().catch(()=>{});
       room = snap.val();
       if(!room){ showLobby("Room closed."); return; }
       if(prev && prev.status==="done" && room.status==="playing") spinSeen = null;
+      sounds(prev, room);
       draw();
     });
     roomUnsub = () => ref.off("value", cb);
   }
 
+  function count(b){ return Object.keys(b||{}).filter(k=>b[k]).length; }
+  function sounds(prev, cur){
+    if(!prev || !cur) return;
+    if(prev.status==="waiting" && cur.status==="playing"){ OK.play("join"); return; }
+    if(cur.status==="done" && prev.status!=="done"){ OK.play("place"); return; }
+    if(cur.status!=="playing") return;
+    const placed = count(cur.hostBoard)+count(cur.guestBoard) > count(prev.hostBoard)+count(prev.guestBoard);
+    if(placed) OK.play("place");
+    if((cur.skipLeft||0) < (prev.skipLeft||0)) OK.play("skip");
+    if(cur.turn===iAm && prev.turn!==iAm) setTimeout(()=>OK.play("turn"), placed?260:0);
+  }
   function mineBoard(){ return iAm==="host" ? (room.hostBoard||{}) : (room.guestBoard||{}); }
   function theirsBoard(){ return iAm==="host" ? (room.guestBoard||{}) : (room.hostBoard||{}); }
   function myTurn(){ return room && room.turn === iAm && room.status==="playing"; }
-  function namesPool(){
+  function namesPool(){ return namesFor(room.mode); }
+  function namesFor(mode){
     const uni = (room && room.universe) || pvpUniverse || "Marvel";
-    if(room.mode==="heroTeam"){
-      if(uni==="DC") return window.HT_DC_NAMES || [];
-      if(window.HT_EXTRA_NAMES && window.HT_EXTRA_NAMES[uni]) return window.HT_EXTRA_NAMES[uni];
-      return window.HT_MARVEL_NAMES || [];
+    if(mode==="heroTeam"){
+      const roster = new Set((window.heroes||[]).map(h=>h.name));
+      return rawHT(uni).filter(n=>roster.has(n));
     }
     if(uni==="DC") return window.PH_DC_NAMES || [];
     if(window.PH_EXTRA && window.PH_EXTRA[uni]) return window.PH_EXTRA[uni].names || [];
     return window.PH_MARVEL_NAMES || [];
+  }
+  function rawHT(uni){
+    {
+      if(uni==="DC") return window.HT_DC_NAMES || [];
+      if(window.HT_EXTRA_NAMES && window.HT_EXTRA_NAMES[uni]) return window.HT_EXTRA_NAMES[uni];
+      return window.HT_MARVEL_NAMES || [];
+    }
   }
   function pickHero(){
     const pool = namesPool();
@@ -6602,27 +7031,39 @@ v28LoadApiImages().catch(()=>{});
   function slotHtml(label, name, canClick, side){
     const cls = "pvp-slot "+side+(canClick?" open":"");
     const img = name ? portrait(name, "pvp-slot-img") : "";
-    const nm = name ? `<span class="pvp-slot-name">${esc(name)}</span>` : `<span class="pvp-slot-name open-txt">OPEN</span>`;
-    return `<button type="button" class="${cls}" data-slot="${esc(label)}" ${canClick?"":"disabled"}>
+    const nm = name ? `<span class="pvp-slot-name">${esc(name)}</span>` : `<span class="pvp-slot-name open-txt">${canClick?"Place here":"Open"}</span>`;
+    return `<button type="button" class="${cls}" data-slot="${esc(label)}" ${canClick?"":"disabled"} aria-label="${esc(label)}${name?": "+esc(name):canClick?": place here":": open"}">
       <span class="pvp-slot-role">${esc(label)}</span>${img}${nm}
     </button>`;
   }
+  function modeName(){ return (MODE_INFO[room.mode]||MODE_INFO.heroTeam).name; }
 
+  let doneSoundKey = null;
   function draw(){
+    setPvpChrome();
     if(room.status==="waiting"){
+      doneSoundKey = null;
       $ (`
-        <p class="pvp-sub">${room.mode==="heroTeam"?"Hero Team":"Perfect Hero"} room is open. Send this code.</p>
+        ${OK.marquee({you:"You", youSub:"Ready", them:"Rival", themSub:"Not here yet", code:code, turn:""})}
         <div class="pvp-card" style="text-align:center">
-          <div class="pvp-status">ROOM CODE</div>
+          <p class="pvp-status">Send this code to your friend. The ${esc(modeName())} starts as soon as they join.</p>
           <div class="pvp-code">${esc(code)}</div>
-          <p class="pvp-status">Waiting for the other player to join…</p>
+          <div class="pvp-row" style="justify-content:center">
+            <button type="button" class="pvp-btn sky" id="pvpCopy">Copy code</button>
+            <button type="button" class="pvp-btn ghost" id="pvpLeave">Leave room</button>
+          </div>
         </div>
-        <button type="button" class="pvp-btn ghost" id="pvpLeave">LEAVE</button>
       `);
       document.getElementById("pvpLeave").onclick = leave;
+      document.getElementById("pvpCopy").onclick = e => {
+        const btn = e.currentTarget;
+        const done = () => { btn.textContent = "Copied"; };
+        try{ navigator.clipboard.writeText(code).then(done, ()=>{ btn.textContent = code; }); }catch(err){ btn.textContent = code; }
+      };
       return;
     }
     if(room.status==="done"){ drawDone(); return; }
+    doneSoundKey = null;
 
     const mine = mineBoard();
     const theirs = theirsBoard();
@@ -6630,21 +7071,22 @@ v28LoadApiImages().catch(()=>{});
     const canPlace = myTurn() && !!room.current && spinSeen === room.current;
     const youSlots = labels.map(l => slotHtml(l, mine[l], canPlace && !mine[l], "pvp-you")).join("");
     const themSlots = labels.map(l => slotHtml(l, theirs[l], false, "pvp-them")).join("");
-    const turnTxt = myTurn() ? "Your turn" : "Enemy turn";
 
     const pool = namesPool();
     const spinningNow = room.current && spinSeen !== room.current;
     if(spinningNow && spinTimer){
       return;
     }
+    const ph = room.mode==="perfectHero";
+    const stage = "pvp-spin"+(ph?" pvp-ph-stage":"");
     let spinBlock;
     if(spinningNow){
       const fake = pool[Math.floor(Math.random()*Math.max(1,pool.length))] || "…";
-      spinBlock = `<div class="pvp-spin${room.mode==="perfectHero"?" pvp-ph-stage":""}">
-        <div class="pvp-spin-label">SPINNING</div>
+      spinBlock = `<div class="${stage}">
+        <div class="pvp-spin-label">Spinning</div>
         ${portrait(fake, "pvp-hero-img")}
         <div class="pvp-spin-name blur" id="pvpSpinName">${esc(fake)}</div>
-        <div class="pvp-status">Locking in a hero…</div>
+        <div class="pvp-status">Picking a hero…</div>
       </div>`;
       if(spinTimer) clearInterval(spinTimer);
       let ticks = 0;
@@ -6654,40 +7096,42 @@ v28LoadApiImages().catch(()=>{});
         const imgHold = document.querySelector(".pvp-spin img");
         const n = pool[Math.floor(Math.random()*Math.max(1,pool.length))] || "…";
         if(el) el.textContent = n;
+        if(imgHold){ const s = OK.src(n); if(s) imgHold.src = s; }
+        OK.play("tick");
         if(ticks >= 8){
           clearInterval(spinTimer);
           spinTimer = null;
           spinSeen = room.current;
+          OK.play("reveal");
           draw();
         }
       }, 70);
     } else if(room.current){
-      const stage = room.mode==="perfectHero" ? "pvp-spin pvp-ph-stage" : "pvp-spin";
       spinBlock = `<div class="${stage}">
-        <div class="pvp-spin-label">${myTurn()?"YOUR PICK — CHOOSE A SLOT":"THEY ARE PLACING"}</div>
+        <div class="pvp-spin-label">${myTurn()?"Your hero":"Rival's hero"}</div>
         ${portrait(room.current, "pvp-hero-img")}
         <div class="pvp-spin-name">${esc(room.current)}</div>
-        <div class="pvp-status">${myTurn()?"Tap an open slot on your board.":"Wait for them to lock it in."}</div>
+        <div class="pvp-status">${myTurn()?"Tap a glowing slot on your side to place them.":"Your rival is choosing a slot."}</div>
       </div>`;
     } else {
-      const stage = room.mode==="perfectHero" ? "pvp-spin pvp-ph-stage" : "pvp-spin";
       spinBlock = `<div class="${stage}">
-        <div class="pvp-spin-label">${myTurn()?"READY":"WAITING"}</div>
-        <div class="pvp-spin-name">${myTurn()?"SPIN WHEN READY":"ENEMY TURN"}</div>
+        <div class="pvp-spin-label">${myTurn()?"Your turn":"Rival's turn"}</div>
+        <div class="pvp-spin-name">${myTurn()?"Spin for a hero":"Waiting for your rival"}</div>
+        ${room.mode==="heroTeam"?`<div class="pvp-status">${room.skipLeft?"One skip left, shared by both of you.":"The skip has been used."}</div>`:`<div class="pvp-status">No skips in Perfect Hero.</div>`}
       </div>`;
     }
 
     $ (`
-      <p class="pvp-sub">${room.mode==="heroTeam"?"HERO TEAM 1V1":"PERFECT HERO 1V1"} • Room ${esc(code)} • ${turnTxt}${room.mode==="heroTeam"?" • Skip "+(room.skipLeft||0)+" left":""}</p>
+      ${OK.marquee({you:"You", youSub:count(mine)+" of 5 placed", them:"Rival", themSub:count(theirs)+" of 5 placed", code:code, turn: myTurn()?"you":"them"})}
       ${spinBlock}
-      <div class="pvp-row">
-        ${myTurn() && !room.current ? `<button type="button" class="pvp-btn violet" id="pvpSpin">SPIN</button>`:""}
-        ${room.mode==="heroTeam" && myTurn() && room.current && spinSeen===room.current && room.skipLeft ? `<button type="button" class="pvp-btn ghost" id="pvpSkip">SKIP</button>`:""}
-        <button type="button" class="pvp-btn ghost" id="pvpLeave">LEAVE</button>
+      <div class="pvp-row" style="justify-content:center">
+        ${myTurn() && !room.current ? `<button type="button" class="pvp-btn violet" id="pvpSpin">Spin</button>`:""}
+        ${room.mode==="heroTeam" && myTurn() && room.current && spinSeen===room.current && room.skipLeft ? `<button type="button" class="pvp-btn ghost" id="pvpSkip">Skip this hero</button>`:""}
+        <button type="button" class="pvp-btn ghost" id="pvpLeave">Leave</button>
       </div>
       <div class="pvp-teams">
-        <div><div class="pvp-col-title you">YOUR TEAM</div>${youSlots}</div>
-        <div><div class="pvp-col-title enemy">ENEMY TEAM</div>${themSlots}</div>
+        <div><div class="pvp-col-title you">Your team</div>${youSlots}</div>
+        <div><div class="pvp-col-title enemy">Rival's team</div>${themSlots}</div>
       </div>
     `);
     const spin = document.getElementById("pvpSpin");
@@ -6704,47 +7148,53 @@ v28LoadApiImages().catch(()=>{});
     });
   }
 
+  function resultSound(outcome){
+    const key = code+"|"+(room.createdAt||0)+"|"+JSON.stringify([room.hostScore,room.guestScore,room.hostRank,room.guestRank,room.hostBoard,room.guestBoard]);
+    if(doneSoundKey===key) return;
+    const first = doneSoundKey===null;
+    doneSoundKey = key;
+    if(first) setTimeout(()=>OK.play(outcome==="win"?"win":outcome==="loss"?"lose":"draw"), 250);
+  }
+  function h2h(label, a, b, aSub, bSub, mid, aWon, bWon, note){
+    const side = (n, sub, cls) => n
+      ? `<div class="ok-h2h-side ${cls}">${portrait(n,"ok-h2h-img")}<div><b>${esc(n)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div></div>`
+      : `<div class="ok-h2h-side ${cls}"><div><b>Empty</b></div></div>`;
+    return `<div class="ok-h2h">
+      ${side(a, aSub, "you"+(aWon?" won":bWon?" lost":""))}
+      <div class="ok-h2h-mid"><b>${esc(label)}</b>${mid?`<small>${esc(mid)}</small>`:""}</div>
+      ${side(b, bSub, "them"+(bWon?" won":aWon?" lost":""))}
+      ${note?`<p class="ok-h2h-note">${esc(note)}</p>`:""}
+    </div>`;
+  }
+
   function drawDone(){
     if(room.mode==="heroTeam"){
       const myScore = iAm==="host" ? room.hostScore : room.guestScore;
       const theirScore = iAm==="host" ? room.guestScore : room.hostScore;
       const outcome = myScore===theirScore ? "draw" : (myScore>theirScore ? "win" : "loss");
-      const win = outcome==="win" ? "YOU WIN" : outcome==="loss" ? "ENEMY WINS" : "DRAW";
+      const win = outcome==="win" ? "YOU WIN" : outcome==="loss" ? "RIVAL WINS" : "DRAW";
       const mine = mineBoard();
       const theirs = theirsBoard();
-      let rows = "";
       if(window.htSetLeague) window.htSetLeague((room && room.universe) || "Marvel");
+      let rows = "", fitA = 0, fitB = 0;
       ROLES.forEach(role => {
         const a = mine[role] ? heroByName(mine[role]) : null;
         const b = theirs[role] ? heroByName(theirs[role]) : null;
         const as = a && window.htFit ? window.htFit(a, role) : 0;
         const bs = b && window.htFit ? window.htFit(b, role) : 0;
+        fitA += as; fitB += bs;
         const line = window.htCompareLine ? window.htCompareLine(role, a, b, as, bs) : "";
         const an = a && window.htNotes ? window.htNotes(a, role, b) : null;
         const bn = b && window.htNotes ? window.htNotes(b, role, a) : null;
-        const youCls = as>bs+2 ? "win-side" : bs>as+2 ? "loss-side" : "even-side";
-        const enCls = bs>as+2 ? "win-side" : as>bs+2 ? "loss-side" : "even-side";
-        rows += `<div class="pvp-pos">
-          <div class="pvp-pos-title">${esc(role)}</div>
-          <p class="pvp-versus">${esc(line)}</p>
-          <div class="pvp-side ${youCls}">
-            <div class="pvp-side-name pvp-you-text">You — ${a?esc(a.name):"empty"}</div>
-            ${an?`<p class="pvp-plus">+ ${esc(an.plus)}</p><p class="pvp-minus">− ${esc(an.minus)}</p>`:"<p>No pick.</p>"}
-          </div>
-          <div class="pvp-side ${enCls}">
-            <div class="pvp-side-name pvp-enemy-text">Enemy — ${b?esc(b.name):"empty"}</div>
-            ${bn?`<p class="pvp-plus">+ ${esc(bn.plus)}</p><p class="pvp-minus">− ${esc(bn.minus)}</p>`:"<p>No pick.</p>"}
-          </div>
-        </div>`;
+        rows += h2h(role, a&&a.name, b&&b.name, an&&an.plus, bn&&bn.plus, Math.round(as)+" vs "+Math.round(bs), as>bs+2, bs>as+2, line);
       });
+      const synA = Math.round((Number(myScore)||0)-fitA), synB = Math.round((Number(theirScore)||0)-fitB);
+      resultSound(outcome);
       $ (`
         <div class="pvp-result">
-          <div class="pvp-status">HERO TEAM 1V1</div>
-          <div class="pvp-rank ${outcome}">${win}</div>
-          <div class="pvp-scoreline">
-            <div class="pvp-scorebox"><div class="pvp-you-text">YOU</div><div style="font-size:28px;font-weight:900">${myScore}</div></div>
-            <div class="pvp-scorebox"><div class="pvp-enemy-text">ENEMY</div><div style="font-size:28px;font-weight:900">${theirScore}</div></div>
-          </div>
+          ${OK.verdict(outcome, win)}
+          ${OK.marquee({you:"You "+myScore, youSub:synA>0?"Team bonus +"+synA:"No team bonus", them:"Rival "+theirScore, themSub:synB>0?"Team bonus +"+synB:"No team bonus", code:code, turn:outcome==="win"?"you":outcome==="loss"?"them":""})}
+          <p class="pvp-status">Each role compares how well the two heroes fit it. Iconic pairs, like Professor X with Jean Grey, add a team bonus.</p>
         </div>
         ${rows}
         ${rematchBar()}
@@ -6758,28 +7208,17 @@ v28LoadApiImages().catch(()=>{});
       const theirQ = Number(iAm==="host" ? room.guestQuality : room.hostQuality) || 0;
       const tieBreak = myRank===theirRank && myQ!==theirQ;
       const outcome = myRank!==theirRank ? (myRank<theirRank ? "win" : "loss") : (myQ===theirQ ? "draw" : (myQ>theirQ ? "win" : "loss"));
-      const win = outcome==="win" ? "YOU WIN" : outcome==="loss" ? "ENEMY WINS" : "DRAW";
+      const win = outcome==="win" ? "YOU WIN" : outcome==="loss" ? "RIVAL WINS" : "DRAW";
       const mine = mineBoard();
       const theirs = theirsBoard();
+      resultSound(outcome);
       $ (`
         <div class="pvp-result">
-          <div class="pvp-status">PERFECT HERO 1V1 • lower number wins${tieBreak?" • same rank, decided by the stronger picks":""}</div>
-          <div class="pvp-rank ${outcome}">${win}</div>
-          <div class="pvp-scoreline">
-            <div class="pvp-scorebox"><div class="pvp-you-text">YOU</div><div style="font-size:28px;font-weight:900">#${myRank}</div><div class="pvp-you-text">${esc(myTitle||"")}</div></div>
-            <div class="pvp-scorebox"><div class="pvp-enemy-text">ENEMY</div><div style="font-size:28px;font-weight:900">#${theirRank}</div><div class="pvp-enemy-text">${esc(theirTitle||"")}</div></div>
-          </div>
+          ${OK.verdict(outcome, win)}
+          ${OK.marquee({you:"#"+myRank, youSub:myTitle||"", them:"#"+theirRank, themSub:theirTitle||"", code:code, turn:outcome==="win"?"you":outcome==="loss"?"them":""})}
+          <p class="pvp-status">Lower rank wins.${tieBreak?" You tied on rank, so the stronger set of picks decides it.":""}</p>
         </div>
-        <div class="pvp-teams">
-          <div class="pvp-card ${outcome==="win"?"win-card":outcome==="loss"?"loss-card":""}">
-            <div class="pvp-col-title you">YOUR BUILD</div>
-            ${CATS.map(c=>`<div class="pvp-build-row"><span class="pvp-build-cat">${esc(c)}</span><span class="pvp-build-name">${esc(mine[c]||"—")}</span></div>`).join("")}
-          </div>
-          <div class="pvp-card pvp-them-card ${outcome==="loss"?"win-card":outcome==="win"?"loss-card":""}">
-            <div class="pvp-col-title enemy">ENEMY BUILD</div>
-            ${CATS.map(c=>`<div class="pvp-build-row"><span class="pvp-build-cat">${esc(c)}</span><span class="pvp-build-name">${esc(theirs[c]||"—")}</span></div>`).join("")}
-          </div>
-        </div>
+        ${CATS.map(c=>h2h(c, mine[c], theirs[c], "", "", "", false, false, "")).join("")}
         ${rematchBar()}
       `);
     }
@@ -6790,11 +7229,11 @@ v28LoadApiImages().catch(()=>{});
     const mine = iAm==="host" ? room.hostRematch : room.guestRematch;
     const theirs = iAm==="host" ? room.guestRematch : room.hostRematch;
     let status = "";
-    if(mine && !theirs) status = "<p class='pvp-status'>Waiting for the enemy to accept rematch…</p>";
-    else if(!mine && theirs) status = "<p class='pvp-status'>Enemy wants a rematch.</p>";
-    return `<div class="pvp-row">
-      <button type="button" class="pvp-btn green" id="pvpRematchYes" ${mine?"disabled":""}>REMATCH</button>
-      <button type="button" class="pvp-btn ghost" id="pvpRematchNo">BACK TO LOBBY</button>
+    if(mine && !theirs) status = "<p class='pvp-status'>Waiting for your rival to accept the rematch…</p>";
+    else if(!mine && theirs) status = "<p class='pvp-status'>Your rival wants a rematch.</p>";
+    return `<div class="pvp-row" style="justify-content:center">
+      <button type="button" class="pvp-btn green" id="pvpRematchYes" ${mine?"disabled":""}>${mine?"Rematch requested":"Rematch"}</button>
+      <button type="button" class="pvp-btn ghost" id="pvpRematchNo">Back to lobby</button>
     </div>${status}`;
   }
   function bindRematch(){
@@ -6834,8 +7273,12 @@ v28LoadApiImages().catch(()=>{});
   }
 
   function setPvpChrome(){
+    const uniNow = (room && room.universe) || pvpUniverse || "Marvel";
     const t = document.getElementById("pvpTitle");
-    if(t) t.textContent = (pvpUniverse || "Marvel").toUpperCase() + " 1V1";
+    if(t) t.textContent = room && MODE_INFO[room.mode] ? MODE_INFO[room.mode].name : (uniNow==="All"?"Every universe":uniNow) + " 1v1";
+    const k = document.querySelector("#pvpModal .pvp-kicker");
+    if(k) k.textContent = room ? (uniNow==="All"?"Every universe":uniNow)+" 1v1 online" : "Build-A-Superhero online";
+    OK.theme(document.getElementById("pvpModal"), uniNow, room ? room.mode : "lobby");
     const modal = document.getElementById("pvpModal");
     if(modal) modal.setAttribute("aria-label", (pvpUniverse || "Marvel") + " 1v1");
   }
@@ -6949,6 +7392,9 @@ v28LoadApiImages().catch(()=>{});
 "Black Widow":{"take":'Natasha already clocked who on the other pair will blink.',"dump":'Natasha will spend the rest of the draft knowing why you flinched.',"cap":'Natasha as captain already decided who on their pair is the leak.'}
 };
 
+  const OK = window.BAS_ONLINE || {play(){}, theme(){}, marquee(){return "";}, hero(){return "";}, verdict(o,t){return "<h2>"+t+"</h2>";}, versionProblem(){return "";}, VER:"", src(){return "";}};
+  const NAMES = {duo:"Duo Draft", blind:"Blind Partner", relay:"PH Relay", steal:"Steal", captain:"Captain's Call"};
+  const modal = document.getElementById("duoModal");
   let db=null, authUid=null, roomRef=null, roomUnsub=null;
   let room=null, code="", seat=null, variant="duo";
   let localSpinning=false;
@@ -6976,6 +7422,10 @@ v28LoadApiImages().catch(()=>{});
     return slots().filter(s=>!(room.variant==="captain" && s==="Captain") && !b[s]);
   }
   function leaveRoom(){
+    if(roomRef && room && room.status==="lobby" && seat){
+      const s0=seat, ref=roomRef, me=authUid;
+      ref.child("seats/"+s0).transaction(cur=>cur===me?null:undefined).catch(()=>{});
+    }
     if(roomUnsub) roomUnsub();
     roomUnsub=null; roomRef=null; room=null; seat=null; code="";
     localFilled=new Set();
@@ -7021,9 +7471,18 @@ v28LoadApiImages().catch(()=>{});
           }catch(e){ return true; }
         }).map(h=>h.name);
       }
-      return [...new Set(names)];
+      const roster=new Set((window.heroes||[]).map(h=>h.name));
+      return [...new Set(names)].filter(n=>roster.has(n));
     }
-  function blurb(n){ return BLURBS[n] || {take:n+" changes the table.",dump:"Passing "+n+" hands them a problem.",cap:n+" can take the chair."}; }
+  /* Heroes without a hand-written line get one built from their two strongest traits. */
+  const TRAIT={Strength:"raw strength",Speed:"blinding speed",Durability:"a body that will not break",Combat:"elite fighting skill","Battle IQ":"sharp battle instincts",Intelligence:"a genius-level mind",Leadership:"a voice a team follows",Stamina:"stamina that never runs out",Powers:"top-tier powers",Magic:"serious magic",Hax:"rule-breaking abilities"};
+  function blurb(n){
+    if(BLURBS[n]) return BLURBS[n];
+    const h=heroByName(n), st=(h&&h.s)||{};
+    const top=Object.keys(TRAIT).sort((a,b)=>(Number(st[b])||0)-(Number(st[a])||0));
+    const a=TRAIT[top[0]], b=TRAIT[top[1]];
+    return {take:n+" brings "+a+" and "+b+".", dump:"Hand "+n+" over and the other pair gets "+a+".", cap:n+" leads with "+a+" and "+b+"."};
+  }
   function note(n, role){
     try{
       if(window.htSetLeague) window.htSetLeague(currentLeague());
@@ -7062,11 +7521,19 @@ v28LoadApiImages().catch(()=>{});
     variant=v;
     localFilled=new Set();
     window.duoUniverse=currentLeague();
-    if(titleEl) titleEl.textContent = currentLeague().toUpperCase()+" 2V2 — "+VARIANTS[v].title;
+    chrome();
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden","false");
     document.body.style.overflow="hidden";
     showLobby();
+  }
+  function chrome(){
+    const u=(room&&room.universe)||currentLeague();
+    const v=(room&&room.variant)||variant;
+    OK.theme(modal, u, v);
+    if(titleEl) titleEl.textContent=NAMES[v]||"2v2";
+    const k=document.querySelector("#duoModal .duo-kicker");
+    if(k) k.textContent=(u==="All"?"Every universe":u)+" 2v2"+(code?" · room "+code:"");
   }
   function close(){
     overlay.classList.remove("open");
@@ -7077,24 +7544,26 @@ v28LoadApiImages().catch(()=>{});
   }
 
   function showLobby(msg){
+    chrome();
     const V=VARIANTS[variant];
     $(""+
-      `<p class="duo-sub">Four seats: A1+A2 vs B1+B2. Uses the universe you selected. Create a room, send the code, friends claim empty seats.</p>`+
-      (msg?`<p class="duo-sub" style="color:#fb7185">${esc(msg)}</p>`:"")+
-      `<div class="duo-card"><b>This mode</b><p class="duo-note">${esc(modeHelp(variant))}</p></div>`+
-      `<div class="duo-card"><b>Create room</b><div class="duo-row"><button class="duo-btn gold" id="duoCreate">CREATE ${esc(V.title)}</button></div></div>`+
-      `<div class="duo-card"><b>Join room</b><div class="duo-row"><input id="duoJoinCode" class="duo-input" maxlength="6" placeholder="CODE"><button class="duo-btn green" id="duoJoin">JOIN</button></div></div>`
+      OK.hero({universe:currentLeague(), mode:NAMES[variant], rule:modeHelp(variant), names:namesPool()})+
+      (msg?`<p class="duo-sub" role="alert" style="color:#fb7185">${esc(msg)}</p>`:"")+
+      `<div class="duo-card"><b>Four players, two pairs</b><p class="duo-note">Seats A1 and A2 team up against B1 and B2. Make a room and send the code to three friends. A1 starts the match once every seat is filled.</p>
+        <div class="duo-row"><button class="duo-btn gold" id="duoCreate">Create ${esc(NAMES[variant])} room</button></div></div>`+
+      `<div class="duo-card"><b>Join a friend</b><div class="duo-row"><input id="duoJoinCode" class="duo-input" maxlength="6" placeholder="CODE" autocomplete="off" aria-label="Room code"><button class="duo-btn green" id="duoJoin">Join room</button></div></div>`
     );
     document.getElementById("duoCreate").onclick=()=>createRoom();
     document.getElementById("duoJoin").onclick=joinRoom;
+    document.getElementById("duoJoinCode").addEventListener("keydown", e=>{ if(e.key==="Enter") joinRoom(); });
   }
   function modeHelp(v){
     return {
-      duo:"Shared spin from the selected universe. Your pair places into Hero Team roles. No duplicates. One skip for the whole pair. Either teammate can lock while it is your team's turn.",
-      blind:"Same draft as Duo, but you cannot see your teammate's board until the end. Trust, or don't.",
-      relay:"Perfect Hero rules: no skips, five stat slots, no duplicates between pairs. Seats take turns A1 → B1 → A2 → B2. Lower rank wins.",
-      steal:"Hero Team draft. Instead of a skip, your pair can pass one character. The other pair must place that character.",
-      captain:"Before the draft, each pair secretly locks a Captain. That name is removed from the pool. Then you draft the other four roles."
+      duo:"Pairs take turns placing spun heroes into Hero Team roles. Either teammate can place on your turn, and each pair has one skip.",
+      blind:"A Duo Draft where you can't see what your teammate placed until the end. Pick for the team you hope you have.",
+      relay:"Perfect Hero for pairs. Seats take turns one at a time, A1, B1, A2, then B2, filling five stat slots. The lower rank wins.",
+      steal:"A Hero Team draft with no skip. Once per match, your pair can hand the spun hero to the other pair, and they must place it.",
+      captain:"Each pair locks in a Captain from the full list first, and that hero leaves the pool. Then you draft the other four roles."
     }[v];
   }
 
@@ -7103,7 +7572,7 @@ v28LoadApiImages().catch(()=>{});
     code=randCode();
     seat="A1";
     const payload={
-      kind:"2v2", variant, universe:currentLeague(), status:"waiting",
+      kind:"2v2", variant, universe:currentLeague(), status:"lobby", ver:OK.VER,
       seats:{A1:authUid,A2:null,B1:null,B2:null},
       createdAt:Date.now(), used:[], current:null,
       turnTeam:"A", turnSeat:"A1",
@@ -7122,13 +7591,16 @@ v28LoadApiImages().catch(()=>{});
     const snap=await db.ref("duo/"+typed).get();
     if(!snap.exists()){ showLobby("No 2v2 room with that code."); return; }
     const data=snap.val();
+    if(data.kind!=="2v2"){ showLobby("That code belongs to a different game mode."); return; }
     if(roomUnsub){ roomUnsub(); roomUnsub=null; }
     seat=null; room=null; localFilled=new Set();
     const seats=data.seats||{};
     for(const s of SEATS){ if(seats[s]===authUid){ seat=s; break; } }
     const ref=db.ref("duo/"+typed);
     if(!seat){
-      if(data.status && data.status!=="waiting"){ showLobby("That match has already started."); return; }
+      const verMsg=OK.versionProblem(data.ver);
+      if(verMsg){ showLobby(verMsg); return; }
+      if(data.status && data.status!=="lobby"){ showLobby("That match has already started."); return; }
       for(const s of SEATS){
         const r=await ref.child("seats/"+s).transaction(cur=>cur ? undefined : authUid);
         if(r && r.committed){ seat=s; break; }
@@ -7144,14 +7616,34 @@ v28LoadApiImages().catch(()=>{});
   function listen(){
     if(roomUnsub) roomUnsub();
     const ref=roomRef;
+    let prev=null, wasMyTurn=false;
     const cb=ref.on("value", snap=>{
       room=snap.val();
       if(!room){ showLobby("Room closed."); return; }
+      sounds(prev, room, wasMyTurn);
+      prev=room; wasMyTurn=isMyTurn();
       draw();
     });
     roomUnsub=()=>ref.off("value", cb);
   }
 
+  function boardCount(r){ return ["A","B"].reduce((n,t)=>n+Object.values(((r[t]||{}).board)||{}).filter(Boolean).length,0); }
+  function sounds(prev, cur, wasMine){
+    if(!prev || !cur) return;
+    const seated=r=>SEATS.filter(x=>(r.seats||{})[x]).length;
+    if(cur.status==="lobby"){ if(seated(cur)>seated(prev)) OK.play("join"); return; }
+    if(prev.status==="lobby" && cur.status!=="lobby"){ OK.play("join"); return; }
+    if(cur.status==="done") return;
+    const capLocked=["A","B"].some(t=>(cur[t]||{}).captain && !(prev[t]||{}).captain);
+    if(capLocked) OK.play("lock");
+    const placed=boardCount(cur)>boardCount(prev) && !capLocked;
+    if(placed) OK.play("place");
+    if(cur.offer && !prev.offer) OK.play("steal");
+    const skipped=["A","B"].some(t=>((cur[t]||{}).skipLeft||0)<((prev[t]||{}).skipLeft||0));
+    if(skipped) OK.play("skip");
+    else if(cur.current && cur.current!==prev.current && !placed) OK.play("reveal");
+    if(isMyTurn() && !wasMine) setTimeout(()=>OK.play("turn"), placed?260:0);
+  }
   function myTeam(){ return (seat||"").startsWith("A") ? "A" : "B"; }
   function otherTeam(){ return myTeam()==="A"?"B":"A"; }
   function filledSeats(){ const s=room.seats||{}; return SEATS.filter(x=>s[x]).length; }
@@ -7176,7 +7668,7 @@ v28LoadApiImages().catch(()=>{});
   async function startMatch(){
     const V=VARIANTS[room.variant];
     await roomTx(cur=>{
-      if(cur.status!=="waiting") return false;
+      if(cur.status!=="lobby") return false;
       if(V.captain){ Object.assign(cur,{status:"captainPick", current:null, offer:null}); return; }
       const first=pickHero();
       Object.assign(cur,{status:"playing", current:first, used:[first], turnTeam:"A", turnSeat:"A1", offer:null});
@@ -7334,46 +7826,61 @@ v28LoadApiImages().catch(()=>{});
     const team=room[teamKey]||{board:{}};
     const board=team.board||{};
     const mine=teamKey===myTeam();
-    const label=mine?"YOUR PAIR":"ENEMY PAIR";
+    const label=(mine?"Your pair":"Rival pair")+" · Team "+teamKey;
     const klass=mine?"duo-you":"duo-enemy";
-    return `<div class="duo-card"><div class="${klass}">${label}${team.captain?` · Captain locked: ${esc(team.captain)}`:""}</div>
+    return `<div class="duo-card"><div class="${klass}">${esc(label)}</div>
+      ${hide?`<p class="ok-blind-note">Your teammate's picks stay hidden until the end.</p>`:""}
       <div class="duo-board">${slots().map(slot=>{
         const n=board[slot];
-        const hidden=hide && n && !localFilled.has(slot) && !(room.variant==="captain" && slot==="Captain");
+        const capSlot=room.variant==="captain" && slot==="Captain";
+        const hidden=hide && n && !localFilled.has(slot) && !capSlot;
         return `<div class="duo-slot">
           ${n&&!hidden?portrait(n):`<div class="duo-hero"></div>`}
-          <div><b>${esc(slot)}</b><span class="${hidden?"duo-hidden":""}">${n?esc(hidden?"HIDDEN":n):"—"}</span></div>
+          <div><b>${capSlot?`<span class="ok-crown" aria-hidden="true">♛</span>`:""}${esc(slot)}</b><span class="${hidden?"duo-hidden":""}">${n?esc(hidden?"Hidden":n):"Open"}</span></div>
         </div>`;
       }).join("")}</div></div>`;
   }
+  function seatName(s){ return s===seat?"You":s; }
+  function leaveBtn(){ return `<button class="duo-btn ghost" id="duoLeave">Leave room</button>`; }
+  function bindLeave(){ const l=document.getElementById("duoLeave"); if(l) l.onclick=leaveRoom; }
 
+  let doneKey=null;
   function draw(){
-    if(titleEl) titleEl.textContent = String(room.universe||currentLeague()).toUpperCase()+" 2V2 — "+(VARIANTS[room.variant]||{}).title+" · "+code;
-    if(room.status==="waiting"){
+    chrome();
+    if(room.status!=="done") doneKey=null;
+    if(room.status==="lobby"){
       const seats=room.seats||{};
+      const n=filledSeats();
       $(""+
-        `<p class="duo-sub">Code <b>${esc(code)}</b> · ${filledSeats()}/4 seated. You are <b>${esc(seat)}</b>.</p>`+
+        OK.marquee({you:"Team A", youSub:["A1","A2"].map(s=>seats[s]?seatName(s):"open").join(" + "), them:"Team B", themSub:["B1","B2"].map(s=>seats[s]?seatName(s):"open").join(" + "), code:code, turn:""})+
+        `<div class="duo-card" style="text-align:center"><p class="duo-note">Send the code to three friends. ${n}/4 seated. You are <b>${esc(seat)}</b>.</p>
+          <div class="pvp-code" style="font-family:var(--uf);color:var(--u1);font-size:46px;letter-spacing:.2em">${esc(code)}</div></div>`+
         `<div class="duo-row">${SEATS.map(s=>{
           const taken=seats[s];
-          const tag=s.startsWith("A")?"TEAM A":"TEAM B";
-          return `<div class="duo-seat ${taken?"filled":""}">${tag}<br><b>${s}</b><br>${taken?(s===seat?"YOU":"TAKEN"):"OPEN"}</div>`;
+          return `<div class="duo-seat ${taken?"filled":""} ${s===seat?"me":""}">Team ${s[0]}<br><b>${s}</b><br>${taken?(s===seat?"You":"Taken"):"Open"}</div>`;
         }).join("")}</div>`+
-        (seat==="A1" && filledSeats()>=4 ? `<div class="duo-row" style="margin-top:12px"><button class="duo-btn gold" id="duoStart">START</button></div>`:`<p class="duo-sub">Waiting for four players. Host (A1) starts.</p>`)
+        `<div class="duo-row" style="margin-top:12px">`+
+        (seat==="A1" ? `<button class="duo-btn gold" id="duoStart" ${n>=4?"":"disabled"}>${n>=4?"Start match":"Waiting for "+(4-n)+" more"}</button>`:`<p class="duo-sub" style="margin:0;align-self:center">A1 starts the match when all four seats are filled.</p>`)+
+        leaveBtn()+`</div>`
       );
       const st=document.getElementById("duoStart");
       if(st) st.onclick=startMatch;
+      bindLeave();
       return;
     }
     if(room.status==="captainPick"){
       const mine=room[myTeam()]||{};
+      const theirs=room[otherTeam()]||{};
       $(""+
-        `<p class="duo-sub">Each pair locks one Captain. That name leaves the draft.</p>`+
-        `<div class="duo-grid">${boardHtml("A",false)}${boardHtml("B",false)}</div>`+
-        (mine.captain?`<p class="duo-note">Your pair locked <b>${esc(mine.captain)}</b>. ${esc(blurb(mine.captain).cap)}</p>`:
-        `<div class="duo-capgrid">${namesPool().filter(n=>n!==(room[otherTeam()].captain)).map(n=>`
-          <div class="duo-cap" data-cap="${esc(n)}">${portrait(n)}<div>${esc(n)}</div></div>`).join("")}</div>`)
+        OK.marquee({you:"Your pair", youSub:mine.captain?"Captain locked":"Choosing a Captain", them:"Rival pair", themSub:theirs.captain?"Captain locked":"Choosing a Captain", code:code, turn:mine.captain?"them":"you"})+
+        (mine.captain?`<div class="ok-stage">${portrait(mine.captain,"ok-stage-img")}<div><div class="ok-stage-name"><span class="ok-crown" aria-hidden="true">♛</span>${esc(mine.captain)}</div><p>${esc(blurb(mine.captain).cap)}</p><p>Waiting for the other pair to lock theirs.</p></div></div>`:
+        `<p class="duo-sub">Pick your pair's Captain. Either of you can lock it in, and that hero leaves the draft.</p>
+        <div class="duo-capgrid">${namesPool().filter(n=>n!==theirs.captain).map(n=>`
+          <button type="button" class="duo-cap" data-cap="${esc(n)}">${portrait(n)}<div>${esc(n)}</div></button>`).join("")}</div>`)+
+        `<div class="duo-row" style="margin-top:10px">${leaveBtn()}</div>`
       );
       bodyEl.querySelectorAll("[data-cap]").forEach(el=>el.onclick=()=>lockCaptain(el.getAttribute("data-cap")));
+      bindLeave();
       return;
     }
     if(room.status==="done"){
@@ -7385,21 +7892,29 @@ v28LoadApiImages().catch(()=>{});
         const ra=a.rank||99999, rb=b.rank||99999;
         winner = ra<rb ? "A" : rb<ra ? "B" : (sa>sb ? "A" : sb>sa ? "B" : "draw");
       }else winner = sa>sb ? "A" : sb>sa ? "B" : "draw";
-      const mine=myTeam();
-      const verdict = winner==="draw" ? "DRAW" : (winner===mine ? "YOUR PAIR WINS" : "ENEMY PAIR WINS");
-      const vcls = winner==="draw" ? "" : (winner===mine ? "duo-win" : "duo-lose");
-      const head=(k,r)=>`<div class="${k===mine?"duo-you":"duo-enemy"}">TEAM ${k}${k===mine?" (YOU)":""} ${ph?("RANK "+(r.rank||"—")):("SCORE "+(r.score||0))}</div>`;
-      const cardStyle=k=>winner==="draw"?"":(k===winner?' style="border-color:#22c55e"':' style="border-color:#ef4444"');
+      const mine=myTeam(), other=otherTeam();
+      const outcome = winner==="draw" ? "draw" : (winner===mine ? "win" : "loss");
+      const verdict = winner==="draw" ? "DRAW" : (winner===mine ? "YOUR PAIR WINS" : "RIVAL PAIR WINS");
+      const key=code+"|"+JSON.stringify([a.board,b.board,sa,sb]);
+      if(doneKey!==key){ const first=doneKey===null; doneKey=key; if(first) setTimeout(()=>OK.play(outcome==="win"?"win":outcome==="loss"?"lose":"draw"),200); }
+      const tag=r=>ph?("Rank #"+(r.rank||"—")):("Score "+(r.score||0));
+      const mr=room[mine]||{}, orr=room[other]||{};
       $(""+
-        `<p class="duo-sub ${vcls}">${verdict} · Code ${esc(code)}</p>`+
+        OK.verdict(outcome, verdict)+
+        OK.marquee({you:"Team "+mine, youSub:tag(mr), them:"Team "+other, themSub:tag(orr), code:code, turn:outcome==="win"?"you":outcome==="loss"?"them":""})+
+        `<p class="duo-sub" style="text-align:center">${ph?"Lower rank wins.":"Scores add up how well each hero fits their role, plus bonuses for iconic pairs."}</p>`+
         `<div class="duo-grid">
-          <div class="duo-card"${cardStyle("A")}>${head("A",a)}${recap(a.board||{}, b.board||{})}</div>
-          <div class="duo-card"${cardStyle("B")}>${head("B",b)}${recap(b.board||{}, a.board||{})}</div>
+          <div class="duo-card"${winner===mine?' style="border-color:#22c55e"':''}><div class="duo-you">Your pair · Team ${mine}</div>${recap(mr.board||{})}</div>
+          <div class="duo-card"${winner===other?' style="border-color:#22c55e"':''}><div class="duo-enemy">Rival pair · Team ${other}</div>${recap(orr.board||{})}</div>
         </div>`+
-        `<div class="duo-row" style="margin-top:12px"><button class="duo-btn ghost" id="duoBack">BACK TO LOBBY</button></div>`
+        `<div class="duo-row" style="margin-top:12px;justify-content:center">`+
+        (seat==="A1"?`<button class="duo-btn gold" id="duoAgain">Play again, same room</button>`:`<p class="duo-sub" style="margin:0;align-self:center">A1 can start another match in this room.</p>`)+
+        `<button class="duo-btn ghost" id="duoBack">Back to lobby</button></div>`
       );
       const back=document.getElementById("duoBack");
       if(back) back.onclick=leaveRoom;
+      const again=document.getElementById("duoAgain");
+      if(again) again.onclick=playAgain;
       return;
     }
 
@@ -7411,38 +7926,61 @@ v28LoadApiImages().catch(()=>{});
     const offer=room.offer;
     const canAct=isMyTurn();
     const team=room[myTeam()]||{};
+    const relay=V.ph?`<div class="ok-relay" aria-label="Turn order">${["A1","B1","A2","B2"].map(s=>`<span class="${s[0].toLowerCase()} ${room.turnSeat===s?"now":""} ${s===seat?"me":""}">${s===seat?"You ("+s+")":s}</span>`).join("")}</div>`:"";
+    let status;
+    if(offer) status = offer.toTeam===myTeam() ? "The rival pair handed you this hero. Your pair must place it." : "You handed this hero to the rival pair. They must place it.";
+    else if(V.ph) status = canAct ? "Your turn. Place this hero in one of your pair's stat slots." : "Waiting for "+room.turnSeat+".";
+    else status = canAct ? "Your pair's turn. Either of you can place this hero." : "Waiting for the rival pair.";
+    const extras=[];
+    if(V.skip) extras.push("Skips left: "+(team.skipLeft||0));
+    if(V.steal) extras.push("Steals left: "+(team.stealLeft||0));
     $(""+
-      `<p class="duo-sub">You are <b>${esc(seat)}</b> on Team ${esc(myTeam())}. ${offer?("STOLEN PICK — Team "+offer.toTeam+" must place "+offer.name+"."):(canAct?"Your pair can act.":"Wait for the other pair.")}</p>`+
-      `<div class="duo-card" style="display:flex;gap:12px;align-items:center">
-        ${current?portrait(current,"duo-hero big"):""}
-        <div><b>${esc(current||"…")}</b>
-          <div class="duo-note">${esc(offer?b.dump:b.take)}</div>
+      OK.marquee({you:"Your pair", youSub:"Team "+myTeam()+(extras.length?" · "+extras.join(" · "):""), them:"Rival pair", themSub:"Team "+otherTeam(), code:code, turn:canAct?"you":"them"})+
+      relay+
+      `<div class="ok-stage">
+        ${current?portrait(current,"ok-stage-img"):""}
+        <div><div class="ok-stage-name">${esc(current||"…")}</div>
+          <p>${esc(status)}</p>
+          <p class="duo-note">${esc(offer?b.dump:b.take)}</p>
         </div>
+        ${offer?`<div class="ok-stamp">STOLEN</div>`:""}
       </div>`+
-      (canAct?`<div class="duo-pick">${slots().filter(sl=>{
+      (canAct?`<div class="ok-pick-btns">${slots().filter(sl=>{
         const board=room[offer?offer.toTeam:myTeam()].board||{};
         if(room.variant==="captain" && sl==="Captain") return false;
         return !board[sl];
       }).map(sl=>`<button class="duo-btn gold" data-slot="${sl}">${sl}</button>`).join("")}
-        ${V.skip && (team.skipLeft||0)>0 && !offer?`<button class="duo-btn ghost" id="duoSkip">SKIP (${team.skipLeft})</button>`:""}
-        ${V.steal && (team.stealLeft||0)>0 && !offer && openSlotsFor(otherTeam()).length?`<button class="duo-btn red" id="duoPass">PASS TO THEM (${team.stealLeft})</button>`:""}
-      </div>`:`<p class="duo-note">Waiting.</p>`)+
-      `<div class="duo-grid">${boardHtml("A", hideAlly && myTeam()==="A")}${boardHtml("B", hideAlly && myTeam()==="B")}</div>`
+        ${V.skip && (team.skipLeft||0)>0 && !offer?`<button class="duo-btn ghost" id="duoSkip">Skip (${team.skipLeft} left)</button>`:""}
+        ${V.steal && (team.stealLeft||0)>0 && !offer && openSlotsFor(otherTeam()).length?`<button class="duo-btn red" id="duoPass">Hand to rival pair (${team.stealLeft} left)</button>`:""}
+      </div>`:"")+
+      `<div class="duo-grid">${boardHtml(myTeam(), hideAlly)}${boardHtml(otherTeam(), false)}</div>`+
+      `<div class="duo-row" style="margin-top:10px">${leaveBtn()}</div>`
     );
     bodyEl.querySelectorAll("[data-slot]").forEach(btn=>btn.onclick=()=>place(btn.getAttribute("data-slot")));
     const sk=document.getElementById("duoSkip"); if(sk) sk.onclick=()=>skipOrPass("skip");
     const ps=document.getElementById("duoPass"); if(ps) ps.onclick=()=>skipOrPass("steal");
+    bindLeave();
   }
 
-  function recap(board, other){
+  async function playAgain(){
+    if(seat!=="A1") return;
+    localFilled=new Set();
+    await roomTx(cur=>{
+      if(cur.status!=="done") return false;
+      const fresh=()=>({board:{}, skipLeft:1, stealLeft:1, captain:null, done:false, score:null, rank:null});
+      Object.assign(cur,{status:"lobby", used:[], current:null, turnTeam:"A", turnSeat:"A1", offer:null, A:fresh(), B:fresh(), ver:OK.VER});
+    });
+  }
+
+  function recap(board){
     return slots().map(slot=>{
       const n=board[slot];
-      if(!n) return `<div class="duo-slot"><div><b>${esc(slot)}</b><span>—</span></div></div>`;
-      const notes=note(n, slot);
+      if(!n) return `<div class="duo-slot"><div><b>${esc(slot)}</b><span>Empty</span></div></div>`;
+      const ph=VARIANTS[room.variant].ph;
+      const notes=ph?null:note(n, slot);
       const flavor=blurb(n);
-      return `<div class="duo-slot">${portrait(n)}<div><b>${esc(slot)}</b><span>${esc(n)}</span>
-        <div class="duo-note">+ ${esc(notes.plus||flavor.take)}</div>
-        <div class="duo-note">− ${esc(notes.minus||flavor.dump)}</div>
+      return `<div class="duo-slot">${portrait(n)}<div><b>${room.variant==="captain"&&slot==="Captain"?`<span class="ok-crown" aria-hidden="true">♛</span>`:""}${esc(slot)}</b><span>${esc(n)}</span>
+        ${notes?`<div class="duo-note">+ ${esc(notes.plus||flavor.take)}</div><div class="duo-note">− ${esc(notes.minus||flavor.dump)}</div>`:""}
       </div></div>`;
     }).join("");
   }
@@ -7486,8 +8024,8 @@ v28LoadApiImages().catch(()=>{});
 <div id="arenaOverlay">
   <div class="arena-modal">
     <div class="arena-top">
-      <h2 id="arenaHeading">ARENA 1V1 · BUILD THEN FIGHT</h2>
-      <button type="button" class="arena-close" id="arenaClose">CLOSE</button>
+      <h2 id="arenaHeading">Arena</h2>
+      <div class="ok-head-tools"><button type="button" class="ok-snd" aria-pressed="true">Sound on</button><button type="button" class="arena-close" id="arenaClose">CLOSE</button></div>
     </div>
     <div id="arenaLobby" class="arena-lobby" style="display:none">
       <div class="arena-note">Create a room or join a friend. Both of you build 13 slots, then fight first to 11.</div>
@@ -7515,7 +8053,7 @@ v28LoadApiImages().catch(()=>{});
 
     <div id="arenaFight" style="display:none">
       <div class="arena-field">
-        <div class="arena-score"><span id="arenaYouScore">0</span> — <span id="arenaFoeScore">0</span></div>
+        <div class="ok-bars"><div class="ok-bar you" aria-hidden="true"><i id="arenaYouBar"></i></div><div class="arena-score" aria-label="Score, first to 11"><span id="arenaYouScore">0</span> — <span id="arenaFoeScore">0</span></div><div class="ok-bar them" aria-hidden="true"><i id="arenaFoeBar"></i></div></div>
         <div class="arena-fighter you"><div id="arenaYouFace" class="arena-ph"></div><b id="arenaYouName">YOUR BUILD</b></div>
         <div class="arena-fighter foe"><div id="arenaFoeFace" class="arena-ph"></div><b id="arenaFoeName">RIVAL</b></div>
       </div>
@@ -7553,6 +8091,19 @@ v28LoadApiImages().catch(()=>{});
   const closeBtn=document.getElementById("arenaClose");
   if(!overlay||!openBtn) return;
   const CATS=["Build","Strength","Speed","Durability","Combat","Battle IQ","Intelligence","Leadership","Stamina","Powers","Magic","Hax","Weakness"];
+  const OK = window.BAS_ONLINE || {play(){}, theme(){}, versionProblem(){return "";}, VER:""};
+  const modalEl=overlay.querySelector(".arena-modal");
+  function leagueNow(){ return window.basLeague || (document.querySelector(".mode.active")||{getAttribute(){return "All";}}).getAttribute("data-filter") || "All"; }
+  function themeArena(){ OK.theme(modalEl, leagueNow(), online?"arenaOnline":"arena"); }
+  function flash(attackerIsYou, hit){
+    const a=document.querySelector(attackerIsYou?".arena-fighter.you":".arena-fighter.foe");
+    const t=document.querySelector(attackerIsYou?".arena-fighter.foe":".arena-fighter.you");
+    [a,t].forEach(el=>el&&el.classList.remove("ok-strike","ok-hit"));
+    void (a&&a.offsetWidth);
+    if(a) a.classList.add("ok-strike");
+    if(hit && t) t.classList.add("ok-hit");
+    OK.play(hit?"hit":"miss");
+  }
   let draft={}, used=new Set(), current=null, spinning=false;
   let you=null, foe=null, off="balanced", def="balanced", youPts=0, foePts=0, over=false;
 
@@ -7619,10 +8170,12 @@ v28LoadApiImages().catch(()=>{});
       const flash=p[Math.floor(Math.random()*p.length)];
       face(document.getElementById("arenaDraftFace"), flash);
       document.getElementById("arenaDraftName").textContent=flash.name;
+      OK.play("tick");
       ticks++;
       if(ticks>=max){
         clearInterval(timer);
         current=pick;
+        OK.play("reveal");
         face(document.getElementById("arenaDraftFace"), current);
         document.getElementById("arenaDraftName").textContent=current.name;
         spinning=false;
@@ -7634,6 +8187,7 @@ v28LoadApiImages().catch(()=>{});
   function place(cat){
     if(!current || draft[cat]) return;
     draft[cat]=current;
+    OK.play("place");
     used.add(current.name);
     current=null;
     document.getElementById("arenaDraftName").textContent="Spin again";
@@ -7692,6 +8246,7 @@ v28LoadApiImages().catch(()=>{});
     const chance=Math.min(.88, Math.max(.18, (atk+8)/(atk+den+16)));
     const hit=Math.random()<chance;
     const an=lead(attacker), dn=lead(defender);
+    flash(attackerIsYou, hit);
     if(hit){
       log(attackerIsYou?"you":"foe", `${an.name} ${pick(lines[style]||lines.balanced)} ${dn.name}.`, 1);
       return 1;
@@ -7702,9 +8257,13 @@ v28LoadApiImages().catch(()=>{});
   function score(){
     document.getElementById("arenaYouScore").textContent=youPts;
     document.getElementById("arenaFoeScore").textContent=foePts;
+    const yb=document.getElementById("arenaYouBar"), fb=document.getElementById("arenaFoeBar");
+    if(yb) yb.style.width=Math.min(100,youPts/11*100)+"%";
+    if(fb) fb.style.width=Math.min(100,foePts/11*100)+"%";
   }
   function finish(){
     over=true;
+    setTimeout(()=>OK.play(youPts>=11?"win":"lose"),350);
     document.getElementById("arenaStatus").textContent = youPts>=11 ? "YOU WIN THE ARENA." : "RIVAL TAKES THE ARENA.";
     document.getElementById("arenaEngage").textContent="REMATCH BUILD";
   }
@@ -7715,8 +8274,20 @@ v28LoadApiImages().catch(()=>{});
         return (typeof heroCategory==="function"?heroCategory(h):h.universe)===activeFilter;
       }catch(e){ return true; }
     }).filter(h=>!used.has(h.name));
-    const rival={};
-    CATS.forEach(c=>{ if(p.length) rival[c]=p[Math.floor(Math.random()*p.length)]; });
+    /* The rival drafts like a player: for each slot it sees three heroes and keeps the best fit.
+       A purely random rival lost almost every fight. */
+    const rival={}, taken=new Set();
+    CATS.forEach(c=>{
+      const left=p.filter(h=>!taken.has(h.name));
+      if(!left.length) return;
+      let best=null;
+      for(let k=0;k<3;k++){
+        const h=left[Math.floor(Math.random()*left.length)];
+        const v=c==="Weakness"?-(Number(h.s[c])||0):(Number(h.s[c])||0);
+        if(!best || v>best.v) best={h,v};
+      }
+      rival[c]=best.h; taken.add(best.h.name);
+    });
     return rival;
   }
   function startFight(){
@@ -7724,7 +8295,7 @@ v28LoadApiImages().catch(()=>{});
     youPts=0; foePts=0; over=false;
     document.getElementById("arenaDraft").style.display="none";
     document.getElementById("arenaFight").style.display="block";
-    document.getElementById("arenaHeading").textContent="ARENA 1V1 · FIRST TO 11";
+    document.getElementById("arenaHeading").textContent="Arena fight";
     document.getElementById("arenaLog").innerHTML="";
     document.getElementById("arenaEngage").textContent="ENGAGE";
     document.getElementById("arenaStatus").textContent="First to 11. Change tactics whenever you want.";
@@ -7741,9 +8312,10 @@ v28LoadApiImages().catch(()=>{});
     const lobby=document.getElementById("arenaLobby");
     if(lobby && !online) lobby.style.display="none";
     draft={}; used=new Set(); current=null; you=null; foe=null;
+    themeArena();
     document.getElementById("arenaDraft").style.display="block";
     document.getElementById("arenaFight").style.display="none";
-    document.getElementById("arenaHeading").textContent="ARENA 1V1 · BUILD YOUR HERO";
+    document.getElementById("arenaHeading").textContent="Arena build";
     document.getElementById("arenaDraftName").textContent="Ready to spin";
     face(document.getElementById("arenaDraftFace"), null);
     renderDraft();
@@ -7838,6 +8410,10 @@ v28LoadApiImages().catch(()=>{});
   }
   function applyRoom(val){
     if(!val) return;
+    const prevGuest=applyRoom.guest;
+    applyRoom.guest=!!val.guestUid;
+    if(val.guestUid && !prevGuest && applyRoom.seen) OK.play("join");
+    applyRoom.seen=true;
     document.getElementById("arenaLobbyStatus").textContent = "Room "+code+" · "+(val.guestUid?"2/2 connected":"waiting for friend");
     if(val.status==="fighting" || (val.hostDone && val.guestDone)){
       you=fat(iAm==="host"?val.hostBoard:val.guestBoard);
@@ -7850,6 +8426,18 @@ v28LoadApiImages().catch(()=>{});
       youPts=iAm==="host"?(val.hostPts||0):(val.guestPts||0);
       foePts=iAm==="host"?(val.guestPts||0):(val.hostPts||0);
       score();
+      const logN=(val.log||[]).length, seenN=Number(document.getElementById("arenaLog").dataset.n||0);
+      if(logN>seenN){
+        const last=val.log[logN-1]||{};
+        flash(last.who===iAm, !!last.pts);
+      }
+      const eng=document.getElementById("arenaEngage");
+      if(!((val.hostPts||0)>=11 || (val.guestPts||0)>=11)){
+        const mine=val.turn===iAm;
+        eng.disabled=!mine;
+        eng.textContent=mine?"ATTACK":"RIVAL ATTACKING";
+        document.getElementById("arenaStatus").textContent=mine?"Your attack. Pick your offense and defense, then attack.":"Your rival is attacking. You can still change your defense.";
+      }else eng.disabled=false;
       if(val.log && !document.getElementById("arenaLog").dataset.n || Number(document.getElementById("arenaLog").dataset.n||0)!==(val.log||[]).length){
         const box=document.getElementById("arenaLog");
         box.innerHTML="";
@@ -7864,8 +8452,9 @@ v28LoadApiImages().catch(()=>{});
         box.dataset.n=String((val.log||[]).length);
       }
       if((val.hostPts||0)>=11 || (val.guestPts||0)>=11){
-        over=true;
         const iWon=(iAm==="host"?val.hostPts:val.guestPts)>=11;
+        if(!over) setTimeout(()=>OK.play(iWon?"win":"lose"),350);
+        over=true;
         document.getElementById("arenaStatus").textContent=iWon?"YOU WIN THE ARENA.":"RIVAL TAKES THE ARENA.";
         document.getElementById("arenaEngage").textContent="BACK TO LOBBY";
       }
@@ -7874,9 +8463,9 @@ v28LoadApiImages().catch(()=>{});
   function startFightFromOnline(val){
     youPts=0; foePts=0; over=false;
     document.getElementById("arenaFight").style.display="block";
-    document.getElementById("arenaHeading").textContent="ARENA 1V1 ONLINE · FIRST TO 11";
+    document.getElementById("arenaHeading").textContent="Arena online fight";
     document.getElementById("arenaLog").innerHTML="";
-    delete document.getElementById("arenaLog").dataset.n;
+    document.getElementById("arenaLog").dataset.n="0";
     document.getElementById("arenaEngage").textContent="ENGAGE";
     face(document.getElementById("arenaYouFace"), lead(you));
     face(document.getElementById("arenaFoeFace"), lead(foe));
@@ -7891,7 +8480,7 @@ v28LoadApiImages().catch(()=>{});
     code=code6(); iAm="host";
     roomRef=db.ref("rooms/"+code);
     await roomRef.set({
-      mode:"arena", status:"drafting", createdAt:Date.now(),
+      mode:"arena2", ver:OK.VER, status:"drafting", createdAt:Date.now(),
       hostUid: firebase.auth().currentUser.uid, guestUid:null,
       hostBoard:{}, guestBoard:{}, hostDone:false, guestDone:false,
       hostPts:0, guestPts:0, turn:"host", log:[]
@@ -7901,6 +8490,7 @@ v28LoadApiImages().catch(()=>{});
   }
   function attach(){
     if(unsub) unsub();
+    applyRoom.seen=false; applyRoom.guest=false;
     const ref=roomRef;
     const cb=ref.on("value", snap=>applyRoom(snap.val()));
     unsub=()=>ref.off("value", cb);
@@ -7911,7 +8501,10 @@ v28LoadApiImages().catch(()=>{});
     if(!code) return;
     roomRef=db.ref("rooms/"+code);
     const snap=await roomRef.get();
-    if(!snap.exists() || (snap.val()||{}).mode!=="arena"){ document.getElementById("arenaLobbyStatus").textContent="No arena room with that code."; return; }
+    const sv=snap.exists()?snap.val():null;
+    if(!sv || (sv.mode!=="arena2" && sv.mode!=="arena")){ document.getElementById("arenaLobbyStatus").textContent="No arena room with that code."; roomRef=null; return; }
+    const verMsg=OK.versionProblem(sv.mode==="arena2"?sv.ver:"");
+    if(verMsg){ document.getElementById("arenaLobbyStatus").textContent=verMsg; roomRef=null; return; }
     const me=firebase.auth().currentUser.uid;
     if(snap.val().hostUid===me){ iAm="host"; }
     else{
@@ -7923,10 +8516,11 @@ v28LoadApiImages().catch(()=>{});
     attach();
   }
   function openOnline(){
+    online=true;
     openDraft(true);
     online=true;
     document.getElementById("arenaLobby").style.display="block";
-    document.getElementById("arenaHeading").textContent="ARENA 1V1 ONLINE";
+    document.getElementById("arenaHeading").textContent="Arena online";
   }
   if(onlineBtn) onlineBtn.onclick=openOnline;
   const createBtn=document.getElementById("arenaCreate");
