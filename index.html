@@ -1144,8 +1144,9 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
     <div class="changelog-entry current">
 <div class="changelog-entry-head"><div class="changelog-version">V12.1.0</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
-<div class="changelog-subtitle">Faster loading, safer online rooms and a balance check</div>
+<div class="changelog-subtitle">Matching portraits, faster loading, safer online rooms and a balance check</div>
 <ul>
+<li><b>Matching portraits:</b> every character now has a picture in the same size, framing and lighting. Comic art comes first, then official animation or game art. Each character looks the same in every mode, and Doomsday's cast matches too.</li>
 <li><b>Much faster to open:</b> pictures now load when they are needed instead of all at once before the game starts.</li>
 <li><b>Get back into your room:</b> if your phone reloads the page while you send the code, the code is waiting for you. Press Join to carry on.</li>
 <li><b>Connection notice:</b> online modes tell you when you lose connection and when you are back.</li>
@@ -2585,118 +2586,6 @@ const superheroExactImages={
   SuperHero API does not contain the character.  ACDB is a useful anime source
   because it indexes individual character records and images, including Alucard.
 */
-const sourceImages={
-  "Starlight":"https://img-s1.onedio.com/id-65a64452f4b5fb1597c42d86/rev-0/w-600/h-714/f-jpg/s-4ec48404c8706018f3b01691e9f0a2ab046e3d62.jpg",
-  // Anime / animation: only characters that were previously using fallback art.
-  // These additions do NOT change any of the working SuperHero API portraits.
-  "Alucard":"https://upload.wikimedia.org/wikipedia/en/8/81/Hellsing_manga.jpg",
-  "Aang":"https://upload.wikimedia.org/wikipedia/en/8/86/Avatar_Aang.png",
-  "Luffy":"https://upload.wikimedia.org/wikipedia/en/c/cb/Monkey_D_Luffy.png",
-  "Naruto":"https://a.storyblok.com/f/178900/960x540/3c17a5dff4/naruto.jpg",
-  "Ichigo":"https://imgix.ranker.com/user_node_img/50081/1001610696/original/to-shatter-fate-photo-u1?auto=format&dpr=2&fit=crop&fm=pjpg&q=60&w=355",
-  "Saitama":"https://s3.zerochan.net/3440337",
-
-  // Mortal Kombat / gaming.
-  "Liu Kang":"https://upload.wikimedia.org/wikipedia/en/e/e2/LiuKangshaolinmonks.jpg",
-  "Scorpion":"https://commons.wikimedia.org/wiki/Special:FilePath/Scorpion_Mortal_Kombat_X.png",
-  "Sub-Zero":"https://upload.wikimedia.org/wikipedia/en/8/8e/Sub-Zero_(Mortal_Kombat).png",
-  "Kratos":"https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A280%2Ccw%3A720%2Cch%3A720%2Cq%3A80%2Cw%3A720/M6H4qM5L4vTtj3GkZ54ZoR.jpg",
-
-  // Comics / TV / film.
-  "Invincible":"https://comicvine.gamespot.com/a/uploads/original/11128/111289540/5943405-8515368604-34809.jpg",
-  "Hellboy":"https://upload.wikimedia.org/wikipedia/en/1/15/Hellboy_-_The_Crooked_Man_and_Others.jpg",
-  "Homelander":"https://s3.amazonaws.com/comicgeeks/characters/avatars/24004.jpg?t=1655156373",
-  "Omni-Man":"https://comicvine.gamespot.com/a/uploads/original/11128/111289540/5943405-8515368604-34809.jpg"
-  ,"Ben 10":"https://commons.wikimedia.org/wiki/Special:FilePath/Ben%2010%202016.png"
-  ,"Danny Phantom":"https://commons.wikimedia.org/wiki/Special:FilePath/Danny%20Phantom.png"
-  ,"Samurai Jack":"https://commons.wikimedia.org/wiki/Special:FilePath/Samurai%20Jack.png"
-  ,"Invader Zim":"https://commons.wikimedia.org/wiki/Special:FilePath/Invader%20Zim.png"
-  ,"Doom Slayer":"https://slayersclub.bethesda.net/en-US/article/2QsSZV58YlhPZyv5JAMPSO/doom-slayer-cosplay-guide"
-  ,"Dante":"https://commons.wikimedia.org/wiki/Special:FilePath/Dante_DMC5.png"
-  ,"Sonic":"https://commons.wikimedia.org/wiki/Special:FilePath/Sonic_the_Hedgehog_%28character%29.png"
-  ,"Link":"https://commons.wikimedia.org/wiki/Special:FilePath/Link_%28SSBU%29.png"
-  ,"Mario":"https://commons.wikimedia.org/wiki/Special:FilePath/MarioSMBW.png"
-  ,"Samus Aran":"https://commons.wikimedia.org/wiki/Special:FilePath/Samus_Aran.jpg"
-  ,"Sephiroth":"https://commons.wikimedia.org/wiki/Special:FilePath/Sephiroth.png"
-  ,"Mega Man":"https://commons.wikimedia.org/wiki/Special:FilePath/Mega_Man_11.png"
-  ,"Kirby":"https://commons.wikimedia.org/wiki/Special:FilePath/Kirby_Nintendo.png",
-  // New franchise heroes — verified character-specific source pages.
-  "Leia Organa":"https://vignette.wikia.nocookie.net/starwars/images/f/fc/Leia_Organa_TLJ.png",
-  "Obi-Wan Kenobi":"https://vignette.wikia.nocookie.net/starwars/images/4/4e/ObiWanHS-SWE.jpg",
-  "Anakin Skywalker":"https://vignette.wikia.nocookie.net/starwars/images/6/6f/Anakin_Skywalker_RotS.png",
-  "Yoda":"https://vignette.wikia.nocookie.net/starwars/images/d/d6/Yoda_SWSB.png",
-  "Han Solo":"https://vignette.wikia.nocookie.net/starwars/images/e/e2/TFAHanSolo.png",
-  "Chewbacca":"https://vignette.wikia.nocookie.net/starwars/images/4/48/Chewbacca_TLJ.png",
-  "Rey":"https://commons.wikimedia.org/wiki/Special:FilePath/Rey%20%2852930247488%29.jpg",
-  "Ahsoka Tano":"https://commons.wikimedia.org/wiki/Special:FilePath/Cosplay%20of%20Ahsoka%20Tano%20at%20Made%20in%20Asia%202022%20%2852121276364%29.jpg",
-  "Din Djarin":"https://commons.wikimedia.org/wiki/Special:FilePath/Din%20Djarin%20cosplay%20at%20Disneyland%20Park%20California.jpg",
-  "Harry Potter":"https://commons.wikimedia.org/wiki/Special:FilePath/Harry%20Potter%20by%20Reilly%20Brown.jpg",
-  "Hermione Granger":"https://commons.wikimedia.org/wiki/Special:FilePath/Hermione%20Granger.jpg",
-  "Ron Weasley":"https://commons.wikimedia.org/wiki/Special:FilePath/Ron%20Weasley.jpg",
-  "Albus Dumbledore":"https://commons.wikimedia.org/wiki/Special:FilePath/Albus%20Dumbledore.jpg",
-  "Sirius Black":"https://commons.wikimedia.org/wiki/Special:FilePath/Sirius%20Black%20portrait.jpg",
-  "Luna Lovegood":"https://commons.wikimedia.org/wiki/Special:FilePath/Evanna%20Lynch%202009.jpg",
-  "Ginny Weasley":"img/ginny-weasley.jpg",
-  "Aragorn":"https://commons.wikimedia.org/wiki/Special:FilePath/Aragorn.png",
-  "Legolas":"https://commons.wikimedia.org/wiki/Special:FilePath/Legolas.png",
-  "Gandalf":"https://commons.wikimedia.org/wiki/Special:FilePath/Gandalf.png",
-  "Cloud Strife":"https://commons.wikimedia.org/wiki/Special:FilePath/Cloud%20Strife%20%2814831392423%29.jpg",
-  "Geralt of Rivia":"https://commons.wikimedia.org/wiki/Special:FilePath/Geralt%20from%20Rivia.jpg",
-  "Aloy":"https://commons.wikimedia.org/wiki/Special:FilePath/Aloy%20from%20The%20Frozen%20Wilds%20trailer.jpg",
-  "Mister Fantastic":"https://static.wikia.nocookie.net/heroes-and-villain/images/9/98/Mr_Fantastic.png/revision/latest?cb=20200304013329",
-  "Invisible Woman":"img/invisible-woman.jpg",
-  "Human Torch":"https://commons.wikimedia.org/wiki/Special:FilePath/Human_Torch_(Johnny_Storm).png",
-  "The Thing":"https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/4bc6161987d7a/standard_incredible.jpg",
-  "Drax":"https://commons.wikimedia.org/wiki/Special:FilePath/Drax_the_Destroyer.png",
-  "Gamora":"https://commons.wikimedia.org/wiki/Special:FilePath/Gamora.png",
-  "Nebula":"https://commons.wikimedia.org/wiki/Special:FilePath/Nebula_(Marvel_Comics).png",
-  "Adam Warlock":"https://static.wikia.nocookie.net/marveldatabase/images/f/f0/Adam_Warlock_%28Earth-616%29_from_Infinity_Wars_Infinity_Vol_1_1_001.jpg/revision/latest?cb=20190302234015",
-  "Kraglin":"https://commons.wikimedia.org/wiki/Special:FilePath/Kraglin.png",
-  "Cosmo":"https://commons.wikimedia.org/wiki/Special:FilePath/Cosmo_the_Spacedog.png",
-  "Ikaris":"https://static.wikia.nocookie.net/marveldatabase/images/a/a7/Ikaris_%28Earth_616%29_from_Eternals_Forever_Vol_1_1_Frigeri_Variant_cover_001.jpg/revision/latest?cb=20211107042245",
-  "Sersi":"https://forums.superherohype.com/proxy.php?hash=d225781c0095ebfc03a1ee0789eee182&image=https%3A%2F%2Fstatic.comicvine.com%2Fuploads%2Fscale_small%2F11%2F117763%2F3124298-chaoswar00212.jpg",
-  "Thena":"https://commons.wikimedia.org/wiki/Special:FilePath/Thena_(Marvel_Comics).png",
-  "Phastos":"https://commons.wikimedia.org/wiki/Special:FilePath/Phastos_(Marvel_Comics).png",
-  "Gilgamesh":"https://marvel.fandom.com/wiki/Special:Redirect/file/Gilgamesh_(Earth-616)_from_Eternals_Vol_1_13_001.jpg",
-  "Kingo":"https://commons.wikimedia.org/wiki/Special:FilePath/Kingo_(Marvel_Comics).png",
-  "Ajak":"https://vignette.wikia.nocookie.net/marveldatabase/images/8/8d/Ajak_(Earth-616)_from_Official_Handbook_of_the_Marvel_Universe_Master_Edition_Vol_1_10_0001.jpg/revision/latest/scale-to-width-down/640?cb=20160515033048",
-  "She-Hulk":"https://commons.wikimedia.org/wiki/Special:FilePath/She-Hulk_(Jennifer_Walters).png",
-  "Moon Knight":"https://commons.wikimedia.org/wiki/Special:FilePath/Moon_Knight_(Marc_Spector).png",
-  "Shang-Chi":"https://assets.bigcartel.com/product_images/279634973/9CC16502-DDC8-4086-AF23-BDD118092284.jpeg?auto=format&fit=max&w=500",
-  "Ms. Marvel":"https://commons.wikimedia.org/wiki/Special:FilePath/Ms._Marvel_(Kamala_Khan).png",
-  "Ironheart":"https://commons.wikimedia.org/wiki/Special:FilePath/Ironheart_(Riri_Williams).png",
-  "Wasp":"https://commons.wikimedia.org/wiki/Special:FilePath/Wasp_(Janet_van_Dyne).png",
-  "Hawkeye":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/313-hawkeye.jpg",
-  "Luke Cage":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/416-luke-cage.jpg",
-  "Iron Fist":"https://commons.wikimedia.org/wiki/Special:FilePath/Iron_Fist_(Danny_Rand).png",
-  "Namor":"https://commons.wikimedia.org/wiki/Special:FilePath/Namor_(Marvel_Comics).png",
-  "Black Bolt":"https://commons.wikimedia.org/wiki/Special:FilePath/Black_Bolt_(Marvel_Comics).png",
-  "Medusa":"https://commons.wikimedia.org/wiki/Special:FilePath/Medusa_(Marvel_Comics).png",
-  "Crystal":"https://commons.wikimedia.org/wiki/Special:FilePath/Crystal_(Marvel_Comics).png",
-  "Quake":"https://writeups.org/wp-content/uploads/Quake-Daisy-Johnson-Secret-Warriors-Marvel-Comics-d.jpg",
-  "America Chavez":"https://marvel.fandom.com/wiki/Special:Redirect/file/America_Chavez_(Earth-616)_from_Vengeance_Vol_1_1_001.jpg",
-  "Blue Beetle":"https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Beetle_(Jaime_Reyes).png",
-  "Black Canary":"https://commons.wikimedia.org/wiki/Special:FilePath/Black_Canary_(Dinah_Lance).png",
-  "Hawkgirl":"https://commons.wikimedia.org/wiki/Special:FilePath/Hawkgirl_(Kendra_Saunders).png",
-  "Doctor Fate":"https://commons.wikimedia.org/wiki/Special:FilePath/Doctor_Fate_(Kent_Nelson).png",
-  "Mister Terrific":"https://commons.wikimedia.org/wiki/Special:FilePath/Mister_Terrific_(Michael_Holt).png",
-  "Plastic Man":"https://commons.wikimedia.org/wiki/Special:FilePath/Plastic_Man_(Patrick_O'Brian).png",
-  "Firestorm":"https://commons.wikimedia.org/wiki/Special:FilePath/Firestorm_(Ronnie_Raymond).png",
-  "Vixen":"https://commons.wikimedia.org/wiki/Special:FilePath/Vixen_(Mari_McCabe).png",
-  "Batgirl":"https://commons.wikimedia.org/wiki/Special:FilePath/Batgirl_(Barbara_Gordon).png",
-  "Beast Boy":"https://commons.wikimedia.org/wiki/Special:FilePath/Beast_Boy_(Garfield_Logan).png",
-  "Static":"https://commons.wikimedia.org/wiki/Special:FilePath/Static_(Virgil_Hawkins).png",
-  "Superboy":"https://commons.wikimedia.org/wiki/Special:FilePath/Superboy_(Conner_Kent).png",
-  "Booster Gold":"https://commons.wikimedia.org/wiki/Special:FilePath/Booster_Gold_(Michael_Jon_Carter).png",
-  "Mister Miracle":"https://commons.wikimedia.org/wiki/Special:FilePath/Mister_Miracle_(Scott_Free).png",
-  "Big Barda":"https://commons.wikimedia.org/wiki/Special:FilePath/Big_Barda_(DC_Comics).png",
-  "Stargirl":"https://commons.wikimedia.org/wiki/Special:FilePath/Stargirl_(Courtney_Whitmore).png",
-  "Donna Troy":"https://commons.wikimedia.org/wiki/Special:FilePath/Donna_Troy_(DC_Comics).png",
-  "Hawkman":"https://commons.wikimedia.org/wiki/Special:FilePath/Hawkman_(Carter_Hall).png",
-  "Steel":"https://commons.wikimedia.org/wiki/Special:FilePath/Steel_(John_Henry_Irons).png",
-  "Black Lightning":"https://s3.amazonaws.com/comicgeeks/characters/avatars/122.jpg?t=1769906750",
-  "Swamp Thing":"https://commons.wikimedia.org/wiki/Special:FilePath/Swamp_Thing_(Alec_Holland).png",
-};
 
 
 function distinctiveFallback(name){
@@ -2805,387 +2694,29 @@ function localPortraitData(heroOrName){
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
-const targetedImagePatches={
-  "Ginny Weasley":"https://i.ytimg.com/vi/fSX71tDsaa4/maxresdefault.jpg",
-  "Samurai Jack":"https://s.yimg.com/os/creatr-uploaded-images/2023-05/3346a920-e82b-11ed-bb37-075bf4b33abd",
-  "Han Solo":"https://i.ytimg.com/vi/Mzz5D6h3uQ0/maxresdefault.jpg",
-  "Leia Organa":"https://i.ytimg.com/vi/6xAcbqnaIsQ/maxresdefault.jpg",
-  "Captain Marvel":"https://akabab.github.io/superhero-api/api/images/md/157-captain-marvel.jpg",
-  "Doom Slayer":"https://www.pngkey.com/png/detail/78-780752_doom-slayer.png",
-  "Leonardo":"https://www.clipartmax.com/png/middle/247-2477141_leonardo-ninja-turtle-teenage-mutant-ninja-turtles-2003-leonardo.png",
-  "Michelangelo":"https://www.pngkit.com/png/detail/58-584378_-img-tmnt-2003-michelangelo-png.png",
-  "Starlight":"https://i.ebayimg.com/images/g/q4oAAOSw0x9mo8JH/s-l1200.jpg",
-  "Link":"https://www.nintendo.co.jp/character/zelda/characters/img/link/03/pc/char.png",
-  "Ahsoka Tano":"https://imgix.bustle.com/uploads/image/2020/11/9/401bebc4-57e4-4b67-9c13-bff987f42275-ahsoka-tano-clone-wars.jpg?crop=focalpoint&dpr=2&fit=crop&fp-x=0.5116666666666667&fp-y=0.5235294117647059&h=300&w=400",
-  "Samus Aran":"https://ssb.wiki.gallery/images/thumb/0/08/SM_Samus_Aran.png/500px-SM_Samus_Aran.png",
-  "Rey":"https://www.youloveit.ru/uploads/gallery/main/979/youloveit_ru_star_wars_forces_of_destiny_3.png",
-  "Luke Skywalker":"https://i.ytimg.com/vi/muUTjg0oLvQ/hqdefault.jpg",
-  "Geralt of Rivia":"https://cdn.mos.cms.futurecdn.net/mBcp79neBqx3ZEGkjArZGa-1920-80.jpg",
-  "Yoda":"https://images.plex.tv/photo?scale=1&size=large-1920&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FctVCIndPwX91TtJRU88ZQY1s8Sj.jpg",
-  "Chewbacca":"https://lumiere-a.akamaihd.net/v1/images/ct_starwarsgalaxyofadventures_chewbaccaddt-17324_e75574c4.jpeg",
-  "Danny Phantom":"https://i.pinimg.com/564x/e5/35/02/e5350292e2697d9a590f1b8cc5a2b1fa.jpg",
-  "Shazam":"https://dcanimated.com/WF/dcas/shazatom/04.jpg",
-  "Mario":"https://www.smashbros.com/wiiu-3ds/sp/images/character/mario/main.png",
-  "Dante":"https://s1.zerochan.net/Dante.%28Devil.May.Cry%29.600.3862749.jpg",
-  "Kirby":"https://www.smashbros.com/wiiu-3ds/sp/images/character/kirby/main.png",
-  "Mega Man":"https://p2.bahamut.com.tw/B/2KU/37/8bdcadcc346abb018bd526831011pwd5.JPG",
-  "Sonic":"https://cdn.sega.co.uk/mhc-sega/public/styles/1280/public/content/media/images/raster/s_sonicworld_home_hero_sonic_1280x1280-785ed3fc.png.webp?itok=qUOTEkDt",
-  "Neville Longbottom":"https://i.pinimg.com/1200x/f6/42/36/f64236c687908c7291e8b2628c38cae8.jpg",
-  "Obi-Wan Kenobi":"https://i.pinimg.com/736x/85/c0/f2/85c0f2fa1f7276c43da6c813e63e5b0d.jpg",
-  "Din Djarin":"https://the616comics.com/cdn/shop/products/image_62ad85c0-1cf0-4aa5-82e5-9a728c7c0e8a_1024x1024%402x.jpg?v=1674177503",
-  "Rogue":"https://i.pinimg.com/originals/0d/25/b7/0d25b70651008806e04cefebaf4de861.jpg",
-  "Raphael":"https://www.pngitem.com/pimgs/m/10-103484_ninja-turtles-png-teenage-mutant-ninja-turtles-2003.png",
-  "Luna Lovegood":"https://commons.wikimedia.org/wiki/Special:FilePath/Luna%20Lovegood.jpg",
-  "Punisher":"https://s3.amazonaws.com/comicgeeks/characters/avatars/64.jpg",
-  "Wonder Woman":"https://s3.amazonaws.com/comicgeeks/characters/avatars/59289.jpg?t=1673281751",
-  "Iron Man":"https://s3.amazonaws.com/comicgeeks/characters/avatars/50.jpg?t=1725679689",
-  "Invincible":"https://s3.amazonaws.com/comicgeeks/characters/avatars/10781.jpg",
-  "Sub-Zero":"img/sub-zero.jpg",
-  "Alucard":"img/alucard.jpg",
-  "Omni-Man":"img/omni-man.jpg",
-  "Ichigo":"img/ichigo.jpg",
-  "Liu Kang":"img/liu-kang.jpg",
-  "Saitama":"img/saitama.jpg",
-  "Kratos":"img/kratos.jpg",
-  "Hellboy":"img/hellboy.jpg"
-};
 
 
 function escapeHtml(value){
   return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
-const verifiedImageOverrides={"Michelangelo":"https://akabab.github.io/superhero-api/api/images/lg/450-michelangelo.jpg","Hawkgirl":"https://akabab.github.io/superhero-api/api/images/lg/315-hawkgirl.jpg","Human Torch":"https://akabab.github.io/superhero-api/api/images/lg/333-human-torch.jpg","Moon Knight":"https://akabab.github.io/superhero-api/api/images/lg/470-moon-knight.jpg","Mr. Incredible":"https://akabab.github.io/superhero-api/api/images/md/476-mr-incredible.jpg","Elastigirl":"https://akabab.github.io/superhero-api/api/images/md/236-elastigirl.jpg","Darkman":"https://akabab.github.io/superhero-api/api/images/lg/203-darkman.jpg","Bionic Woman":"https://akabab.github.io/superhero-api/api/images/lg/87-bionic-woman.jpg","Captain Planet":"https://akabab.github.io/superhero-api/api/images/lg/160-captain-planet.jpg","Hancock":"https://akabab.github.io/superhero-api/api/images/md/308-hancock.jpg","Black Adam":"https://akabab.github.io/superhero-api/api/images/lg/95-black-adam.jpg","Magneto":"https://akabab.github.io/superhero-api/api/images/lg/423-magneto.jpg","Venom":"https://akabab.github.io/superhero-api/api/images/lg/687-venom.jpg","Loki":"https://akabab.github.io/superhero-api/api/images/lg/414-loki.jpg","Omni-Man":"https://commons.wikimedia.org/wiki/Special:FilePath/Omni-Man_in_Mortal_Kombat_1.png","Spawn":"https://akabab.github.io/superhero-api/api/images/lg/612-spawn.jpg","Alucard":"https://static.wikia.nocookie.net/hellsing/images/6/6f/Alucard_profile_1.jpg","Iron Fist":"https://akabab.github.io/superhero-api/api/images/md/345-iron-fist.jpg","Donna Troy":"https://akabab.github.io/superhero-api/api/images/md/229-donna-troy.jpg","Queen Maeve":"https://imgix.ranker.com/user_node_img/50098/1001941902/original/-queen-maeve-photo-u2?auto=format&dpr=2&fit=crop&fm=pjpg&q=60&w=650","Kimiko":"https://i.insider.com/5f7dbee5282c500018c790d4?auto=webp&format=jpeg&width=800","A-Train":"https://the-boys.fandom.com/wiki/Special:Redirect/file/A-Train.jpg","Supersonic":"https://the-boys.fandom.com/wiki/Special:Redirect/file/Supersonic.jpg","Hughie Campbell":"https://the-boys.fandom.com/wiki/Special:Redirect/file/Hughie.png","M.M.":"img/m-m.jpg","The Tick":"https://tick.fandom.com/wiki/Special:Redirect/file/The_Tick_1.jpg","Gimli":"img/gimli.jpg","Korra":"https://static.wikia.nocookie.net/avatar/images/7/7f/Korra.png","Luke Skywalker":"img/luke-skywalker.jpg","Big Barda":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/81-big-barda.jpg","Harry Potter":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/310-harry-potter.jpg","Gilgamesh":"https://commons.wikimedia.org/wiki/Special:FilePath/Gilgamesh_(Marvel_Comics).png","Savage Dragon":"https://comicvine.gamespot.com/a/uploads/scale_medium/6/66316/2519487-savage_dragon.jpg","Bulletproof":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Bulletproof.jpg"};
-
-const localStableImageOverrides = {"Savage Dragon":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGQ1ZjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAzNTJjIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjE2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjcyIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjE5MCIgcj0iMTU1IiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik05MCA1MTJjMTgtMTA0IDc5LTE1MSAxNjYtMTUxczE0OCA0NyAxNjYgMTUxIiBmaWxsPSIjZDk0YTNiIi8+CjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMzAiIHJ4PSIxMDQiIHJ5PSIxMjIiIGZpbGw9IiM0ZDg3NWQiLz4KPHBhdGggZD0iTTE0NSAyMThjNC05NCA1Mi0xNDUgMTExLTE0NSA2NCAwIDEwOCA1NSAxMTEgMTQzLTM0LTI0LTY2LTM3LTExMS0zNy00NCAwLTc5IDEzLTExMSAzOXoiIGZpbGw9IiMyNDMwMmMiLz4KPGNpcmNsZSBjeD0iMjE5IiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMTYgMjc4cTQwIDI4IDgwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxNSAzNTBoODJ2OTBoLTgyeiIgZmlsbD0iIzFlODhlNSIgb3BhY2l0eT0iLjkyIi8+Cjx0ZXh0IHg9IjI1NiIgeT0iNDc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2ZmZiI+U0FWQUdFIERSQUdPTjwvdGV4dD4KPHBhdGggZD0iTTE0NSAxODVxMTgtNjIgNjAtOTFsLTI2IDgzIDM1LTU1IDMgNzRNMzY3IDE4NXEtMTgtNjItNjAtOTFsMjYgODMtMzUtNTUtMyA3NCIgZmlsbD0iIzJmNTEzMCIvPjwvc3ZnPg==","Bulletproof":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjN2MxZDJiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUxYTMxIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjE2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjcyIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjE5MCIgcj0iMTU1IiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik05MCA1MTJjMTgtMTA0IDc5LTE1MSAxNjYtMTUxczE0OCA0NyAxNjYgMTUxIiBmaWxsPSIjMTAxODI3Ii8+CjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMzAiIHJ4PSIxMDQiIHJ5PSIxMjIiIGZpbGw9IiM5ZjZlNTgiLz4KPHBhdGggZD0iTTE0NSAyMThjNC05NCA1Mi0xNDUgMTExLTE0NSA2NCAwIDEwOCA1NSAxMTEgMTQzLTM0LTI0LTY2LTM3LTExMS0zNy00NCAwLTc5IDEzLTExMSAzOXoiIGZpbGw9IiMxNzE3MTciLz4KPGNpcmNsZSBjeD0iMjE5IiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMTYgMjc4cTQwIDI4IDgwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxNSAzNTBoODJ2OTBoLTgyeiIgZmlsbD0iI2U5ZDQ0YyIgb3BhY2l0eT0iLjkyIi8+Cjx0ZXh0IHg9IjI1NiIgeT0iNDc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2ZmZiI+QlVMTEVUUFJPT0Y8L3RleHQ+CjxwYXRoIGQ9Ik0xOTAgMzU1aDEzMnY2NUgxOTB6IiBmaWxsPSIjZjBmMGYwIi8+PHBhdGggZD0iTTI1NiAzNTV2NjUiIHN0cm9rZT0iI2M1MWYzNSIgc3Ryb2tlLXdpZHRoPSIxNiIvPjwvc3ZnPg==","Big Barda":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjN2QxZDM0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmEyNzRiIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjE2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjcyIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjE5MCIgcj0iMTU1IiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik05MCA1MTJjMTgtMTA0IDc5LTE1MSAxNjYtMTUxczE0OCA0NyAxNjYgMTUxIiBmaWxsPSIjMWMzMTViIi8+CjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMzAiIHJ4PSIxMDQiIHJ5PSIxMjIiIGZpbGw9IiNkMzliODIiLz4KPHBhdGggZD0iTTE0NSAyMThjNC05NCA1Mi0xNDUgMTExLTE0NSA2NCAwIDEwOCA1NSAxMTEgMTQzLTM0LTI0LTY2LTM3LTExMS0zNy00NCAwLTc5IDEzLTExMSAzOXoiIGZpbGw9IiNlOGIzNGIiLz4KPGNpcmNsZSBjeD0iMjE5IiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMTYgMjc4cTQwIDI4IDgwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxNSAzNTBoODJ2OTBoLTgyeiIgZmlsbD0iI2UyNGIzYiIgb3BhY2l0eT0iLjkyIi8+Cjx0ZXh0IHg9IjI1NiIgeT0iNDc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2ZmZiI+QklHIEJBUkRBPC90ZXh0Pgo8cGF0aCBkPSJNMTU0IDExMnExMDItOTIgMjA0IDB2NDhIMTU0eiIgZmlsbD0iI2Q4ZGJlNSIgc3Ryb2tlPSIjN2Y4Nzk2IiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTE2OSAzODVoMTc0IiBzdHJva2U9IiNlNWQ4YzEiIHN0cm9rZS13aWR0aD0iMjIiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIzODUiIHI9IjM0IiBmaWxsPSIjYjExZjMyIi8+PC9zdmc+","A-Train":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGM1ZGE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIxYjM1Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjE2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjcyIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjE5MCIgcj0iMTU1IiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik05MCA1MTJjMTgtMTA0IDc5LTE1MSAxNjYtMTUxczE0OCA0NyAxNjYgMTUxIiBmaWxsPSIjMGQyZDVhIi8+CjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMzAiIHJ4PSIxMDQiIHJ5PSIxMjIiIGZpbGw9IiM4ZjVlNGEiLz4KPHBhdGggZD0iTTE0NSAyMThjNC05NCA1Mi0xNDUgMTExLTE0NSA2NCAwIDEwOCA1NSAxMTEgMTQzLTM0LTI0LTY2LTM3LTExMS0zNy00NCAwLTc5IDEzLTExMSAzOXoiIGZpbGw9IiMxNzE3MTciLz4KPGNpcmNsZSBjeD0iMjE5IiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMTYgMjc4cTQwIDI4IDgwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxNSAzNTBoODJ2OTBoLTgyeiIgZmlsbD0iI2U0MmQzOSIgb3BhY2l0eT0iLjkyIi8+Cjx0ZXh0IHg9IjI1NiIgeT0iNDc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2ZmZiI+QS1UUkFJTjwvdGV4dD4KPHBhdGggZD0iTTE1MyAxMjhoMjA2bC0yMCA1NEgxNzN6IiBmaWxsPSIjZGZlOWY1Ii8+PHBhdGggZD0iTTE4NiAzNDVoMTQwbDI4IDY1SDE1OHoiIGZpbGw9IiMwYjRlYTIiLz48cGF0aCBkPSJNMjI0IDM0NWg2NHY2NWgtNjR6IiBmaWxsPSIjZTYyZjNlIi8+PC9zdmc+","Hughie Campbell":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjM2U1MzZlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTkyNDMzIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iLjE2Ii8+PC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjcyIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjE5MCIgcj0iMTU1IiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik05MCA1MTJjMTgtMTA0IDc5LTE1MSAxNjYtMTUxczE0OCA0NyAxNjYgMTUxIiBmaWxsPSIjZThlMWQ1Ii8+CjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyMzAiIHJ4PSIxMDQiIHJ5PSIxMjIiIGZpbGw9IiNlMWI0OWEiLz4KPHBhdGggZD0iTTE0NSAyMThjNC05NCA1Mi0xNDUgMTExLTE0NSA2NCAwIDEwOCA1NSAxMTEgMTQzLTM0LTI0LTY2LTM3LTExMS0zNy00NCAwLTc5IDEzLTExMSAzOXoiIGZpbGw9IiM2NTRiM2MiLz4KPGNpcmNsZSBjeD0iMjE5IiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjMwIiByPSI5IiBmaWxsPSIjMTExIi8+CjxwYXRoIGQ9Ik0yMTYgMjc4cTQwIDI4IDgwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIyMiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxNSAzNTBoODJ2OTBoLTgyeiIgZmlsbD0iI2E5MjczNSIgb3BhY2l0eT0iLjkyIi8+Cjx0ZXh0IHg9IjI1NiIgeT0iNDc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI2ZmZiI+SFVHSElFPC90ZXh0Pgo8cGF0aCBkPSJNMTcwIDE2NXE4Ni05MyAxNzIgMGwtMTYtNjdIMTg2eiIgZmlsbD0iIzViNDQzNiIvPjxwYXRoIGQ9Ik0yMjAgMzUwaDcydjc1aC03MnoiIGZpbGw9IiNlZWUiLz48cGF0aCBkPSJNMjUyIDM1MHY3NSIgc3Ryb2tlPSIjYTkyNzM1IiBzdHJva2Utd2lkdGg9IjciLz48L3N2Zz4=","Adam Warlock":"https://static.wikia.nocookie.net/marveldatabase/images/f/f0/Adam_Warlock_%28Earth-616%29_from_Infinity_Wars_Infinity_Vol_1_1_001.jpg/revision/latest?cb=20190302234015","Gilgamesh":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzVhMzUxMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I0N2IxOSIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnbCI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNzAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjA1IiByPSIyMDUiIGZpbGw9InVybCgjZ2wpIi8+PHBhdGggZD0iTTkwIDUxMmMyMC0xMTEgNzgtMTYzIDE2Ni0xNjNzMTQ2IDUyIDE2NiAxNjMiIGZpbGw9IiMxNTNkNzAiLz48cGF0aCBkPSJNMTUzIDM2NWgyMDZsNDIgMTQ3SDExMXoiIGZpbGw9IiNkNmE5MzMiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjE5IiByeD0iMTA1IiByeT0iMTI1IiBmaWxsPSIjYmQ4MDY4Ii8+PHBhdGggZD0iTTE0NyAxODBsMzYtNzQgNDMgNDUgMzAtNzAgMzEgNzAgNDMtNDUgMzYgNzQtMzIgMzRIMTc5eiIgZmlsbD0iI2UxYjYzYyIgc3Ryb2tlPSIjZmZmMGE4IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMTg0IDM1NWgxNDR2NjhIMTg0eiIgZmlsbD0iIzIwNGQ4MyIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjM4NiIgcj0iMzAiIGZpbGw9IiNkN2IwNDQiLz48Y2lyY2xlIGN4PSIyMjAiIGN5PSIyMjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIyOTIiIGN5PSIyMjUiIHI9IjgiLz48cGF0aCBkPSJNMjE4IDI3MnEzOCAyNCA3NiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyYjFhMTgiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHRleHQgeD0iMjU2IiB5PSI0NzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiI+R0lMR0FNRVNIPC90ZXh0Pjwvc3ZnPg==","Wasp":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzFiMjUzOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5OGExNiIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnbCI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNzAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjA1IiByPSIyMDUiIGZpbGw9InVybCgjZ2wpIi8+PHBhdGggZD0iTTk1IDUxMmMyNC0xMTEgODAtMTY0IDE2MS0xNjRzMTM3IDUzIDE2MSAxNjQiIGZpbGw9IiMxNzFhMjAiLz48cGF0aCBkPSJNMTU2IDM1NmgyMDBsNDIgMTU2SDExNHoiIGZpbGw9IiNlNGI2MmUiLz48cGF0aCBkPSJNMTg4IDM1NmgxMzZ2MTU2SDE4OHoiIGZpbGw9IiMxNjE5MWUiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjE4IiByeD0iMTAzIiByeT0iMTIzIiBmaWxsPSIjYzk4ZTcwIi8+PHBhdGggZD0iTTE1MSAxOThxOC0xMTkgMTA1LTEzMSA5OCAxMiAxMDUgMTMxLTM4LTUzLTEwNS01My02NiAwLTEwNSA1M3oiIGZpbGw9IiMxYzFiMWIiLz48Y2lyY2xlIGN4PSIyMjAiIGN5PSIyMjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIyOTIiIGN5PSIyMjUiIHI9IjgiLz48cGF0aCBkPSJNMjIwIDI3MnEzNiAyMyA3MiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzODIzMWUiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE3MCAxNzVRNDIgOTUgNzQgMjU4cTI1LTY5IDk2LTYxTTM0MiAxNzVxMTI4LTgwIDk2IDgzLTI1LTY5LTk2LTYxIiBmaWxsPSIjZDlmMWZmIiBmaWxsLW9wYWNpdHk9Ii43MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNMjEwIDQwNWg5MiIgc3Ryb2tlPSIjZmZmMWE4IiBzdHJva2Utd2lkdGg9IjkiLz48dGV4dCB4PSIyNTYiIHk9IjQ3NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxIiBmaWxsPSIjZmZmIj5XQVNQPC90ZXh0Pjwvc3ZnPg==","Supersonic":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzBiNGM4OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFkOWZjNyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnbCI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNzAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjA1IiByPSIyMDUiIGZpbGw9InVybCgjZ2wpIi8+PHBhdGggZD0iTTkxIDUxMmMyNS0xMTEgODAtMTYxIDE2NS0xNjFzMTQwIDUwIDE2NSAxNjEiIGZpbGw9IiMxMjNjNzgiLz48cGF0aCBkPSJNMTUxIDM1NWgyMTBsMzkgMTU3SDExMnoiIGZpbGw9IiMxNzY0YWEiLz48cGF0aCBkPSJNMTgyIDM1NWgxNDh2MTU3SDE4MnoiIGZpbGw9IiNlMWI4M2QiLz48ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMjE4IiByeD0iMTAzIiByeT0iMTIzIiBmaWxsPSIjYzg4ZTcwIi8+PHBhdGggZD0iTTE1MCAxOThxMTAtMTIyIDEwNi0xMzUgOTcgMTMgMTA2IDEzNS00MS01MS0xMDYtNTEtNjYgMC0xMDYgNTF6IiBmaWxsPSIjMjAxYjIwIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iMjI1IiByPSI4Ii8+PGNpcmNsZSBjeD0iMjkyIiBjeT0iMjI1IiByPSI4Ii8+PHBhdGggZD0iTTIyMCAyNzJxMzYgMjQgNzIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2QyNjIyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzMgMTY4bC03MC01OE0zMzkgMTY4bDcwLTU4IiBzdHJva2U9IiNlNWMxNGEiIHN0cm9rZS13aWR0aD0iMTIiLz48cGF0aCBkPSJNMjA1IDM5OGgxMDIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHRleHQgeD0iMjU2IiB5PSI0NzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMSIgZmlsbD0iI2ZmZiI+U1VQRVJTT05JQzwvdGV4dD48L3N2Zz4=","Hawkeye":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/313-hawkeye.jpg","Robot":"img/robot.jpg"};
-
-/* V28 IMAGE REPAIR LAYER.
-   Higher priority than the legacy local/source image maps.
-   Existing mappings are preserved as fallbacks. */
-const v28VerifiedImageOverrides={"Hawkman":"https://dcanimated.com/WF/jlu/bios/hrotalak/03.jpg","Hawkgirl":"https://static.wixstatic.com/media/f42739_130772a7cce3422d805eb1f587198dc7~mv2.jpg/v1/fill/w_980,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/f42739_130772a7cce3422d805eb1f587198dc7~mv2.jpg","Human Torch":"https://akabab.github.io/superhero-api/api/images/lg/333-human-torch.jpg","Moon Knight":"https://akabab.github.io/superhero-api/api/images/lg/470-moon-knight.jpg","Mr. Incredible":"https://akabab.github.io/superhero-api/api/images/md/476-mr-incredible.jpg","Elastigirl":"https://akabab.github.io/superhero-api/api/images/md/236-elastigirl.jpg","Darkman":"https://akabab.github.io/superhero-api/api/images/lg/203-darkman.jpg","Bionic Woman":"https://akabab.github.io/superhero-api/api/images/lg/87-bionic-woman.jpg","Captain Planet":"https://akabab.github.io/superhero-api/api/images/lg/160-captain-planet.jpg","Hancock":"https://akabab.github.io/superhero-api/api/images/md/308-hancock.jpg","Black Adam":"https://akabab.github.io/superhero-api/api/images/lg/95-black-adam.jpg","Magneto":"https://akabab.github.io/superhero-api/api/images/lg/423-magneto.jpg","Venom":"https://akabab.github.io/superhero-api/api/images/lg/687-venom.jpg","Loki":"https://akabab.github.io/superhero-api/api/images/lg/414-loki.jpg","Spawn":"https://akabab.github.io/superhero-api/api/images/lg/612-spawn.jpg","Iron Fist":"https://akabab.github.io/superhero-api/api/images/md/345-iron-fist.jpg","Donna Troy":"https://akabab.github.io/superhero-api/api/images/md/229-donna-troy.jpg","Michelangelo":"https://akabab.github.io/superhero-api/api/images/lg/450-michelangelo.jpg","Donatello":"https://akabab.github.io/superhero-api/api/images/lg/211-donatello.jpg","Raphael":"https://akabab.github.io/superhero-api/api/images/lg/570-raphael.jpg","Leonardo":"https://akabab.github.io/superhero-api/api/images/lg/399-leonardo.jpg","A-Train":"https://akabab.github.io/superhero-api/api/images/lg/8-a-train.jpg","Invincible":"https://akabab.github.io/superhero-api/api/images/lg/345-invincible.jpg","Omni-Man":"https://commons.wikimedia.org/wiki/Special:FilePath/Omni-Man_in_Mortal_Kombat_1.png","Geralt of Rivia":"https://akabab.github.io/superhero-api/api/images/lg/309-geralt-of-rivia.jpg","Cloud Strife":"https://akabab.github.io/superhero-api/api/images/lg/156-cloud-strife.jpg"};
-
-/* V29 explicit real-image repairs. */
-const v29VerifiedImageOverrides={"Supersonic":"https://the-boys.fandom.com/wiki/Special:Redirect/file/Supersonic.jpg"};
-for(const [k,v] of Object.entries(v29VerifiedImageOverrides)) v28VerifiedImageOverrides[k]=v;
-let v28ImageAudit={attempts:0,failed:0,repaired:0,apiFallbacks:0};
-const v28ApiImageCache={ready:false,loading:null,byName:new Map()};
-
-function v28NormalizeName(name){
-  return String(name||"").toLowerCase()
-    .replace(/[^a-z0-9]+/g," ")
-    .replace(/\s+/g," ").trim();
+/* HERO PORTRAITS. Every hero has one picture, img/hero/<name>.webp, and every mode shows that same file.
+   All are 600x750 with the face in the upper middle, so cards crop them the same way everywhere.
+   Adding a hero: add a picture in that format with the matching file name. */
+function heroPicture(name){
+  return "img/hero/"+String(name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".webp";
 }
-
-function v28LoadApiImages(){
-  if(v28ApiImageCache.ready) return Promise.resolve(v28ApiImageCache.byName);
-  if(v28ApiImageCache.loading) return v28ApiImageCache.loading;
-  v28ApiImageCache.loading=fetch("https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json")
-    .then(r=>{if(!r.ok) throw new Error("image API "+r.status); return r.json();})
-    .then(rows=>{
-      const list=Array.isArray(rows)?rows:[];
-      for(const item of list){
-        if(item && item.name && item.images && (item.images.md||item.images.lg)){
-          v28ApiImageCache.byName.set(v28NormalizeName(item.name), item.images.md||item.images.lg);
-        }
-      }
-      v28ApiImageCache.ready=true;
-      return v28ApiImageCache.byName;
-    })
-    .catch(()=>{v28ApiImageCache.ready=false; return v28ApiImageCache.byName;});
-  return v28ApiImageCache.loading;
-}
-
-function v28ApiImageFor(name){
-  const exact=v28ApiImageCache.byName.get(v28NormalizeName(name));
-  if(exact) return exact;
-  const n=v28NormalizeName(name);
-  for(const [k,url] of v28ApiImageCache.byName){
-    if(k===n || k.replace(/\s+(iii|iv|ii|i)$/,"")===n) return url;
-  }
-  return "";
-}
-
-function v43ImageCandidates(name){
-  const list=[];
-  const push=(u)=>{if(typeof u==="string" && u && !u.startsWith("data:") && !list.includes(u))list.push(u);};
-  if(v43VerifiedImageOverrides[name])push(v43VerifiedImageOverrides[name]);
-  if(v40VerifiedImageOverrides[name])push(v40VerifiedImageOverrides[name]);
-  if(v36VerifiedImageOverrides[name])push(v36VerifiedImageOverrides[name]);
-  if(v35VerifiedImageOverrides[name])push(v35VerifiedImageOverrides[name]);
-  if(v31VerifiedImageOverrides[name])push(v31VerifiedImageOverrides[name]);
-  if(v28VerifiedImageOverrides[name])push(v28VerifiedImageOverrides[name]);
-  if(verifiedImageOverrides[name])push(verifiedImageOverrides[name]);
-  if(targetedImagePatches[name])push(targetedImagePatches[name]);
-  if(superheroExactImages[name])push("https://akabab.github.io/superhero-api/api/images/md/"+superheroExactImages[name]);
-  if(sourceImages[name])push(sourceImages[name]);
-  return list;
-}
-
-function v28RepairImage(img){
-  if(!img || !img.dataset) return;
-  const name=img.dataset.heroName||img.alt||"";
-  if(!name) return;
-  if(name==="Makkari"||name==="Mantis"||name==="Rocket Raccoon"){ img.onerror=null; return; }
-  v28ImageAudit.failed++;
-  const candidates=v43ImageCandidates(name);
-  const current=img.dataset.v28CurrentSrc||img.src||"";
-  const next=candidates.find(u=>u && u!==current);
-  if(next){
-    img.dataset.v28CurrentSrc=next;
-    img.dataset.v28Repaired="1";
-    img.style.visibility="";
-    img.src=next;
-    return;
-  }
-  if(img.dataset.v28ApiTried==="1") {
-    img.style.visibility="hidden";
-    return;
-  }
-  img.dataset.v28ApiTried="1";
-  v28LoadApiImages().then(map=>{
-    const url=v28ApiImageFor(name);
-    if(url && img.src!==url){
-      v28ImageAudit.apiFallbacks++;
-      img.dataset.v28Repaired="1";
-      img.dataset.v28CurrentSrc=url;
-      img.style.visibility="";
-      img.src=url;
-    } else {
-      img.style.visibility="hidden";
-    }
-  });
-}
-
-
-/* V31 TARGETED IMAGE REPAIRS.
-   Deliberately does not replace existing good portraits globally. */
-const v31VerifiedImageOverrides={"Gamora":"https://akabab.github.io/superhero-api/api/images/lg/275-gamora.jpg","Hawkman":"https://dcanimated.com/WF/jlu/bios/hrotalak/03.jpg","Supersonic":"https://the-boys.fandom.com/wiki/Special:Redirect/file/Supersonic.jpg"};
-
-
-/* V35 TARGETED PORTRAIT REPAIRS. */
-const v35VerifiedImageOverrides={"Leia Organa":"https://www.banthaskull.com/images/story/princess_leia_05.jpg","Black Lightning":"https://akabab.github.io/superhero-api/api/images/lg/103-black-lightning.jpg"};
-
-/* V36 TARGETED IMAGE REPAIRS — these four sources take highest priority. */
-const v44VerifiedImageOverrides={
-  "Atom":"https://akabab.github.io/superhero-api/api/images/lg/53-atom-ii.jpg",
-  "Batwoman":"https://akabab.github.io/superhero-api/api/images/lg/73-batwoman-v.jpg",
-  "Catwoman":"https://akabab.github.io/superhero-api/api/images/lg/165-catwoman.jpg",
-  "Azrael":"https://akabab.github.io/superhero-api/api/images/lg/58-azrael.jpg",
-  "Tanjiro Kamado":"https://kimetsu-no-yaiba.fandom.com/wiki/Special:Redirect/file/Tanjiro%20Anime%20Profile.png",
-  "Zenitsu Agatsuma":"https://kimetsu-no-yaiba.fandom.com/wiki/Special:Redirect/file/Zenitsu%20Anime%20Profile.png",
-  "Inosuke Hashibira":"https://kimetsu-no-yaiba.fandom.com/wiki/Special:Redirect/file/Inosuke%20Anime%20Profile.png",
-  "Dash Parr":"https://akabab.github.io/superhero-api/api/images/lg/209-dash.jpg",
-  "Captain Atom":"https://akabab.github.io/superhero-api/api/images/lg/150-captain-atom.jpg",
-  "Power Girl":"https://akabab.github.io/superhero-api/api/images/lg/524-power-girl.jpg",
-  "Mera":"https://akabab.github.io/superhero-api/api/images/lg/444-mera.jpg",
-  "Red Tornado":"https://akabab.github.io/superhero-api/api/images/lg/551-red-tornado.jpg",
-  "Animal Man":"https://akabab.github.io/superhero-api/api/images/lg/28-animal-man.jpg",
-  "The Question":"https://akabab.github.io/superhero-api/api/images/lg/535-question.jpg",
-  "Elongated Man":"https://akabab.github.io/superhero-api/api/images/lg/240-elongated-man.jpg",
-  "Phantom Girl":"https://akabab.github.io/superhero-api/api/images/lg/516-phantom-girl.jpg",
-  "The Ray":"https://akabab.github.io/superhero-api/api/images/lg/543-ray.jpg",
-  "Invincible":"https://comicvine.gamespot.com/a/uploads/original/11128/111289540/5943405-8515368604-34809.jpg",
-  "Blossom":"https://commons.wikimedia.org/wiki/Special:FilePath/Blossom_flying_%28Powerpuff_Girls_2016_reboot%29.svg",
-  "Minerva McGonagall":"https://commons.wikimedia.org/wiki/Special:FilePath/McGonagall.jpg",
-  "Mace Windu":"https://commons.wikimedia.org/wiki/Special:FilePath/TokyoComicCon_2022_%2852638393158%29.jpg",
-  "Kakashi":"https://commons.wikimedia.org/wiki/Special:FilePath/Kakashi_Hatake_Cosplay.jpg",
-  "Sun Wukong":"https://commons.wikimedia.org/wiki/Special:FilePath/Sun_Wukong_from_Black_Myth%3B_Wukong.jpg",
-  "Piccolo":"https://commons.wikimedia.org/wiki/Special:FilePath/Cosplay_of_Piccolo_from_Dragon_Ball_at_Made_in_Asia_2023.jpg",
-  "Frodo":"https://commons.wikimedia.org/wiki/Special:FilePath/Frodo_Baggins_cosplay.jpg",
-  "Drax":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/234-drax-the-destroyer.jpg"
-
-};
-
-const v43VerifiedImageOverrides={
-  "Korra":"https://m.media-amazon.com/images/S/pv-target-images/a6b77eb1c8d937d935cbcd7e0fe373b4915aab3b55f8e65b65bbae2c4805d99e.jpg",
-  "A-Train":"https://static.wikia.nocookie.net/amazons-the-boys/images/c/c1/A-TrainComics.png/revision/latest?cb=20240618021102"
-};
-/* V40 INVINCIBLE UNIVERSE PORTRAIT REPAIRS.
-   Comic-art sources confirmed in the Image Comics Database image categories.
-   These take priority over generated/local placeholder portraits. */
-const v40VerifiedImageOverrides={
-  "Rex Splode":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Rex%20Splode%20%28Invincible%29%20002.jpg",
-  "Atom Eve":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Samantha%20Eve%20Wilkins%20%28Invincible%29%20004.jpg",
-  "Robot":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Rudolph%20Connors%20%28Invincible%29%20001.jpg",
-  "Bulletproof":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Bulletproof.jpg",
-  "Invincible":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Invincible%20Mark%20Grayson%20001.jpg",
-  "Omni-Man":"https://imagecomics.fandom.com/wiki/Special:Redirect/file/Nolan%20Grayson%20%28Invincible%29%20003.jpg"
-};
-
-const v36VerifiedImageOverrides={"Anakin Skywalker":"https://clonewars.fandom.com/wiki/Special:Redirect/file/Anakin_Ahsoka_Storm_Over_Ryloth.png","A-Train":"https://dc.fandom.com/wiki/Special:Redirect/file/A-Train_The_Boys_0001.jpg","Quake":"https://writeups.org/wp-content/uploads/Quake-Daisy-Johnson-Secret-Warriors-Marvel-Comics-d.jpg","Adam Warlock":"https://static.wikia.nocookie.net/marveldatabase/images/f/f0/Adam_Warlock_%28Earth-616%29_from_Infinity_Wars_Infinity_Vol_1_1_001.jpg/revision/latest?cb=20190302234015"};
-/* V5.0.0 verified Superhero API portraits for newly introduced characters. */
-const v5ImageOverrides={
-  "Mantis":"img/mantis.jpg",
-  "Geralt of Rivia":"img/geralt-of-rivia.jpg",
-  "Gimli":"img/gimli-2.jpg",
-  "Gandalf":"img/gandalf.jpg",
-  "Legolas":"img/legolas.jpg",
-  "Aragorn":"img/aragorn.jpg",
-  "Luna Lovegood":"img/luna-lovegood.jpg",
-  "Neville Longbottom":"img/neville-longbottom.jpg",
-  "Sirius Black":"img/sirius-black.jpg",
-  "Albus Dumbledore":"img/albus-dumbledore.jpg",
-  "Ron Weasley":"img/ron-weasley.jpg",
-  "Hermione Granger":"img/hermione-granger.jpg",
-  "Harry Potter":"img/harry-potter.jpg",
-  "Din Djarin":"img/din-djarin.jpg",
-  "Ahsoka Tano":"img/ahsoka-tano.jpg",
-  "Rey":"img/rey.jpg",
-  "Chewbacca":"img/chewbacca.jpg",
-  "Anakin Skywalker":"img/anakin-skywalker.jpg",
-  "Obi-Wan Kenobi":"img/obi-wan-kenobi.jpg",
-  "Luke Skywalker":"img/luke-skywalker-2.jpg",
-  "Yoda":"img/yoda.jpg",
-  "Captain Planet":"img/captain-planet.jpg",
-  "Bubbles":"img/bubbles.jpg",
-  "Optimus Prime":"img/optimus-prime.jpg",
-  "Samurai Jack":"img/samurai-jack.jpg",
-  "Danny Phantom":"img/danny-phantom.jpg",
-  "Ben 10":"img/ben-10.jpg",
-  "Korra":"img/korra.jpg",
-  "Aang":"img/aang.jpg",
-  "Dash Parr":"img/dash-parr.jpg",
-  "Elastigirl":"img/elastigirl.jpg",
-  "Mr. Incredible":"img/mr-incredible.jpg",
-  "The Crow (Eric Draven)":"img/the-crow-eric-draven.jpg",
-  "Kick-Ass":"img/kick-ass.jpg",
-  "Rorschach":"img/rorschach.jpg",
-  "Bionic Woman":"img/bionic-woman.jpg",
-  "Hancock":"img/hancock.jpg",
-  "Starlight":"img/starlight.jpg",
-  "M.M.":"img/m-m-2.jpg",
-  "Kimiko":"img/kimiko.jpg",
-  "Queen Maeve":"img/queen-maeve.jpg",
-  "Hellboy":"img/hellboy-2.jpg",
-  "Spawn":"img/spawn.jpg",
-  "Rex Splode":"img/rex-splode.jpg",
-  "Atom Eve":"img/atom-eve.jpg",
-  "Omni-Man":"img/omni-man-2.jpg",
-  "Michelangelo":"img/michelangelo.jpg",
-  "Donatello":"img/donatello.jpg",
-  "Raphael":"img/raphael.jpg",
-  "Leonardo":"img/leonardo.jpg",
-  "Master Chief":"img/master-chief.jpg",
-  "Sonic":"img/sonic.jpg",
-  "Link":"img/link.jpg",
-  "Dante":"img/dante.jpg",
-  "Kirby":"img/kirby.jpg",
-  "Liu Kang":"img/liu-kang-2.jpg",
-  "Doom Slayer":"img/doom-slayer.jpg",
-  "Mega Man":"img/mega-man.jpg",
-  "Mario":"img/mario.jpg",
-  "Sonya Blade":"img/sonya-blade.jpg",
-  "Sub-Zero":"img/sub-zero-2.jpg",
-  "Samus Aran":"img/samus-aran.jpg",
-  "Cloud Strife":"img/cloud-strife.jpg",
-  "Luffy":"img/luffy.jpg",
-  "Ichigo":"img/ichigo-2.jpg",
-  "Saitama":"img/saitama-2.jpg",
-  "Vegeta":"img/vegeta.jpg",
-  "Yuji Itadori":"img/yuji-itadori.jpg",
-  "Alucard":"img/alucard-2.jpg",
-  "Kenpachi Zaraki":"img/kenpachi-zaraki.jpg",
-  "Gojo":"img/gojo.jpg",
-  "Deku":"img/deku.jpg",
-  "Roronoa Zoro":"img/roronoa-zoro.jpg",
-  "Tanjiro Kamado":"img/tanjiro-kamado.jpg",
-  "Black Canary":"img/black-canary.jpg",
-  "Doctor Fate":"img/doctor-fate.jpg",
-  "Beast Boy":"img/beast-boy.jpg",
-  "Blue Beetle":"img/blue-beetle.jpg",
-  "Mister Terrific":"img/mister-terrific.jpg",
-  "Plastic Man":"img/plastic-man.jpg",
-  "Metamorpho":"img/metamorpho.jpg",
-  "Steel":"img/steel.jpg",
-  "Firestorm":"img/firestorm.jpg",
-  "Katana":"img/katana.jpg",
-  "Swamp Thing":"img/swamp-thing.jpg",
-  "Static":"img/static.jpg",
-  "Booster Gold":"img/booster-gold.jpg",
-  "Makkari":"img/makkari.jpg",
-  "Nebula":"https://akabab.github.io/superhero-api/api/images/lg/487-nebula.jpg",
-  "Luke Cage":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/416-luke-cage.jpg",
-  "Namor":"https://commons.wikimedia.org/wiki/Special:FilePath/Namor_(Marvel_Comics).png",
-  "Hawkeye":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/313-hawkeye.jpg",
-  "Mister Fantastic":"https://static.wikia.nocookie.net/heroes-and-villain/images/9/98/Mr_Fantastic.png/revision/latest?cb=20200304013329",
-  "Shang-Chi":"https://assets.bigcartel.com/product_images/279634973/9CC16502-DDC8-4086-AF23-BDD118092284.jpeg?auto=format&fit=max&w=500",
-  "Rocket Raccoon":"img/rocket-raccoon.jpg",
-  /* V5.0.0 portrait repairs — actual character art/photos, never generated placeholders. */
-  "Invincible":"img/invincible.jpg",
-  "Kim Possible":"img/kim-possible.jpg",
-  "Violet":"img/violet.jpg",
-  "Han Solo":"img/han-solo.jpg",
-  "Mermaid Man":"img/mermaid-man.jpg",
-  "Rubeus Hagrid":"img/rubeus-hagrid.jpg",
-  "Krillin":"img/krillin.jpg",
-  "Gon Freecss":"img/gon-freecss.jpg",
-  "Billy Butcher":"img/billy-butcher.jpg",
-  "Solid Snake":"img/solid-snake.jpg",
-  "Rick Sanchez":"img/rick-sanchez.jpg",
-  "Peacemaker":"img/peacemaker.jpg",
-  /* V5.0.0 targeted image repairs — four newly reported portrait failures. */
-  "Leia Organa":"img/leia-organa.jpg",
-  "Jenny (My Life as a Teenage Robot)":"img/jenny-my-life-as-a-teenage-robot.jpg",
-  "Barnacle Boy":"img/barnacle-boy.jpg",
-  "Jimmy Neutron":"img/jimmy-neutron.jpg",
-  "Captain Boomerang":"img/captain-boomerang.jpg",
-  "Buttercup":"img/buttercup.jpg",
-  "Sersi":"https://marvel.fandom.com/wiki/Special:Redirect/file/Sersi%20(Earth-616)%20from%20Eternals%20Vol%203%201%20001.jpg",
-  "Johnny Cage":"img/johnny-cage.jpg",
-  "Robin (Damian Wayne)":"https://akabab.github.io/superhero-api/api/images/lg/564-robin-v.jpg",
-  "Silver Surfer":"https://akabab.github.io/superhero-api/api/images/lg/598-silver-surfer.jpg",
-  "The Punisher":"https://aiptcomics.com/wp-content/uploads/2026/01/PUN2026001004_col-1.jpg",
-  "Black Widow":"https://akabab.github.io/superhero-api/api/images/lg/107-black-widow.jpg",
-  "John Constantine":"https://akabab.github.io/superhero-api/api/images/lg/367-john-constantine.jpg",
-  "Poison Ivy":"https://akabab.github.io/superhero-api/api/images/lg/522-poison-ivy.jpg",
-  "Red Hood (Jason Todd)":"https://akabab.github.io/superhero-api/api/images/lg/546-red-hood.jpg",
-  "Red Arrow":"https://akabab.github.io/superhero-api/api/images/lg/545-red-arrow.jpg",
-  "Black Manta":"https://akabab.github.io/superhero-api/api/images/lg/105-black-manta.jpg",
-  "Deathstroke":"https://akabab.github.io/superhero-api/api/images/lg/216-deathstroke.jpg",
-  "Harley Quinn":"img/harley-quinn.jpg",
-  "Deadshot":"https://akabab.github.io/superhero-api/api/images/lg/214-deadshot.jpg",
-  "Etrigan":"https://akabab.github.io/superhero-api/api/images/lg/246-etrigan.jpg",
-  "Lara Croft":"https://d1lss44hh2trtw.cloudfront.net/assets/editorial/2018/11/epilogue-tr2013-lara01.jpg",
-  "Killua":"https://cdn.alfabetajuega.com/alfabetajuega/2023/09/killua-zoldyck.1693952842.4197.jpg",
-  "Sasuke":"https://images1.wikia.nocookie.net/__cb20120615121629/nagashisenbon/es/images/4/44/Sasukespoil.png",
-  "Sung Jin-Woo":"https://elcomercio.pe/resizer/v2/7LS7E3LHKZAVNICPACHN7JGHUY.jpg?auth=6449a0be79582a6474d5f9b40a46672395f87ccf48ddfbdec59e81ae831bb378&height=1200&quality=75&smart=true&width=1200",  "Blossom":"img/blossom.jpg",
-  "Minerva McGonagall":"img/minerva-mcgonagall.jpg",
-  "Mace Windu":"img/mace-windu.jpg",
-  "Kakashi":"img/kakashi.jpg",
-  "Sun Wukong":"https://commons.wikimedia.org/wiki/Special:FilePath/Sun_Wukong_from_Black_Myth%3B_Wukong.jpg",
-  "Piccolo":"img/piccolo.jpg",
-  "Frodo":"img/frodo.jpg",
-  "Drax":"https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/234-drax-the-destroyer.jpg",
-
-};
+function portraitData(hero){ return hero&&hero.name?heroPicture(hero.name):""; }
 window.basPortrait=portraitData;
-const v1111Portraits={"Namor":"img/namor.jpg","Aloy":"img/aloy.jpg","Sun Wukong":"img/sun-wukong.jpg","Sasuke":"img/sasuke.jpg","Sersi":"img/sersi.jpg"};
-function portraitData(hero){
-  if(!hero)return "";
-  if(v1111Portraits[hero.name])return v1111Portraits[hero.name];
-  if((hero.name==="Mister Fantastic"||hero.name==="Adam Warlock"||hero.name==="Ikaris")&&window.PH_LOCAL_PORTRAITS&&window.PH_LOCAL_PORTRAITS[hero.name])return window.PH_LOCAL_PORTRAITS[hero.name];
-  if(hero.name==="Makkari"||hero.name==="Mantis"||hero.name==="Rocket Raccoon"){
-    if(v5ImageOverrides[hero.name]) return v5ImageOverrides[hero.name];
-  }
-  if(v5ImageOverrides[hero.name])return v5ImageOverrides[hero.name];
-  if(v44VerifiedImageOverrides[hero.name])return v44VerifiedImageOverrides[hero.name];
-  if(v43VerifiedImageOverrides[hero.name])return v43VerifiedImageOverrides[hero.name];
-  if(v40VerifiedImageOverrides[hero.name])return v40VerifiedImageOverrides[hero.name];
-  v28ImageAudit.attempts++;
-  if(v36VerifiedImageOverrides[hero.name])return v36VerifiedImageOverrides[hero.name];
-  if(v35VerifiedImageOverrides[hero.name])return v35VerifiedImageOverrides[hero.name];
-  if(v31VerifiedImageOverrides[hero.name])return v31VerifiedImageOverrides[hero.name];
-  /* V29: never let a generated/local placeholder outrank a real portrait. */
-  if(v28VerifiedImageOverrides[hero.name])return v28VerifiedImageOverrides[hero.name];
-  if(verifiedImageOverrides[hero.name])return verifiedImageOverrides[hero.name];
-  if(targetedImagePatches[hero.name])return targetedImagePatches[hero.name];
-  if(superheroExactImages[hero.name])return `https://akabab.github.io/superhero-api/api/images/md/${superheroExactImages[hero.name]}`;
-  if(sourceImages[hero.name])return sourceImages[hero.name];
-  const v5ApiCached=v28ApiImageFor(hero.name);
-  if(v5ApiCached)return v5ApiCached;
-  if(localStableImageOverrides[hero.name])return localStableImageOverrides[hero.name];
-  if(["Starlight","Michelangelo","Donatello"].includes(hero.name))return localPortraitData(hero);
-  return localPortraitData(hero);
+
+/* A picture that fails gets one more try (phones drop requests), then the simple built-in drawing. */
+function repairPortrait(img,heroName){
+  if(!img) return;
+  const name=heroName||img.dataset.heroName||img.alt||"", tries=Number(img.dataset.tries||0);
+  if(!name||tries>1){ img.onerror=null; return; }
+  img.dataset.tries=String(tries+1);
+  if(tries===1){ img.src=localPortraitData(name); return; }
+  setTimeout(()=>{ if((img.dataset.heroName||name)===name) img.src=heroPicture(name)+"?retry=1"; },900);
 }
 
 function updateSpinPreview(hero,state="ready"){
@@ -3202,17 +2733,17 @@ function updateSpinPreview(hero,state="ready"){
   if(!img)return;
 
   img.dataset.heroName=hero.name;
-  img.dataset.v28CurrentSrc=src;
+  img.dataset.tries="0";
   img.alt=hero.name;
   img.classList.toggle("loading",state==="spinning");
   img.onload=()=>{img.classList.remove("loading","broken");img.style.visibility="visible";};
-  img.onerror=()=>{img.classList.remove("loading");img.classList.add("broken");img.style.visibility="hidden";v28RepairImage(img)};
+  img.onerror=()=>{img.classList.remove("loading");img.classList.add("broken");img.style.visibility="hidden";repairPortrait(img)};
   img.src=src;
 }
 
 function portraitImgHtml(hero,cls=""){
-  const src=portraitData(hero),fallback=localPortraitData(hero);
-  return `<img class="${cls}" data-hero-name="${escapeHtml(hero.name)}" data-v28-current-src="${escapeHtml(src)}" src="${src}" data-fallback-src="${fallback}" alt="${escapeHtml(hero.name)}" onerror="v28RepairImage(this)">`;
+  const src=portraitData(hero);
+  return `<img class="${cls}" data-hero-name="${escapeHtml(hero.name)}" src="${src}" alt="${escapeHtml(hero.name)}" onerror="repairPortrait(this)">`;
 }
 
 function safeStat(value,fallback=0){
@@ -3925,7 +3456,7 @@ function showRound(){
   $("customFighterAvatar").classList.add("custom-build-avatar");
   $("customFighterName").textContent=me.name;
   $("customBuildLabel").textContent=`Your build, ${me.avg} overall`;
-  $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${escapeHtml(r.opponent.name)}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)">`;
+  $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${escapeHtml(r.opponent.name)}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="repairPortrait(this)">`;
   $("opponentName").textContent=r.opponent.name;
   $("opponentBuildLabel").textContent=`${heroSourceLabel(r.opponent)}, ${Math.round(heroOverall(r.opponent))} overall`;
   $("theirScoreName").textContent=r.opponent.name;
@@ -3971,7 +3502,7 @@ function finalTournament(){
   $("tournamentTier").textContent=`${say(w,"win","wins")}, ${say(l,"loss","losses")}, ${say(d,"draw","draws")}`;
   $("tournamentSummary").textContent=`${customHeroProfile().name}, ${Math.round(avg)} overall.`;
   $("finalSummary").textContent="Your score mixes your build's overall with your wins. Opponents are picked close to your power, then tested on that round's battlefield.";
-  $("tournamentRounds").innerHTML=t.rounds.map(r=>`<div class="round"><img src="${portraitData(r.opponent)}" alt="" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)"><div class="round-match"><strong>${escapeHtml(r.opponent.name)}</strong><span>${r.scenario.name}, ${Math.round(r.ours)} to ${Math.round(r.theirs)}</span></div><div class="${r.cls}">${r.result}</div></div>`).join("");
+  $("tournamentRounds").innerHTML=t.rounds.map(r=>`<div class="round"><img src="${portraitData(r.opponent)}" alt="" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="repairPortrait(this)"><div class="round-match"><strong>${escapeHtml(r.opponent.name)}</strong><span>${r.scenario.name}, ${Math.round(r.ours)} to ${Math.round(r.theirs)}</span></div><div class="${r.cls}">${r.result}</div></div>`).join("");
   $("battleVersus").hidden=true;
   $("battleIntro").style.display="none";$("battleResult").style.display="none";$("tournamentFinal").style.display="block";
   document.querySelector(".tournament-modal").scrollTop=0;
@@ -4102,7 +3633,6 @@ resetBoard();
 window.basCompletedBuild=()=>categories.every(c=>board[c])?Object.assign({},board):null;
 
 /* V28 runtime image audit is intentionally non-blocking. */
-window.getBuildSuperheroImageAudit=()=>({...v28ImageAudit});
 
 
 (function(){
@@ -4118,10 +3648,6 @@ window.getBuildSuperheroImageAudit=()=>({...v28ImageAudit});
   update();
 })();
 
-
-/* V5.0.0: preload the public Superhero API image index so newly added API-supported
-   characters can use their real character portraits instead of local fallback art. */
-addEventListener("load",()=>setTimeout(()=>v28LoadApiImages().catch(()=>{}),3000),{once:true});
 
 /* Pictures load when needed. Picking one universe quietly fetches its portraits, a few at a time,
    so spins never land on an empty frame. Skipped for people on data saver. */
@@ -4233,99 +3759,12 @@ function warmPortraits(list){
   const PH_EXTRA = {"Anime": {"names": ["Goku", "Saitama", "Luffy", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Alucard", "Vegeta", "Kenpachi Zaraki", "Sasuke", "Gojo", "Piccolo", "Krillin", "Deku", "Gon Freecss", "Yuji Itadori", "Sung Jin-Woo", "Roronoa Zoro", "Kakashi"], "pools": {"Strength": ["Goku", "Vegeta", "Saitama", "Naruto", "Gojo", "Sasuke", "Piccolo", "Krillin", "Sung Jin-Woo", "Roronoa Zoro", "Ichigo", "Kenpachi Zaraki"], "Speed": ["Goku", "Saitama", "Sung Jin-Woo", "Gojo", "Vegeta"], "Durability": ["Luffy", "Goku", "Saitama", "Vegeta", "Piccolo", "Krillin", "Alucard", "Gojo", "Sung Jin-Woo"], "Intelligence": ["Piccolo", "Alucard", "Kakashi", "Gojo", "Killua", "Deku"], "Powers": ["Goku", "Saitama", "Luffy", "Naruto", "Vegeta", "Piccolo", "Krillin", "Sung Jin-Woo", "Gojo", "Ichigo", "Alucard"]}, "orders": {"Strength": ["Goku", "Vegeta", "Saitama", "Naruto", "Gojo", "Sasuke", "Piccolo", "Krillin", "Sung Jin-Woo", "Roronoa Zoro", "Ichigo", "Kenpachi Zaraki", "Luffy", "Killua", "Tanjiro Kamado", "Alucard", "Deku", "Gon Freecss", "Yuji Itadori", "Kakashi"], "Speed": ["Goku", "Saitama", "Sung Jin-Woo", "Gojo", "Vegeta", "Luffy", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Alucard", "Kenpachi Zaraki", "Sasuke", "Piccolo", "Krillin", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi"], "Durability": ["Luffy", "Goku", "Saitama", "Vegeta", "Piccolo", "Krillin", "Alucard", "Gojo", "Sung Jin-Woo", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Kenpachi Zaraki", "Sasuke", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi"], "Intelligence": ["Piccolo", "Alucard", "Kakashi", "Gojo", "Killua", "Deku", "Goku", "Saitama", "Luffy", "Naruto", "Ichigo", "Tanjiro Kamado", "Vegeta", "Kenpachi Zaraki", "Sasuke", "Krillin", "Gon Freecss", "Yuji Itadori", "Sung Jin-Woo", "Roronoa Zoro"], "Powers": ["Goku", "Saitama", "Luffy", "Naruto", "Vegeta", "Piccolo", "Krillin", "Sung Jin-Woo", "Gojo", "Ichigo", "Alucard", "Killua", "Tanjiro Kamado", "Kenpachi Zaraki", "Sasuke", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi"]}}, "Gaming": {"names": ["Master Chief", "Kratos", "Doom Slayer", "Dante", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Kirby", "Sonic", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Sun Wukong"], "pools": {"Strength": ["Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Sonic", "Dante", "Mario", "Cloud Strife", "Master Chief", "Samus Aran", "Liu Kang", "Mega Man"], "Speed": ["Sonic", "Sun Wukong", "Kirby", "Dante", "Kratos"], "Durability": ["Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Dante", "Sonic", "Master Chief"], "Intelligence": ["Master Chief", "Samus Aran", "Aloy", "Mega Man", "Liu Kang", "Solid Snake"], "Powers": ["Sun Wukong", "Kirby", "Kratos", "Dante", "Liu Kang", "Sub-Zero", "Sonic", "Doom Slayer"]}, "orders": {"Strength": ["Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Sonic", "Dante", "Mario", "Cloud Strife", "Master Chief", "Samus Aran", "Liu Kang", "Mega Man", "Link", "Geralt of Rivia", "Sub-Zero", "Aloy", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft"], "Speed": ["Sonic", "Sun Wukong", "Kirby", "Dante", "Kratos", "Master Chief", "Doom Slayer", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft"], "Durability": ["Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Dante", "Sonic", "Master Chief", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft"], "Intelligence": ["Master Chief", "Samus Aran", "Aloy", "Mega Man", "Liu Kang", "Solid Snake", "Kratos", "Doom Slayer", "Dante", "Link", "Geralt of Rivia", "Sub-Zero", "Cloud Strife", "Mario", "Kirby", "Sonic", "Johnny Cage", "Sonya Blade", "Lara Croft", "Sun Wukong"], "Powers": ["Sun Wukong", "Kirby", "Kratos", "Dante", "Liu Kang", "Sub-Zero", "Sonic", "Doom Slayer", "Master Chief", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft"]}}, "Comics": {"names": ["Leonardo", "Raphael", "Donatello", "Michelangelo", "Invincible", "Omni-Man", "Atom Eve", "Rex Splode", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Hancock", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher"], "pools": {"Strength": ["Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy"], "Speed": ["Omni-Man", "Invincible", "Hancock", "Atom Eve", "Starlight", "Spawn"], "Durability": ["Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "The Crow (Eric Draven)", "Atom Eve"], "Intelligence": ["Donatello", "Atom Eve", "Bionic Woman", "Rorschach"], "Powers": ["Atom Eve", "Spawn", "Hancock", "Invincible", "Omni-Man", "Rex Splode", "Starlight", "The Crow (Eric Draven)"]}, "orders": {"Strength": ["Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Atom Eve", "Rex Splode", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher"], "Speed": ["Omni-Man", "Invincible", "Hancock", "Atom Eve", "Starlight", "Spawn", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Rex Splode", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher"], "Durability": ["Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "The Crow (Eric Draven)", "Atom Eve", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Rex Splode", "M.M.", "Starlight", "Bionic Woman", "Rorschach", "Kick-Ass", "Billy Butcher"], "Intelligence": ["Donatello", "Atom Eve", "Bionic Woman", "Rorschach", "Leonardo", "Raphael", "Michelangelo", "Invincible", "Omni-Man", "Rex Splode", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Hancock", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher"], "Powers": ["Atom Eve", "Spawn", "Hancock", "Invincible", "Omni-Man", "Rex Splode", "Starlight", "The Crow (Eric Draven)", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Bionic Woman", "Rorschach", "Kick-Ass", "Billy Butcher"]}}, "Cartoons": {"names": ["Mr. Incredible", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Ben 10", "Danny Phantom", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Jenny (My Life as a Teenage Robot)", "Blossom", "Buttercup", "Bubbles", "Rick Sanchez", "Captain Planet", "Kim Possible", "Mermaid Man", "Barnacle Boy"], "pools": {"Strength": ["Mr. Incredible", "Blossom", "Bubbles", "Buttercup", "Optimus Prime", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Ben 10"], "Speed": ["Dash Parr", "Blossom", "Bubbles", "Buttercup", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Captain Planet", "Danny Phantom", "Aang"], "Durability": ["Optimus Prime", "Blossom", "Bubbles", "Buttercup", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Mr. Incredible", "Elastigirl", "Samurai Jack", "Ben 10"], "Intelligence": ["Rick Sanchez", "Jimmy Neutron", "Jenny (My Life as a Teenage Robot)", "Optimus Prime", "Blossom"], "Powers": ["Ben 10", "Rick Sanchez", "Blossom", "Bubbles", "Buttercup", "Aang", "Captain Planet", "Korra", "Danny Phantom", "Violet"]}, "orders": {"Strength": ["Mr. Incredible", "Blossom", "Bubbles", "Buttercup", "Optimus Prime", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Danny Phantom", "Samurai Jack", "Jimmy Neutron", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy"], "Speed": ["Dash Parr", "Blossom", "Bubbles", "Buttercup", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Captain Planet", "Danny Phantom", "Aang", "Mr. Incredible", "Elastigirl", "Violet", "Korra", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy"], "Durability": ["Optimus Prime", "Blossom", "Bubbles", "Buttercup", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Mr. Incredible", "Elastigirl", "Samurai Jack", "Ben 10", "Violet", "Dash Parr", "Aang", "Korra", "Danny Phantom", "Jimmy Neutron", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy"], "Intelligence": ["Rick Sanchez", "Jimmy Neutron", "Jenny (My Life as a Teenage Robot)", "Optimus Prime", "Blossom", "Mr. Incredible", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Ben 10", "Danny Phantom", "Samurai Jack", "Buttercup", "Bubbles", "Captain Planet", "Kim Possible", "Mermaid Man", "Barnacle Boy"], "Powers": ["Ben 10", "Rick Sanchez", "Blossom", "Bubbles", "Buttercup", "Aang", "Captain Planet", "Korra", "Danny Phantom", "Violet", "Mr. Incredible", "Elastigirl", "Dash Parr", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Jenny (My Life as a Teenage Robot)", "Kim Possible", "Mermaid Man", "Barnacle Boy"]}}, "Fantasy": {"names": ["Yoda", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Anakin Skywalker", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Legolas", "Gandalf", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "pools": {"Strength": ["Chewbacca", "Rubeus Hagrid", "Yoda", "Obi-Wan Kenobi", "Legolas", "Din Djarin"], "Speed": ["Yoda", "Anakin Skywalker", "Luke Skywalker", "Albus Dumbledore", "Minerva McGonagall", "Sirius Black"], "Durability": ["Gandalf", "Anakin Skywalker", "Rubeus Hagrid", "Din Djarin", "Chewbacca", "Gimli"], "Intelligence": ["Albus Dumbledore", "Yoda", "Gandalf", "Hermione Granger", "Minerva McGonagall"], "Powers": ["Yoda", "Anakin Skywalker", "Albus Dumbledore", "Harry Potter", "Gandalf", "Legolas", "Din Djarin"]}, "orders": {"Strength": ["Chewbacca", "Rubeus Hagrid", "Yoda", "Obi-Wan Kenobi", "Legolas", "Din Djarin", "Luke Skywalker", "Leia Organa", "Anakin Skywalker", "Han Solo", "Rey", "Ahsoka Tano", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Gandalf", "Gimli", "Mace Windu", "Frodo"], "Speed": ["Yoda", "Anakin Skywalker", "Luke Skywalker", "Albus Dumbledore", "Minerva McGonagall", "Sirius Black", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Hermione Granger", "Ron Weasley", "Neville Longbottom", "Luna Lovegood", "Aragorn", "Legolas", "Gandalf", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "Durability": ["Gandalf", "Anakin Skywalker", "Rubeus Hagrid", "Din Djarin", "Chewbacca", "Gimli", "Yoda", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Rey", "Ahsoka Tano", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Legolas", "Mace Windu", "Frodo"], "Intelligence": ["Albus Dumbledore", "Yoda", "Gandalf", "Hermione Granger", "Minerva McGonagall", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Anakin Skywalker", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Ron Weasley", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Aragorn", "Legolas", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "Powers": ["Yoda", "Anakin Skywalker", "Albus Dumbledore", "Harry Potter", "Gandalf", "Legolas", "Din Djarin", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Hermione Granger", "Ron Weasley", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"]}}, "All": {"names": ["Spider-Man", "Thor", "Hulk", "Iron Man", "Captain America", "Doctor Strange", "Scarlet Witch", "Black Panther", "Deadpool", "Loki", "Venom", "Mister Fantastic", "Invisible Woman", "Human Torch", "The Thing", "Silver Surfer", "Luke Cage", "Wolverine", "Magneto", "Storm", "Jean Grey", "Cyclops", "Beast", "Nightcrawler", "Gambit", "Professor X", "Rogue", "Colossus", "Star-Lord", "Drax", "Nebula", "Mantis", "Rocket Raccoon", "Adam Warlock", "Groot", "Ikaris", "Sersi", "Makkari", "Ghost Rider", "Shang-Chi", "Moon Knight", "Ant-Man", "Captain Marvel", "Namor", "The Punisher", "Vision", "Quicksilver", "Daredevil", "Hawkeye", "Black Widow", "Superman", "Batman", "The Flash", "Wonder Woman", "Green Lantern", "Aquaman", "Martian Manhunter", "Black Adam", "Shazam", "Green Arrow", "Cyborg", "Nightwing", "Raven", "John Constantine", "Starfire", "Zatanna", "Beast Boy", "Blue Beetle", "Catwoman", "Hawkman", "Captain Atom", "Doctor Fate", "Mister Terrific", "Plastic Man", "Firestorm", "Swamp Thing", "Black Canary", "Supergirl", "Steel", "Peacemaker", "Metamorpho", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Hawkgirl", "Black Lightning", "Poison Ivy", "Booster Gold", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Power Girl", "Etrigan", "Red Arrow", "Black Manta", "Lobo", "Deathstroke", "Harley Quinn", "Deadshot", "Goku", "Saitama", "Luffy", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Alucard", "Vegeta", "Kenpachi Zaraki", "Sasuke", "Gojo", "Piccolo", "Krillin", "Deku", "Gon Freecss", "Yuji Itadori", "Sung Jin-Woo", "Roronoa Zoro", "Kakashi", "Master Chief", "Kratos", "Doom Slayer", "Dante", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Kirby", "Sonic", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Sun Wukong", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Invincible", "Omni-Man", "Atom Eve", "Rex Splode", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Hancock", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher", "Mr. Incredible", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Ben 10", "Danny Phantom", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Jenny (My Life as a Teenage Robot)", "Blossom", "Buttercup", "Bubbles", "Rick Sanchez", "Captain Planet", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Yoda", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Anakin Skywalker", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Legolas", "Gandalf", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "pools": {"Strength": ["Hulk", "Thor", "Captain Marvel", "Ikaris", "Silver Surfer", "Vision", "Namor", "Colossus", "The Thing", "Ghost Rider", "Drax", "Rogue", "Superman", "Wonder Woman", "Aquaman", "Black Adam", "Shazam", "Hawkman", "Lobo", "Power Girl", "Hawkgirl", "Supergirl", "Martian Manhunter", "Goku", "Saitama", "Naruto", "Gojo", "Sasuke", "Piccolo", "Krillin", "Sung Jin-Woo", "Roronoa Zoro", "Ichigo", "Kenpachi Zaraki", "Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Sonic", "Dante", "Mario", "Cloud Strife", "Master Chief", "Samus Aran", "Liu Kang", "Mega Man", "Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Mr. Incredible", "Blossom", "Bubbles", "Buttercup", "Optimus Prime", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Chewbacca", "Rubeus Hagrid", "Yoda", "Obi-Wan Kenobi", "Legolas", "Din Djarin", "Vegeta"], "Speed": ["Quicksilver", "Makkari", "Silver Surfer", "Human Torch", "Vision", "Ghost Rider", "Ikaris", "Thor", "Captain Marvel", "Superman", "The Flash", "Black Adam", "Shazam", "Lobo", "Supergirl", "Booster Gold", "Wonder Woman", "Martian Manhunter", "Goku", "Saitama", "Sung Jin-Woo", "Gojo", "Vegeta", "Sonic", "Sun Wukong", "Kirby", "Dante", "Kratos", "Omni-Man", "Invincible", "Hancock", "Atom Eve", "Starlight", "Spawn", "Dash Parr", "Blossom", "Bubbles", "Buttercup", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Captain Planet", "Danny Phantom", "Aang", "Yoda", "Anakin Skywalker", "Luke Skywalker", "Albus Dumbledore", "Minerva McGonagall", "Sirius Black"], "Durability": ["Thor", "Hulk", "Wolverine", "Namor", "Ghost Rider", "Deadpool", "Silver Surfer", "Vision", "Groot", "Colossus", "Luke Cage", "The Thing", "Venom", "Captain Marvel", "Superman", "Wonder Woman", "Martian Manhunter", "Aquaman", "Black Adam", "Shazam", "Firestorm", "Lobo", "Swamp Thing", "Plastic Man", "Etrigan", "Luffy", "Goku", "Saitama", "Vegeta", "Piccolo", "Krillin", "Alucard", "Gojo", "Sung Jin-Woo", "Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Dante", "Sonic", "Master Chief", "Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "The Crow (Eric Draven)", "Atom Eve", "Optimus Prime", "Blossom", "Bubbles", "Buttercup", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Mr. Incredible", "Elastigirl", "Samurai Jack", "Ben 10", "Gandalf", "Anakin Skywalker", "Rubeus Hagrid", "Din Djarin", "Chewbacca", "Gimli"], "Intelligence": ["Mister Fantastic", "Professor X", "Iron Man", "Rocket Raccoon", "Doctor Strange", "Beast", "Vision", "Ant-Man", "Mantis", "Black Panther", "Spider-Man", "Loki", "Batman", "Mister Terrific", "Martian Manhunter", "Captain Atom", "Doctor Fate", "Firestorm", "Cyborg", "The Flash", "John Constantine", "Piccolo", "Alucard", "Kakashi", "Gojo", "Killua", "Deku", "Master Chief", "Samus Aran", "Aloy", "Mega Man", "Liu Kang", "Solid Snake", "Donatello", "Atom Eve", "Bionic Woman", "Rorschach", "Rick Sanchez", "Jimmy Neutron", "Jenny (My Life as a Teenage Robot)", "Optimus Prime", "Blossom", "Albus Dumbledore", "Yoda", "Gandalf", "Hermione Granger", "Minerva McGonagall"], "Powers": ["Scarlet Witch", "Jean Grey", "Doctor Strange", "Rogue", "Invisible Woman", "Adam Warlock", "Sersi", "Ghost Rider", "Magneto", "Captain Marvel", "Vision", "Moon Knight", "Loki", "Thor", "Shang-Chi", "Storm", "Superman", "The Flash", "John Constantine", "Raven", "Zatanna", "Blue Beetle", "Doctor Fate", "Captain Atom", "Firestorm", "Lobo", "Swamp Thing", "Plastic Man", "Green Lantern", "Metamorpho", "Goku", "Saitama", "Luffy", "Naruto", "Vegeta", "Piccolo", "Krillin", "Sung Jin-Woo", "Gojo", "Ichigo", "Alucard", "Sun Wukong", "Kirby", "Kratos", "Dante", "Liu Kang", "Sub-Zero", "Sonic", "Doom Slayer", "Atom Eve", "Spawn", "Hancock", "Invincible", "Omni-Man", "Rex Splode", "Starlight", "The Crow (Eric Draven)", "Ben 10", "Rick Sanchez", "Blossom", "Bubbles", "Buttercup", "Aang", "Captain Planet", "Korra", "Danny Phantom", "Violet", "Yoda", "Anakin Skywalker", "Albus Dumbledore", "Harry Potter", "Gandalf", "Legolas", "Din Djarin"]}, "orders": {"Strength": ["Hulk", "Thor", "Captain Marvel", "Ikaris", "Silver Surfer", "Vision", "Namor", "Colossus", "The Thing", "Ghost Rider", "Drax", "Rogue", "Superman", "Wonder Woman", "Aquaman", "Black Adam", "Shazam", "Hawkman", "Lobo", "Power Girl", "Hawkgirl", "Supergirl", "Martian Manhunter", "Goku", "Saitama", "Naruto", "Gojo", "Sasuke", "Piccolo", "Krillin", "Sung Jin-Woo", "Roronoa Zoro", "Ichigo", "Kenpachi Zaraki", "Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Sonic", "Dante", "Mario", "Cloud Strife", "Master Chief", "Samus Aran", "Liu Kang", "Mega Man", "Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Mr. Incredible", "Blossom", "Bubbles", "Buttercup", "Optimus Prime", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Chewbacca", "Rubeus Hagrid", "Yoda", "Obi-Wan Kenobi", "Legolas", "Din Djarin", "Spider-Man", "Iron Man", "Captain America", "Doctor Strange", "Scarlet Witch", "Black Panther", "Deadpool", "Loki", "Venom", "Mister Fantastic", "Invisible Woman", "Human Torch", "Luke Cage", "Wolverine", "Magneto", "Storm", "Jean Grey", "Cyclops", "Beast", "Nightcrawler", "Gambit", "Professor X", "Star-Lord", "Nebula", "Mantis", "Rocket Raccoon", "Adam Warlock", "Groot", "Sersi", "Makkari", "Shang-Chi", "Moon Knight", "Ant-Man", "The Punisher", "Quicksilver", "Daredevil", "Hawkeye", "Black Widow", "Batman", "The Flash", "Green Lantern", "Green Arrow", "Cyborg", "Nightwing", "Raven", "John Constantine", "Starfire", "Zatanna", "Beast Boy", "Blue Beetle", "Catwoman", "Captain Atom", "Doctor Fate", "Mister Terrific", "Plastic Man", "Firestorm", "Swamp Thing", "Black Canary", "Steel", "Peacemaker", "Metamorpho", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Black Lightning", "Poison Ivy", "Booster Gold", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Etrigan", "Red Arrow", "Black Manta", "Deathstroke", "Harley Quinn", "Deadshot", "Luffy", "Killua", "Tanjiro Kamado", "Alucard", "Vegeta", "Deku", "Gon Freecss", "Yuji Itadori", "Kakashi", "Link", "Geralt of Rivia", "Sub-Zero", "Aloy", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Atom Eve", "Rex Splode", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Danny Phantom", "Samurai Jack", "Jimmy Neutron", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Luke Skywalker", "Leia Organa", "Anakin Skywalker", "Han Solo", "Rey", "Ahsoka Tano", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Gandalf", "Gimli", "Mace Windu", "Frodo"], "Speed": ["Quicksilver", "Makkari", "Silver Surfer", "Human Torch", "Vision", "Ghost Rider", "Ikaris", "Thor", "Captain Marvel", "Superman", "The Flash", "Black Adam", "Shazam", "Lobo", "Supergirl", "Booster Gold", "Wonder Woman", "Martian Manhunter", "Goku", "Saitama", "Sung Jin-Woo", "Gojo", "Vegeta", "Sonic", "Sun Wukong", "Kirby", "Dante", "Kratos", "Omni-Man", "Invincible", "Hancock", "Atom Eve", "Starlight", "Spawn", "Dash Parr", "Blossom", "Bubbles", "Buttercup", "Jenny (My Life as a Teenage Robot)", "Ben 10", "Captain Planet", "Danny Phantom", "Aang", "Yoda", "Anakin Skywalker", "Luke Skywalker", "Albus Dumbledore", "Minerva McGonagall", "Sirius Black", "Spider-Man", "Hulk", "Iron Man", "Captain America", "Doctor Strange", "Scarlet Witch", "Black Panther", "Deadpool", "Loki", "Venom", "Mister Fantastic", "Invisible Woman", "The Thing", "Luke Cage", "Wolverine", "Magneto", "Storm", "Jean Grey", "Cyclops", "Beast", "Nightcrawler", "Gambit", "Professor X", "Rogue", "Colossus", "Star-Lord", "Drax", "Nebula", "Mantis", "Rocket Raccoon", "Adam Warlock", "Groot", "Sersi", "Shang-Chi", "Moon Knight", "Ant-Man", "Namor", "The Punisher", "Daredevil", "Hawkeye", "Black Widow", "Batman", "Green Lantern", "Aquaman", "Green Arrow", "Cyborg", "Nightwing", "Raven", "John Constantine", "Starfire", "Zatanna", "Beast Boy", "Blue Beetle", "Catwoman", "Hawkman", "Captain Atom", "Doctor Fate", "Mister Terrific", "Plastic Man", "Firestorm", "Swamp Thing", "Black Canary", "Steel", "Peacemaker", "Metamorpho", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Hawkgirl", "Black Lightning", "Poison Ivy", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Power Girl", "Etrigan", "Red Arrow", "Black Manta", "Deathstroke", "Harley Quinn", "Deadshot", "Luffy", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Alucard", "Kenpachi Zaraki", "Sasuke", "Piccolo", "Krillin", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi", "Master Chief", "Doom Slayer", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Rex Splode", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Bionic Woman", "Rorschach", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher", "Mr. Incredible", "Elastigirl", "Violet", "Korra", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Hermione Granger", "Ron Weasley", "Neville Longbottom", "Luna Lovegood", "Aragorn", "Legolas", "Gandalf", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "Durability": ["Thor", "Hulk", "Wolverine", "Namor", "Ghost Rider", "Deadpool", "Silver Surfer", "Vision", "Groot", "Colossus", "Luke Cage", "The Thing", "Venom", "Captain Marvel", "Superman", "Wonder Woman", "Martian Manhunter", "Aquaman", "Black Adam", "Shazam", "Firestorm", "Lobo", "Swamp Thing", "Plastic Man", "Etrigan", "Luffy", "Goku", "Saitama", "Vegeta", "Piccolo", "Krillin", "Alucard", "Gojo", "Sung Jin-Woo", "Sun Wukong", "Kirby", "Kratos", "Doom Slayer", "Dante", "Sonic", "Master Chief", "Omni-Man", "Invincible", "Hancock", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "The Crow (Eric Draven)", "Atom Eve", "Optimus Prime", "Blossom", "Bubbles", "Buttercup", "Captain Planet", "Jenny (My Life as a Teenage Robot)", "Mr. Incredible", "Elastigirl", "Samurai Jack", "Ben 10", "Gandalf", "Anakin Skywalker", "Rubeus Hagrid", "Din Djarin", "Chewbacca", "Gimli", "Spider-Man", "Iron Man", "Captain America", "Doctor Strange", "Scarlet Witch", "Black Panther", "Loki", "Mister Fantastic", "Invisible Woman", "Human Torch", "Magneto", "Storm", "Jean Grey", "Cyclops", "Beast", "Nightcrawler", "Gambit", "Professor X", "Rogue", "Star-Lord", "Drax", "Nebula", "Mantis", "Rocket Raccoon", "Adam Warlock", "Ikaris", "Sersi", "Makkari", "Shang-Chi", "Moon Knight", "Ant-Man", "The Punisher", "Quicksilver", "Daredevil", "Hawkeye", "Black Widow", "Batman", "The Flash", "Green Lantern", "Green Arrow", "Cyborg", "Nightwing", "Raven", "John Constantine", "Starfire", "Zatanna", "Beast Boy", "Blue Beetle", "Catwoman", "Hawkman", "Captain Atom", "Doctor Fate", "Mister Terrific", "Black Canary", "Supergirl", "Steel", "Peacemaker", "Metamorpho", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Hawkgirl", "Black Lightning", "Poison Ivy", "Booster Gold", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Power Girl", "Red Arrow", "Black Manta", "Deathstroke", "Harley Quinn", "Deadshot", "Naruto", "Ichigo", "Killua", "Tanjiro Kamado", "Kenpachi Zaraki", "Sasuke", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Liu Kang", "Sub-Zero", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Rex Splode", "M.M.", "Starlight", "Bionic Woman", "Rorschach", "Kick-Ass", "Billy Butcher", "Violet", "Dash Parr", "Aang", "Korra", "Danny Phantom", "Jimmy Neutron", "Rick Sanchez", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Yoda", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Rey", "Ahsoka Tano", "Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Legolas", "Mace Windu", "Frodo"], "Intelligence": ["Mister Fantastic", "Professor X", "Iron Man", "Rocket Raccoon", "Doctor Strange", "Beast", "Vision", "Ant-Man", "Mantis", "Black Panther", "Spider-Man", "Loki", "Batman", "Mister Terrific", "Martian Manhunter", "Captain Atom", "Doctor Fate", "Firestorm", "Cyborg", "The Flash", "John Constantine", "Piccolo", "Alucard", "Kakashi", "Gojo", "Killua", "Deku", "Master Chief", "Samus Aran", "Aloy", "Mega Man", "Liu Kang", "Solid Snake", "Donatello", "Atom Eve", "Bionic Woman", "Rorschach", "Rick Sanchez", "Jimmy Neutron", "Jenny (My Life as a Teenage Robot)", "Optimus Prime", "Blossom", "Albus Dumbledore", "Yoda", "Gandalf", "Hermione Granger", "Minerva McGonagall", "Thor", "Hulk", "Captain America", "Scarlet Witch", "Deadpool", "Venom", "Invisible Woman", "Human Torch", "The Thing", "Silver Surfer", "Luke Cage", "Wolverine", "Magneto", "Storm", "Jean Grey", "Cyclops", "Nightcrawler", "Gambit", "Rogue", "Colossus", "Star-Lord", "Drax", "Nebula", "Adam Warlock", "Groot", "Ikaris", "Sersi", "Makkari", "Ghost Rider", "Shang-Chi", "Moon Knight", "Captain Marvel", "Namor", "The Punisher", "Quicksilver", "Daredevil", "Hawkeye", "Black Widow", "Superman", "Wonder Woman", "Green Lantern", "Aquaman", "Black Adam", "Shazam", "Green Arrow", "Nightwing", "Raven", "Starfire", "Zatanna", "Beast Boy", "Blue Beetle", "Catwoman", "Hawkman", "Plastic Man", "Swamp Thing", "Black Canary", "Supergirl", "Steel", "Peacemaker", "Metamorpho", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Hawkgirl", "Black Lightning", "Poison Ivy", "Booster Gold", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Power Girl", "Etrigan", "Red Arrow", "Black Manta", "Lobo", "Deathstroke", "Harley Quinn", "Deadshot", "Goku", "Saitama", "Luffy", "Naruto", "Ichigo", "Tanjiro Kamado", "Vegeta", "Kenpachi Zaraki", "Sasuke", "Krillin", "Gon Freecss", "Yuji Itadori", "Sung Jin-Woo", "Roronoa Zoro", "Kratos", "Doom Slayer", "Dante", "Link", "Geralt of Rivia", "Sub-Zero", "Cloud Strife", "Mario", "Kirby", "Sonic", "Johnny Cage", "Sonya Blade", "Lara Croft", "Sun Wukong", "Leonardo", "Raphael", "Michelangelo", "Invincible", "Omni-Man", "Rex Splode", "Spawn", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Starlight", "Hancock", "Kick-Ass", "The Crow (Eric Draven)", "Billy Butcher", "Mr. Incredible", "Elastigirl", "Violet", "Dash Parr", "Aang", "Korra", "Ben 10", "Danny Phantom", "Samurai Jack", "Buttercup", "Bubbles", "Captain Planet", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Anakin Skywalker", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Din Djarin", "Harry Potter", "Ron Weasley", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Aragorn", "Legolas", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"], "Powers": ["Scarlet Witch", "Jean Grey", "Doctor Strange", "Rogue", "Invisible Woman", "Adam Warlock", "Sersi", "Ghost Rider", "Magneto", "Captain Marvel", "Vision", "Moon Knight", "Loki", "Thor", "Shang-Chi", "Storm", "Superman", "The Flash", "John Constantine", "Raven", "Zatanna", "Blue Beetle", "Doctor Fate", "Captain Atom", "Firestorm", "Lobo", "Swamp Thing", "Plastic Man", "Green Lantern", "Metamorpho", "Goku", "Saitama", "Luffy", "Naruto", "Vegeta", "Piccolo", "Krillin", "Sung Jin-Woo", "Gojo", "Ichigo", "Alucard", "Sun Wukong", "Kirby", "Kratos", "Dante", "Liu Kang", "Sub-Zero", "Sonic", "Doom Slayer", "Atom Eve", "Spawn", "Hancock", "Invincible", "Omni-Man", "Rex Splode", "Starlight", "The Crow (Eric Draven)", "Ben 10", "Rick Sanchez", "Blossom", "Bubbles", "Buttercup", "Aang", "Captain Planet", "Korra", "Danny Phantom", "Violet", "Yoda", "Anakin Skywalker", "Albus Dumbledore", "Harry Potter", "Gandalf", "Legolas", "Din Djarin", "Spider-Man", "Hulk", "Iron Man", "Captain America", "Black Panther", "Deadpool", "Venom", "Mister Fantastic", "Human Torch", "The Thing", "Silver Surfer", "Luke Cage", "Wolverine", "Cyclops", "Beast", "Nightcrawler", "Gambit", "Professor X", "Colossus", "Star-Lord", "Drax", "Nebula", "Mantis", "Rocket Raccoon", "Groot", "Ikaris", "Makkari", "Ant-Man", "Namor", "The Punisher", "Quicksilver", "Daredevil", "Hawkeye", "Black Widow", "Batman", "Wonder Woman", "Aquaman", "Martian Manhunter", "Black Adam", "Shazam", "Green Arrow", "Cyborg", "Nightwing", "Starfire", "Beast Boy", "Catwoman", "Hawkman", "Mister Terrific", "Black Canary", "Supergirl", "Steel", "Peacemaker", "Captain Boomerang", "Static", "Robin (Damian Wayne)", "Hawkgirl", "Black Lightning", "Poison Ivy", "Booster Gold", "Katana", "Red Tornado", "Red Hood (Jason Todd)", "Big Barda", "Power Girl", "Etrigan", "Red Arrow", "Black Manta", "Deathstroke", "Harley Quinn", "Deadshot", "Killua", "Tanjiro Kamado", "Kenpachi Zaraki", "Sasuke", "Deku", "Gon Freecss", "Yuji Itadori", "Roronoa Zoro", "Kakashi", "Master Chief", "Link", "Samus Aran", "Mega Man", "Geralt of Rivia", "Aloy", "Cloud Strife", "Mario", "Johnny Cage", "Sonya Blade", "Solid Snake", "Lara Croft", "Leonardo", "Raphael", "Donatello", "Michelangelo", "Hellboy", "Queen Maeve", "Kimiko", "M.M.", "Bionic Woman", "Rorschach", "Kick-Ass", "Billy Butcher", "Mr. Incredible", "Elastigirl", "Dash Parr", "Samurai Jack", "Jimmy Neutron", "Optimus Prime", "Jenny (My Life as a Teenage Robot)", "Kim Possible", "Mermaid Man", "Barnacle Boy", "Luke Skywalker", "Leia Organa", "Obi-Wan Kenobi", "Han Solo", "Chewbacca", "Rey", "Ahsoka Tano", "Hermione Granger", "Ron Weasley", "Sirius Black", "Neville Longbottom", "Luna Lovegood", "Minerva McGonagall", "Aragorn", "Gimli", "Mace Windu", "Rubeus Hagrid", "Frodo"]}}};
 
 
-  const PH_LOCAL_PORTRAITS = window.PH_LOCAL_PORTRAITS = {
-    "Black Canary": v5ImageOverrides["Black Canary"],
-    "Doctor Fate": v5ImageOverrides["Doctor Fate"],
-    "Beast Boy": v5ImageOverrides["Beast Boy"],
-    "Blue Beetle": v5ImageOverrides["Blue Beetle"],
-    "Mister Terrific": v5ImageOverrides["Mister Terrific"],
-    "Plastic Man": v5ImageOverrides["Plastic Man"],
-    "Metamorpho": v5ImageOverrides["Metamorpho"],
-    "Steel": v5ImageOverrides["Steel"],
-    "Firestorm": v5ImageOverrides["Firestorm"],
-    "Captain Boomerang": v5ImageOverrides["Captain Boomerang"],
-    "Katana": v5ImageOverrides["Katana"],
-    "Swamp Thing": v5ImageOverrides["Swamp Thing"],
-    "Peacemaker": v5ImageOverrides["Peacemaker"],
-    "Harley Quinn": v5ImageOverrides["Harley Quinn"],
-    "Static": v5ImageOverrides["Static"],
-    "Booster Gold": v5ImageOverrides["Booster Gold"],
-    "The Thing": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/4bc6161987d7a/standard_incredible.jpg",
-    "Shang-Chi": "https://assets.bigcartel.com/product_images/279634973/9CC16502-DDC8-4086-AF23-BDD118092284.jpeg?auto=format&fit=max&w=500",
-    "Nebula": "img/nebula.jpg",
-    "Rocket Raccoon": v5ImageOverrides["Rocket Raccoon"],
-    "Makkari": v5ImageOverrides["Makkari"],
-    "Mister Fantastic": "img/mister-fantastic.jpg",
-    "Namor": "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/481-namor.jpg",
-    "Mantis": v5ImageOverrides["Mantis"],
-    "Ikaris": "img/ikaris.jpg",
-    "Adam Warlock": "img/adam-warlock.jpg",
-    "Sersi": "https://res.cloudinary.com/pixelastic-marvel/image/fetch/w_600,q_90,c_scale,f_auto/http://i.annihil.us/u/prod/marvel/i/mg/6/40/528d36c261af4.jpg?v=6.0.0",
-    "Loki": "img/loki.jpg"
-  };
-  function phPortraitSrc(hero){
-    const name=typeof hero==="string"?hero:(hero&&hero.name);
-    if(name==="Adam Warlock" || name==="Ikaris" || name==="Mister Fantastic" || name==="Makkari" || name==="Mantis" || name==="Rocket Raccoon"){
-      return PH_LOCAL_PORTRAITS[name];
-    }
-    return PH_LOCAL_PORTRAITS[hero.name] || portraitData(hero);
-  }
-  function phPortraitFallback(hero){
-    if(hero && hero.name==="Mister Fantastic"){
-      return PH_LOCAL_PORTRAITS["Mister Fantastic"];
-    }
-    if(hero && hero.name==="Nebula"){
-      return "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/lg/487-nebula.jpg";
-    }
-    if(hero && hero.name==="Shang-Chi"){
-      return "https://assets.bigcartel.com/product_images/279634973/9CC16502-DDC8-4086-AF23-BDD118092284.jpeg?auto=format&fit=max&w=500";
-    }
-    if((typeof hero==="string"?hero:hero&&hero.name)==="Ikaris"){
-      return PH_LOCAL_PORTRAITS["Ikaris"];
-    }
-    if(hero && hero.name==="Mantis"){
-      return v5ImageOverrides["Mantis"];
-    }
-    if(hero && hero.name==="Makkari"){
-      return v5ImageOverrides["Makkari"]
-    }
-    if((typeof hero==="string"?hero:hero&&hero.name)==="Adam Warlock"){
-      return PH_LOCAL_PORTRAITS["Adam Warlock"];
-    }
-    return localPortraitData(hero);
-  }
-  function phPortraitFallbackSrcs(hero){
-    const name=typeof hero==="string"?hero:(hero&&hero.name);
-    if(name==="Adam Warlock" || name==="Ikaris" || name==="Mister Fantastic"){
-      return [];
-    }
-    return [phPortraitFallback(hero)];
-  }
-  function phPortraitError(img, hero){
-    if(typeof hero==="string") hero=heroes.find(h=>h.name===hero)||{name:hero};
-    const name=hero&&hero.name;
-    if(name==="Adam Warlock" || name==="Ikaris" || name==="Mister Fantastic"){
-      if(img) img.onerror=null;
-      return;
-    }
-    const fallbacks=phPortraitFallbackSrcs(hero);
-    const index=Number(img.dataset.phFallbackIndex||0);
-    if(index<fallbacks.length){
-      img.dataset.phFallbackIndex=String(index+1);
-      img.src=fallbacks[index];
-    }else{
-      img.onerror=null;
-    }
-  }
+  const phPortraitSrc=hero=>heroPicture(typeof hero==="string"?hero:hero&&hero.name);
+  const phPortraitError=(img,hero)=>repairPortrait(img,typeof hero==="string"?hero:hero&&hero.name);
   window.phPortraitError=phPortraitError;
   window.phPortraitSrc=phPortraitSrc;
   function phPortraitHtml(hero, cls){
-    const src=phPortraitSrc(hero);
-    if(hero && (hero.name==="Adam Warlock" || hero.name==="Ikaris" || hero.name==="Mister Fantastic")){
-      return `<img class="${cls||""}" data-hero-name="${escapeHtml(hero.name)}" src="${src}" alt="${escapeHtml(hero.name)}">`;
-    }
-    const fallback=phPortraitFallback(hero);
-    return `<img class="${cls||""}" data-hero-name="${escapeHtml(hero.name)}" src="${src}" data-ph-fallback-index="0" data-fallback-src="${fallback}" alt="${escapeHtml(hero.name)}" onerror="phPortraitError(this, this.dataset.heroName)">`;
+    return `<img class="${cls||""}" data-hero-name="${escapeHtml(hero.name)}" src="${phPortraitSrc(hero)}" alt="${escapeHtml(hero.name)}" onerror="repairPortrait(this)">`;
   }
 
   const PH_ORDERS = {"Strength": ["Hulk", "Thor", "Captain Marvel", "The Thing", "Namor", "Colossus", "Luke Cage", "Drax", "Groot", "Ikaris", "Rogue", "Venom", "Wolverine", "Vision", "Iron Man", "Black Panther", "Spider-Man", "Human Torch", "Magneto", "Storm", "Jean Grey", "Adam Warlock", "Ghost Rider", "Deadpool", "Captain America", "Star-Lord", "Gambit", "Cyclops", "Beast", "Nightcrawler", "Makkari", "Sersi", "Nebula", "Rocket Raccoon", "Mantis", "Loki", "Doctor Strange", "Scarlet Witch", "Mister Fantastic", "Invisible Woman", "Ant-Man", "Shang-Chi", "Moon Knight", "Daredevil", "Black Widow", "Hawkeye", "The Punisher", "Quicksilver", "Professor X", "Silver Surfer"], "Speed": ["Quicksilver", "Makkari", "Silver Surfer", "Thor", "Captain Marvel", "Nightcrawler", "Human Torch", "Storm", "Spider-Man", "Vision", "Black Panther", "Gambit", "Wolverine", "Iron Man", "Deadpool", "Venom", "Rogue", "Cyclops", "Jean Grey", "Magneto", "Captain America", "Daredevil", "Black Widow", "Shang-Chi", "Hawkeye", "Moon Knight", "Ant-Man", "Star-Lord", "Nebula", "Mantis", "Rocket Raccoon", "Sersi", "Ikaris", "Adam Warlock", "Ghost Rider", "Loki", "Doctor Strange", "Scarlet Witch", "Professor X", "Mister Fantastic", "Invisible Woman", "Drax", "Groot", "Namor", "Luke Cage", "The Thing", "Hulk", "Colossus", "The Punisher", "Beast"], "Durability": ["Thor", "Hulk", "Wolverine", "The Thing", "Colossus", "Captain Marvel", "Silver Surfer", "Namor", "Rogue", "Luke Cage", "Venom", "Groot", "Ikaris", "Vision", "Drax", "Deadpool", "Magneto", "Storm", "Jean Grey", "Spider-Man", "Iron Man", "Black Panther", "Human Torch", "Captain America", "Ghost Rider", "Adam Warlock", "Star-Lord", "Sersi", "Nebula", "Cyclops", "Gambit", "Nightcrawler", "Mantis", "Shang-Chi", "Daredevil", "Black Widow", "Hawkeye", "Moon Knight", "Ant-Man", "Rocket Raccoon", "Loki", "Doctor Strange", "Scarlet Witch", "Professor X", "Mister Fantastic", "Beast", "The Punisher", "Quicksilver", "Invisible Woman", "Makkari"], "Intelligence": ["Mister Fantastic", "Iron Man", "Professor X", "Beast", "Black Panther", "Doctor Strange", "Vision", "Loki", "Magneto", "Jean Grey", "Cyclops", "Spider-Man", "Captain America", "Black Widow", "Mantis", "Ant-Man", "Rocket Raccoon", "Hawkeye", "Daredevil", "Moon Knight", "Scarlet Witch", "Storm", "Namor", "Captain Marvel", "Thor", "Wolverine", "Deadpool", "Gambit", "Star-Lord", "Sersi", "Nebula", "Human Torch", "Invisible Woman", "The Thing", "Hulk", "Luke Cage", "Venom", "Rogue", "Nightcrawler", "Drax", "Groot", "Quicksilver", "The Punisher", "Ghost Rider", "Adam Warlock", "Makkari", "Colossus", "Ikaris", "Silver Surfer", "Shang-Chi"], "Powers": ["Scarlet Witch", "Jean Grey", "Doctor Strange", "Silver Surfer", "Thor", "Magneto", "Ghost Rider", "Loki", "Adam Warlock", "Captain Marvel", "Storm", "Vision", "Ikaris", "Invisible Woman", "Human Torch", "Rogue", "Mister Fantastic", "Venom", "Spider-Man", "Wolverine", "Hulk", "Sersi", "Makkari", "Namor", "Drax", "Groot", "Iron Man", "Black Panther", "Ant-Man", "Deadpool", "Cyclops", "Gambit", "Star-Lord", "Mantis", "Nebula", "Rocket Raccoon", "Captain America", "Colossus", "The Thing", "Luke Cage", "Daredevil", "Black Widow", "Hawkeye", "Moon Knight", "Quicksilver", "The Punisher", "Professor X", "Beast", "Nightcrawler", "Shang-Chi"]};
@@ -4505,7 +3944,7 @@ function warmPortraits(list){
   function phOpen(){
     phApplyLeague();
     overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
-    phHeroes().forEach(h=>{const img=new Image();img.src=phPortraitSrc(h);img.onerror=()=>{img.src=localPortraitData(h);};});
+    if(phLeague!=="All") warmPortraits(phHeroes());
     phReset();
   }
 
@@ -7953,7 +7392,6 @@ function warmPortraits(list){
   function src(hero){
     const name=hero&&hero.name;
     try{
-      if(window.PH_LOCAL_PORTRAITS && window.PH_LOCAL_PORTRAITS[name]) return window.PH_LOCAL_PORTRAITS[name];
       if(typeof window.basPortrait==="function") return window.basPortrait(hero);
       if(typeof portraitData==="function") return portraitData(hero);
     }catch(e){}
@@ -8726,17 +8164,15 @@ function warmPortraits(list){
   function src(hero){
     try{ return (typeof portraitData==="function")?portraitData(hero):""; }catch(e){ return ""; }
   }
-  /* <img> for a hero; a broken picture falls back to the game's generated portrait. */
+  /* <img> for a hero; a broken picture is retried by repairPortrait. */
   function img(h,cls){
     const full=fullHero(h), pic=src(full);
     return pic?`<img class="${cls||""}" src="${esc(pic)}" alt="${esc(h.name)}" data-auc-hero="${esc(h.name)}" decoding="async">`:"";
   }
   overlay.addEventListener("error",e=>{
     const t=e.target;
-    if(!t||t.tagName!=="IMG"||!t.dataset.aucHero||t.dataset.aucFb) return;
-    t.dataset.aucFb="1";
-    const h=fullHero({name:t.dataset.aucHero});
-    try{ if(typeof localPortraitData==="function") t.src=localPortraitData(h); }catch(_){}
+    if(!t||t.tagName!=="IMG"||!t.dataset.aucHero) return;
+    repairPortrait(t,t.dataset.aucHero);
   },true);
   /* Overall power: 65% from the character's three best fighting assets (whatever their power set is:
      strength, speed, toughness, powers, magic, reality-bending hax or combat skill), 35% from all-round
@@ -9399,13 +8835,13 @@ function warmPortraits(list){
 (function(){
 "use strict";
 
-const DS_IMG={"Doctor Doom": "img/doctor-doom.jpg", "Winter Soldier / Bucky Barnes": "img/winter-soldier-bucky-barnes.jpg", "Sentry / Bob Reynolds": "img/sentry-bob-reynolds.jpg", "Mystique / Raven Darkhölme": "img/mystique-raven-darkholme.jpg", "Namora": "img/namora.jpg", "Hawkeye / Kate Bishop": "img/hawkeye-kate-bishop.jpg", "Attuma": "img/attuma.jpg", "Stature / Cassie Lang": "img/stature-cassie-lang.jpg", "Love": "img/love.jpg", "M'Baku": "img/m-baku.jpg", "Peggy Carter": "img/peggy-carter.jpg", "Black Panther / Shuri": "img/black-panther-shuri.jpg", "Black Widow / Yelena Belova": "img/black-widow-yelena-belova.jpg", "Captain America / Sam Wilson": "img/captain-america-sam-wilson.jpg", "Falcon / Joaquin Torres": "img/falcon-joaquin-torres.jpg", "Ghost / Ava Starr": "img/ghost-ava-starr.jpg", "Ms. Marvel / Kamala Khan": "img/ms-marvel-kamala-khan.jpg", "Red Guardian / Alexei Shostakov": "img/red-guardian-alexei-shostakov.jpg", "U.S. Agent / John Walker": "img/u-s-agent-john-walker.jpg"};
+const DS_IMG={"Doctor Doom": "img/doom/doctor-doom.webp", "Winter Soldier / Bucky Barnes": "img/doom/winter-soldier-bucky-barnes.webp", "Sentry / Bob Reynolds": "img/doom/sentry-bob-reynolds.webp", "Mystique / Raven Darkhölme": "img/doom/mystique-raven-darkholme.webp", "Namora": "img/doom/namora.webp", "Hawkeye / Kate Bishop": "img/doom/hawkeye-kate-bishop.webp", "Attuma": "img/doom/attuma.webp", "Stature / Cassie Lang": "img/doom/stature-cassie-lang.webp", "Love": "img/doom/love.webp", "M'Baku": "img/doom/m-baku.webp", "Peggy Carter": "img/doom/peggy-carter.webp", "Black Panther / Shuri": "img/doom/black-panther-shuri.webp", "Black Widow / Yelena Belova": "img/doom/black-widow-yelena-belova.webp", "Captain America / Sam Wilson": "img/doom/captain-america-sam-wilson.webp", "Falcon / Joaquin Torres": "img/doom/falcon-joaquin-torres.webp", "Ghost / Ava Starr": "img/doom/ghost-ava-starr.webp", "Ms. Marvel / Kamala Khan": "img/doom/ms-marvel-kamala-khan.webp", "Red Guardian / Alexei Shostakov": "img/doom/red-guardian-alexei-shostakov.webp", "U.S. Agent / John Walker": "img/doom/u-s-agent-john-walker.webp"};
 /* ===== DOOMSDAY MODE — draft a team of Avengers: Doomsday characters and stop Doctor Doom ===== */
 const DS_STATS=["Build","Strength","Speed","Durability","Combat","Battle IQ","Intelligence","Leadership","Stamina","Powers","Magic","Hax","Weakness"];
 const dsS=a=>{const o={};DS_STATS.forEach((k,i)=>o[k]=a[i]);return o;};
 
 /* The playable cast. game: an existing game hero (stats + portrait come from the main roster).
-   s: mode-only character stats. img: movie or comic image in DS_IMG. */
+   s: mode-only character stats. img: comic picture in DS_IMG, same format as the hero portraits. */
 const DS_CAST=[
   {name:"Thor",sub:"Wielding the Odinforce",game:"Thor",variant:"ODINFORCE",boost:{Strength:100,Speed:92,Durability:100,Stamina:100,Powers:100,Magic:100,Hax:96}},
   {name:"Invisible Woman",sub:"Sue Storm",game:"Invisible Woman"},
