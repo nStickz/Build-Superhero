@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.2.2</title>
+<title>Build-A-Superhero 12.2.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -923,7 +923,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
   </div>
   <div class="head-tools">
-    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.2.2</span></button>
+    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.2.3</span></button>
     <button type="button" class="ok-snd" aria-pressed="true" title="Sound">Sound on</button>
   </div>
 </header>
@@ -1151,6 +1151,16 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.2.3</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
+<div class="changelog-subtitle">Daily balance pass</div>
+<ul>
+<li><b>Daily Boss:</b> half of a hit is now the boss's weak spot and half is the hero's three best other ratings, so nobody is dragged down by things they were never meant to be good at.</li>
+<li><b>Daily Boss:</b> weak spots and immunities are spread evenly across the 25 villains, so bruisers, brains, speedsters and magic users all get their days.</li>
+<li><b>Daily Draft:</b> every slot now has at least one hero that day who suits it.</li>
+<li><b>Ratings:</b> Jean Grey, Piccolo, Krillin, Green Lantern and Captain Atom have been raised.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.2.2</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
 <div class="changelog-subtitle">Goku, Vegeta and Magneto hit like they should</div>
 <ul>
@@ -2492,6 +2502,10 @@ for(const h of heroes){ if(v1113Balance[h.name]) Object.assign(h.s,v1113Balance[
    ratings far below what the character does (Batman's gadgets, Aang's Avatar State, Loki's Asgardian body), and
    trained humans whose Weakness said they fall over at a touch. */
 const v12Balance={
+"Captain Atom":{"Speed":90},
+"Green Lantern":{"Speed":92},
+"Piccolo":{"Strength":92,"Speed":93},
+"Jean Grey":{"Strength":66,"Speed":78,"Durability":82},
 "Rocket Raccoon":{"Durability":50,"Hax":54,"Weakness":70},
 "Hawkeye":{"Hax":48,"Weakness":74},
 "Black Widow":{"Hax":50,"Weakness":72},
@@ -2526,7 +2540,7 @@ const v12Balance={
 "Luffy":{"Strength":95,"Durability":95,"Powers":97,"Hax":84},
 "Yuji Itadori":{"Durability":89,"Powers":91,"Hax":72},
 "Deku":{"Strength":90},
-"Krillin":{"Build":52},
+"Krillin":{"Build":52,"Speed":90},
 "Doom Slayer":{"Strength":95,"Durability":96,"Weakness":28},
 "Solid Snake":{"Powers":50,"Hax":56,"Weakness":68},
 "Aloy":{"Weakness":70},
@@ -9462,7 +9476,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       const p={heroes:pick.map(h=>h.name),slots:STATS.filter(s=>slots.has(s))};
       if(t.dbl) p.dbl=shuffled(p.slots.filter(s=>s!=="Weakness"),r)[0];
       last=p;
-      /* keep only days where a careless build clearly loses to a careful one */
+      /* keep only days where every slot has someone who suits it and a careless build clearly loses to a careful one */
+      if(p.slots.some(s=>p.heroes.every(n=>pts(n,s)<50))) continue;
       const top=perfectBuild(p).total; let sum=0;
       for(let k=0;k<30;k++){ const o=shuffled(p.slots,r); o.forEach((s,i)=>{ sum+=worth(p,p.heroes[i],s); }); }
       if(sum/30/top<=.8) return p;
@@ -9483,31 +9498,31 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* ---------- Daily Boss ---------- */
   const HIT=["Strength","Speed","Durability","Combat","Intelligence","Powers","Magic","Hax"];
   const BOSSES=[
-    ["Thanos","Marvel",["Hax","Intelligence"],"Durability"],
-    ["Green Goblin","Marvel",["Speed","Combat"],"Magic"],
-    ["Ultron","Marvel",["Powers","Hax"],"Intelligence"],
+    ["Thanos","Marvel",["Hax","Strength"],"Durability"],
+    ["Green Goblin","Marvel",["Speed","Durability"],"Hax"],
+    ["Ultron","Marvel",["Powers","Magic"],"Intelligence"],
     ["Galactus","Marvel",["Powers","Intelligence"],"Combat"],
-    ["Red Skull","Marvel",["Strength","Speed"],"Hax"],
+    ["Red Skull","Marvel",["Strength","Combat"],"Hax"],
     ["Kingpin","Marvel",["Speed","Intelligence"],"Strength"],
-    ["The Joker","DC",["Combat","Intelligence"],"Powers"],
-    ["Darkseid","DC",["Speed","Powers"],"Strength"],
+    ["The Joker","DC",["Hax","Intelligence"],"Powers"],
+    ["Darkseid","DC",["Speed","Powers"],"Durability"],
     ["Lex Luthor","DC",["Magic","Speed"],"Intelligence"],
     ["Deathstroke","DC",["Powers","Strength"],"Combat"],
     ["Bane","DC",["Intelligence","Speed"],"Strength"],
-    ["Reverse-Flash","DC",["Intelligence","Hax"],"Speed"],
-    ["Frieza","Anime",["Strength","Combat"],"Magic"],
-    ["Cell","Anime",["Powers","Intelligence"],"Durability"],
-    ["Madara Uchiha","Anime",["Strength","Speed"],"Powers"],
+    ["Reverse-Flash","DC",["Durability","Hax"],"Speed"],
+    ["Frieza","Anime",["Strength","Speed"],"Magic"],
+    ["Cell","Anime",["Hax","Powers"],"Durability"],
+    ["Madara Uchiha","Anime",["Strength","Durability"],"Powers"],
     ["Aizen","Anime",["Intelligence","Powers"],"Hax"],
-    ["Sukuna","Anime",["Durability","Combat"],"Strength"],
+    ["Sukuna","Anime",["Durability","Combat"],"Speed"],
     ["Muzan Kibutsuji","Anime",["Combat","Speed"],"Durability"],
-    ["Shao Kahn","Gaming",["Combat","Speed"],"Strength"],
-    ["Ganondorf","Gaming",["Magic","Combat"],"Strength"],
-    ["Homelander","Comics",["Durability","Hax"],"Speed"],
+    ["Shao Kahn","Gaming",["Magic","Combat"],"Strength"],
+    ["Ganondorf","Gaming",["Magic","Combat"],"Powers"],
+    ["Homelander","Comics",["Durability","Strength"],"Speed"],
     ["Fire Lord Ozai","Cartoons",["Powers","Combat"],"Magic"],
-    ["Darth Vader","Fantasy",["Speed","Intelligence"],"Combat"],
+    ["Darth Vader","Fantasy",["Hax","Intelligence"],"Combat"],
     ["Emperor Palpatine","Fantasy",["Strength","Combat"],"Magic"],
-    ["Sauron","Fantasy",["Magic","Durability"],"Strength"]
+    ["Sauron","Fantasy",["Magic","Durability"],"Hax"]
   ];
   const RULES={
     last:["Last stand","Your fifth hero hits twice as hard."],
@@ -9522,12 +9537,10 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const pick=shuffled(heroes,r).slice(0,15).map(h=>h.name);
     return {boss:b[0],uni:b[1],weak:b[2],block:b[3],rule:rotate(Object.keys(RULES),day,"rule"),offers:[0,1,2,3,4].map(i=>pick.slice(i*3,i*3+3))};
   }
-  /* a hero goes for the weak spot they are better at: that rating counts four times and the other weak spot is ignored */
+  /* half of a hit is the weak spot the hero is better at, half is the average of their three best other ratings */
   const aim=(p,name)=>{ const s=byName(name).s,[a,b]=p.weak; return s[a]>=s[b]?a:b; };
-  function punch(p,name){
-    const s=byName(name).s, best=aim(p,name), rest=HIT.filter(x=>x!==p.block&&!p.weak.includes(x));
-    return (4*s[best]+rest.reduce((t,x)=>t+s[x],0))/(4+rest.length);
-  }
+  const rest=(p,name)=>{ const s=byName(name).s; return HIT.filter(x=>x!==p.block&&!p.weak.includes(x)).map(x=>s[x]).sort((a,b)=>b-a).slice(0,3).reduce((t,v)=>t+v,0)/3; };
+  const punch=(p,name)=>(byName(name).s[aim(p,name)]+rest(p,name))/2;
   /* each hero's own hit, what the day's rule did to it, and what it was worth in the end */
   function strikes(p,team){
     const u=team.map(n=>uniOf(byName(n)));
@@ -9894,7 +9907,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const R=RULES[p.rule];
     return `<div class="dl-boss"><div class="dl-panel"><img src="${bossPic(p.boss)}" alt="" onerror="this.style.visibility='hidden'"></div><div class="dl-cap"><h3>${esc(p.boss)}</h3>
       <div class="dl-hp" role="img" aria-label="${left}% health left"><i style="transform:scaleX(${left/100})"></i></div>
-      <ul><li><b>Weak to ${esc(p.weak.join(" or "))}.</b> Each hero uses their better one, and it counts four times.</li><li><b>Immune to ${esc(p.block)}.</b> It counts for nothing.</li><li><b>${esc(R[0])}.</b> ${esc(R[1])}</li></ul></div></div>`;
+      <ul><li><b>Weak to ${esc(p.weak.join(" or "))}.</b> Each hero uses their better one, and it is half their hit.</li><li><b>Immune to ${esc(p.block)}.</b> It counts for nothing.</li><li><b>${esc(R[0])}.</b> ${esc(R[1])}</li></ul></div></div>`;
   }
   function bossView(st,note){
     const g=game(st,at.day,"boss"), p=g.p, r=played(st,at.day,"boss"), k=g.team.length;
@@ -9915,11 +9928,11 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const p=g.p, x=g.team.length===5?bossResult(g):null; if(!x||x.s!==r.s||x.w!==r.w) return (x?`<p class="dl-lead">Hero ratings were updated after you played. Your result stands.</p>`:"")+`<div class="dl-big small"><strong>${r.w?esc(p.boss)+" is beaten":esc(p.boss)+" survives"}</strong></div>${sqRow(r.q)}${endBar(st,"boss")}`;
     const good=x.o.best.team, mine=strikes(p,g.team), top=strikes(p,good);
     if(x.q!==r.q){ r.q=x.q; write(st); }
-    const cell=(n,s)=>`${esc(n)} <b>${s.hit?s.hit:`<s>${s.raw}</s>`}</b><small>Used ${aim(p,n)} ${byName(n).s[aim(p,n)]}</small>${s.note?`<small><em>${esc(s.note)}</em></small>`:""}`;
+    const cell=(n,s)=>`${esc(n)} <b>${s.hit?s.hit:`<s>${s.raw}</s>`}</b><small>${aim(p,n)} ${byName(n).s[aim(p,n)]}, others ${Math.round(rest(p,n))}</small>${s.note?`<small><em>${esc(s.note)}</em></small>`:""}`;
     return bossCard(p,x.left)+`<div class="dl-big small"><strong>${r.w?esc(p.boss)+" is beaten":esc(p.boss)+" survives"}</strong><span>${r.w?`Your team did ${x.d} damage. ${esc(p.boss)} had ${x.o.hp} health.`:`Your team did ${x.d} damage. ${esc(p.boss)} had ${x.o.hp} health, so ${x.left}% is left.`}</span></div>${sqRow(r.q)}
       ${endBar(st,"boss")}
       <h4>How the damage adds up</h4>
-      <p class="dl-key">Each hero attacks with ${esc(p.weak.join(" or "))}, whichever they are better at, and it counts four times. That is averaged with their ${esc(HIT.filter(s=>s!==p.block&&!p.weak.includes(s)).join(", ").replace(/, ([^,]*)$/," and $1"))}. Green means the best of your three choices, yellow the second best and red the worst.</p>
+      <p class="dl-key">Half of a hit is ${esc(p.weak.join(" or "))}, whichever the hero is better at. The other half is the average of their three best other ratings. ${esc(p.block)} never counts. Green means the best of your three choices, yellow the second best and red the worst.</p>
       <table class="dl-table"><thead><tr><th>Pick</th><th>Your team</th><th>Best team today</th></tr></thead><tbody>${g.team.map((n,i)=>`<tr><th scope="row"><i class="${r.q[i]}"></i>${i+1}</th><td>${cell(n,mine[i])}</td><td>${cell(good[i],top[i])}</td></tr>`).join("")}</tbody>
       <tfoot><tr><th scope="row">Total</th><td><b>${x.d}</b></td><td><b>${x.o.best.dmg}</b></td></tr></tfoot></table>`;
   }
