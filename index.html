@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 11.13.0</title>
+<title>Build-A-Superhero 12.0.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -31,197 +31,15 @@ html,body{background:#05060c;}
 body{
   color:var(--text)!important;
   font-family:"Outfit",Inter,system-ui,sans-serif!important;
-  background:
-    radial-gradient(1200px 700px at 50% -8%, rgba(201,164,106,.16), transparent 55%),
-    radial-gradient(900px 600px at 12% 90%, rgba(88,70,160,.12), transparent 50%),
-    #05060c!important;
+  background:#0b0716!important;
 }
-body::before{
-  content:"";
-  position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
-  background-size:72px 72px;
-  mask-image:radial-gradient(circle at 50% 30%, black 20%, transparent 78%);
-  opacity:.35;
-}
-.app{position:relative;z-index:2;}
-header{margin-bottom:28px}
-.logo{
-  font-family:"Cinzel",serif!important;
-  font-weight:900!important;
-  letter-spacing:.08em!important;
-  text-transform:uppercase;
-  background:linear-gradient(180deg,#fff6df 0%,#e8c989 42%,#b8893a 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent!important;
-  text-shadow:none;
-  filter:drop-shadow(0 10px 24px rgba(201,164,106,.18));
-}
-.logo span{
-  color:transparent!important;
-  background:linear-gradient(180deg,#fff,#dbe7ff 60%,#8aa4d6);
-  -webkit-background-clip:text;background-clip:text;
-}
-.subtitle{
-  font-weight:400;letter-spacing:.12em;text-transform:uppercase;
-  font-size:11px!important;color:#cfc6b0!important;margin-top:10px!important;
-}
-.modebar{gap:10px;margin-top:22px}
-.mode,.whats-new-btn{
-  border-radius:999px!important;
-  border:1px solid rgba(232,201,137,.22)!important;
-  background:linear-gradient(180deg,rgba(22,24,36,.86),rgba(10,11,18,.9))!important;
-  color:#ddd6c6!important;
-  padding:10px 16px!important;
-  font-weight:650!important;
-  letter-spacing:.08em!important;
-  font-size:11px!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);
-  backdrop-filter:blur(10px);
-  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-.mode:hover,.whats-new-btn:hover{
-  transform:translateY(-1px);
-  border-color:rgba(232,201,137,.5)!important;
-  box-shadow:0 10px 28px rgba(201,164,106,.16);
-}
-.mode.active{
-  color:#1a140c!important;
-  background:linear-gradient(135deg,#f3e2b8,#c9a46a)!important;
-  border-color:#f0d59a!important;
-  box-shadow:0 0 0 1px rgba(255,236,190,.35), 0 10px 30px rgba(201,164,106,.28)!important;
-}
-.version-pill{
-  background:rgba(232,201,137,.12)!important;
-  border-color:rgba(232,201,137,.35)!important;
-  color:#e8c989!important;
-}
-
-/* Glass panels used across the board */
-.board,.slot,.reveal,.controls, .ph-board, .ht-board,
-#perfectHeroLauncher, .changelog-modal, #pvpModal, #perfectHeroModal, #heroTeamModal{
-  backdrop-filter:blur(16px) saturate(1.15);
-}
-#perfectHeroLauncher{
-  max-width:460px!important;
-  padding:10px;
-  border:1px solid rgba(232,201,137,.16);
-  border-radius:22px;
-  background:linear-gradient(180deg,rgba(16,18,28,.55),rgba(8,9,16,.62));
-  box-shadow:0 20px 60px rgba(0,0,0,.35);
-}
-#perfectHeroLauncher button{
-  border-radius:14px!important;
-  font-family:"Outfit",sans-serif!important;
-  letter-spacing:.12em!important;
-  font-weight:750!important;
-  box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
-}
-
-/* Universe atmospheres */
-body.v62-all{
-  background:
-    radial-gradient(900px 520px at 50% -10%, rgba(232,201,137,.18), transparent 50%),
-    radial-gradient(700px 500px at 90% 80%, rgba(120,90,200,.14), transparent 55%),
-    #05060c!important;
-}
-body.v62-marvel{
-  background:
-    radial-gradient(800px 480px at 12% 0%, rgba(190,28,40,.28), transparent 46%),
-    radial-gradient(700px 500px at 92% 10%, rgba(30,60,160,.22), transparent 48%),
-    radial-gradient(900px 600px at 50% 100%, rgba(180,130,40,.10), transparent 50%),
-    #0a0608!important;
-}
-body.v62-dc{
-  background:
-    radial-gradient(820px 520px at 18% 8%, rgba(20,70,180,.28), transparent 48%),
-    radial-gradient(640px 460px at 86% 18%, rgba(200,210,230,.08), transparent 42%),
-    #050814!important;
-}
-body.v62-anime{
-  background:
-    radial-gradient(820px 500px at 20% 0%, rgba(236,72,153,.20), transparent 46%),
-    radial-gradient(700px 480px at 90% 20%, rgba(34,211,238,.16), transparent 48%),
-    #0b0614!important;
-}
-body.v62-gaming{
-  background:
-    radial-gradient(760px 480px at 10% 8%, rgba(34,211,238,.18), transparent 44%),
-    radial-gradient(700px 500px at 92% 80%, rgba(74,222,128,.10), transparent 50%),
-    #03080a!important;
-}
-body.v62-comics{
-  background:
-    radial-gradient(800px 500px at 14% 6%, rgba(249,115,22,.20), transparent 46%),
-    radial-gradient(640px 460px at 88% 12%, rgba(239,68,68,.16), transparent 44%),
-    #100806!important;
-}
-body.v62-cartoons{
-  background:
-    radial-gradient(780px 500px at 16% 4%, rgba(244,114,182,.18), transparent 46%),
-    radial-gradient(680px 460px at 88% 18%, rgba(56,189,248,.16), transparent 46%),
-    #0a0814!important;
-}
-body.v62-fantasy{
-  background:
-    radial-gradient(820px 520px at 18% 0%, rgba(167,139,250,.20), transparent 48%),
-    radial-gradient(700px 500px at 86% 90%, rgba(180,140,50,.14), transparent 50%),
-    #070510!important;
-}
-
-body.v62-marvel .mode.active{background:linear-gradient(135deg,#ef4444,#f59e0b)!important;color:#1a0a0a!important}
-body.v62-dc .mode.active{background:linear-gradient(135deg,#93c5fd,#1d4ed8)!important;color:#06101f!important}
-body.v62-anime .mode.active{background:linear-gradient(135deg,#f9a8d4,#22d3ee)!important;color:#1a0820!important}
-body.v62-gaming .mode.active{background:linear-gradient(135deg,#22d3ee,#4ade80)!important;color:#04110e!important}
-body.v62-comics .mode.active{background:linear-gradient(135deg,#fb923c,#ef4444)!important;color:#1a0804!important}
-body.v62-cartoons .mode.active{background:linear-gradient(135deg,#f472b6,#38bdf8)!important;color:#140816!important}
-body.v62-fantasy .mode.active{background:linear-gradient(135deg,#c4b5fd,#eab308)!important;color:#160e04!important}
-
-body.v62-marvel .logo{filter:drop-shadow(0 8px 22px rgba(239,68,68,.28))}
-body.v62-dc .logo{filter:drop-shadow(0 8px 22px rgba(59,130,246,.28))}
-body.v62-anime .logo{filter:drop-shadow(0 8px 22px rgba(236,72,153,.28))}
-body.v62-gaming .logo{filter:drop-shadow(0 8px 22px rgba(34,211,238,.28))}
-body.v62-comics .logo{filter:drop-shadow(0 8px 22px rgba(249,115,22,.28))}
-body.v62-cartoons .logo{filter:drop-shadow(0 8px 22px rgba(56,189,248,.24))}
-body.v62-fantasy .logo{filter:drop-shadow(0 8px 22px rgba(167,139,250,.28))}
-
-#v640Stars{
-  opacity:.72!important;
-  filter:drop-shadow(0 0 10px rgba(255,255,255,.28))!important;
-  animation:v621Starfield 42s linear infinite!important;
-}
-.v621-star{
-  box-shadow:0 0 8px var(--c),0 0 18px var(--c),0 0 28px var(--c)!important;
-}
-@keyframes v70PulseGlow{
-  0%,100%{opacity:.18;transform:scale(.7)}
-  45%{opacity:1;transform:scale(1.7)}
-  70%{opacity:.4;transform:scale(.9)}
-}
-.v621-star{animation:v70PulseGlow var(--d) ease-in-out infinite var(--delay), v621Drift var(--m) ease-in-out infinite alternate!important}
-
-/* Brighter shooting stars */
-.v621-shoot, .v62-shooting{
-  filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px #c9a46a);
-}
-
 /* Cards / slots */
-.slot, .ph-slot, .ht-slot, .pvp-slot{
+.ph-slot, .ht-slot, .pvp-slot{
+  border-radius:14px;
   border:1px solid rgba(255,255,255,.10)!important;
   background:linear-gradient(180deg,rgba(18,20,32,.72),rgba(8,9,16,.82))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 12px 30px rgba(0,0,0,.22);
 }
-.reveal{
-  border:1px solid rgba(232,201,137,.16)!important;
-  background:linear-gradient(180deg,rgba(16,18,28,.7),rgba(8,9,14,.78))!important;
-  box-shadow:0 24px 60px rgba(0,0,0,.35);
-  border-radius:24px;
-}
-.spin, .respin-btn, .reset{
-  letter-spacing:.08em;
-  box-shadow:0 12px 28px rgba(0,0,0,.28);
-}
-
 #perfectHeroOverlay, #heroTeamOverlay, #pvpOverlay, .changelog-overlay{
   background:rgba(4,5,10,.72)!important;
   backdrop-filter:blur(16px) saturate(1.1)!important;
@@ -240,198 +58,13 @@ body.v62-fantasy .logo{filter:drop-shadow(0 8px 22px rgba(167,139,250,.28))}
   letter-spacing:.2em!important;
 }
 
-@media (max-width:720px){
-  .logo{letter-spacing:.04em!important}
-  .subtitle{letter-spacing:.06em!important}
-  .mode,.whats-new-btn{padding:8px 12px!important;font-size:10px!important}
-}
 </style>
 
 
 
-<style id="v81LogoFix">
-.logo, body.v62-all .logo, body.v62-marvel .logo, body.v62-dc .logo,
-body.v62-anime .logo, body.v62-gaming .logo, body.v62-comics .logo,
-body.v62-cartoons .logo, body.v62-fantasy .logo{
-  background:none!important;
-  -webkit-background-clip:border-box!important;
-  background-clip:border-box!important;
-  color:#f3efe6!important;
-  filter:none!important;
-  -webkit-text-fill-color:#f3efe6!important;
-}
-.logo span{
-  background:none!important;
-  -webkit-background-clip:border-box!important;
-  background-clip:border-box!important;
-  color:#e8c989!important;
-  -webkit-text-fill-color:#e8c989!important;
-}
-</style>
 
 
 
-<style id="v80EditorialTheme">
-/* Visual only. No game-rule changes. */
-.universe-mark{
-  display:inline-block;
-  margin:0 auto 10px;
-  padding:5px 12px;
-  border:1px solid rgba(232,201,137,.28);
-  border-radius:999px;
-  font-size:10px;
-  font-weight:750;
-  letter-spacing:.22em;
-  color:#e8c989;
-  background:rgba(0,0,0,.28);
-}
-header{padding-top:8px}
-.logo{
-  font-size:clamp(26px,4.6vw,48px)!important;
-  letter-spacing:.12em!important;
-}
-.subtitle{opacity:.82}
-
-/* Shared serious chrome */
-.mode,.whats-new-btn{
-  border-radius:10px!important;
-  letter-spacing:.12em!important;
-  text-transform:uppercase;
-}
-#perfectHeroLauncher{
-  border-radius:16px!important;
-  padding:12px!important;
-  background:linear-gradient(180deg,rgba(10,12,20,.7),rgba(6,7,12,.82))!important;
-}
-#perfectHeroLauncher button{
-  border-radius:10px!important;
-  letter-spacing:.14em!important;
-  text-transform:uppercase;
-}
-
-/* Universe atmospheres + type */
-body.v62-all .universe-mark{color:#e8c989;border-color:rgba(232,201,137,.35)}
-body.v62-marvel{
-  background:
-    radial-gradient(900px 420px at 8% -8%, rgba(160,20,28,.34), transparent 46%),
-    radial-gradient(800px 480px at 100% 0%, rgba(18,40,110,.22), transparent 44%),
-    linear-gradient(#12080a,#070406)!important;
-}
-body.v62-marvel .universe-mark{color:#fecaca;border-color:rgba(248,113,113,.4)}
-body.v62-marvel .logo{
-  background:linear-gradient(180deg,#fff1f0,#fecaca 40%,#ef4444)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-marvel .mode.active{background:#9f1239!important;color:#fff!important;border-color:#fecaca!important}
-
-body.v62-dc{
-  background:
-    radial-gradient(860px 460px at 12% 0%, rgba(29,78,216,.28), transparent 48%),
-    radial-gradient(700px 500px at 92% 100%, rgba(250,204,21,.08), transparent 46%),
-    #05070f!important;
-}
-body.v62-dc .universe-mark{color:#93c5fd;border-color:rgba(96,165,250,.4)}
-body.v62-dc .logo{
-  background:linear-gradient(180deg,#f8fafc,#93c5fd 55%,#1d4ed8)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-dc .mode.active{background:#1e3a8a!important;color:#fff!important;border-color:#93c5fd!important}
-
-body.v62-anime{
-  background:
-    radial-gradient(820px 460px at 16% 0%, rgba(236,72,153,.22), transparent 46%),
-    radial-gradient(760px 500px at 90% 18%, rgba(34,211,238,.16), transparent 48%),
-    #0a0612!important;
-}
-body.v62-anime .universe-mark{color:#f9a8d4;border-color:rgba(244,114,182,.4)}
-body.v62-anime .logo{
-  background:linear-gradient(180deg,#ffe4f1,#f9a8d4 40%,#22d3ee)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-anime .mode.active{background:linear-gradient(135deg,#9d174d,#0e7490)!important;color:#fff!important}
-
-body.v62-gaming{
-  background:
-    radial-gradient(800px 420px at 8% 0%, rgba(34,211,238,.18), transparent 44%),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(34,211,238,.03) 3px 4px),
-    #03080b!important;
-  font-family:"Outfit",system-ui,sans-serif;
-}
-body.v62-gaming .universe-mark{color:#67e8f9;border-color:rgba(34,211,238,.45);font-family:Orbitron,sans-serif}
-body.v62-gaming .logo{
-  font-family:Orbitron,sans-serif!important;
-  letter-spacing:.08em!important;
-  background:linear-gradient(180deg,#ecfeff,#22d3ee 50%,#4ade80)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-gaming .mode.active{background:#083344!important;color:#67e8f9!important;border-color:#22d3ee!important}
-
-body.v62-comics{
-  background:
-    radial-gradient(circle at 20% 10%, rgba(249,115,22,.18), transparent 36%),
-    repeating-radial-gradient(circle at 0 0, rgba(255,255,255,.035) 0 1px, transparent 1px 14px),
-    #120806!important;
-}
-body.v62-comics .universe-mark{color:#fdba74;border-color:rgba(249,115,22,.45)}
-body.v62-comics .logo{
-  background:linear-gradient(180deg,#fff7ed,#fb923c 50%,#b91c1c)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-comics .mode.active{background:#9a3412!important;color:#fff!important;border-color:#fdba74!important}
-
-body.v62-cartoons{
-  background:
-    radial-gradient(780px 480px at 18% 0%, rgba(244,114,182,.16), transparent 46%),
-    radial-gradient(700px 460px at 88% 12%, rgba(56,189,248,.16), transparent 46%),
-    #0a0914!important;
-}
-body.v62-cartoons .universe-mark{color:#f9a8d4;border-color:rgba(56,189,248,.35)}
-body.v62-cartoons .logo{
-  background:linear-gradient(180deg,#fce7f3,#38bdf8)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-cartoons .mode.active{background:#4c1d95!important;color:#fff!important;border-color:#f9a8d4!important}
-
-body.v62-fantasy{
-  background:
-    radial-gradient(860px 500px at 20% 0%, rgba(167,139,250,.20), transparent 48%),
-    radial-gradient(760px 520px at 90% 100%, rgba(180,140,50,.12), transparent 50%),
-    #070510!important;
-}
-body.v62-fantasy .universe-mark{color:#e9d5ff;border-color:rgba(167,139,250,.4)}
-body.v62-fantasy .logo{
-  font-family:Cinzel,serif!important;
-  background:linear-gradient(180deg,#faf5ff,#c4b5fd 45%,#eab308)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-body.v62-fantasy .mode.active{background:#4c1d95!important;color:#fde68a!important;border-color:#e9d5ff!important}
-
-body.v62-all .logo{
-  background:linear-gradient(180deg,#fffaf0,#e8c989 48%,#a16207)!important;
-  -webkit-background-clip:text;background-clip:text;
-}
-
-/* Atmosphere tint per universe */
-body.v62-marvel #v640Lights{background:radial-gradient(circle at 18% 20%,rgba(220,38,38,.16),transparent 28%),radial-gradient(circle at 82% 16%,rgba(37,99,235,.12),transparent 26%)!important}
-body.v62-dc #v640Lights{background:radial-gradient(circle at 20% 18%,rgba(37,99,235,.16),transparent 28%),radial-gradient(circle at 80% 80%,rgba(250,204,21,.07),transparent 30%)!important}
-body.v62-anime #v640Lights{background:radial-gradient(circle at 22% 12%,rgba(236,72,153,.14),transparent 28%),radial-gradient(circle at 78% 20%,rgba(34,211,238,.12),transparent 28%)!important}
-body.v62-gaming #v640Lights{background:radial-gradient(circle at 16% 14%,rgba(34,211,238,.14),transparent 26%),radial-gradient(circle at 84% 86%,rgba(74,222,128,.08),transparent 30%)!important}
-body.v62-comics #v640Lights{background:radial-gradient(circle at 18% 16%,rgba(249,115,22,.14),transparent 28%)!important}
-body.v62-cartoons #v640Lights{background:radial-gradient(circle at 20% 18%,rgba(244,114,182,.12),transparent 28%),radial-gradient(circle at 80% 20%,rgba(56,189,248,.12),transparent 28%)!important}
-body.v62-fantasy #v640Lights{background:radial-gradient(circle at 22% 10%,rgba(167,139,250,.14),transparent 30%),radial-gradient(circle at 80% 88%,rgba(234,179,8,.08),transparent 32%)!important}
-
-.reveal,.slot,.ph-slot,.ht-slot{
-  border-radius:14px!important;
-}
-.spin{
-  letter-spacing:.14em!important;
-  text-transform:uppercase;
-}
-
-@media(max-width:720px){
-  .universe-mark{letter-spacing:.14em;font-size:9px}
-}
-</style>
 
 
 <style>.slot.clickable,.mode,.respin-btn,.whats-new-btn,.reset,.tournament-modal button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:auto}
@@ -444,37 +77,6 @@ body.v62-fantasy #v640Lights{background:radial-gradient(circle at 22% 10%,rgba(1
 *{box-sizing:border-box}
 body{touch-action:pan-y;margin:0;background:radial-gradient(circle at 50% -10%,#20244a 0,#070910 42%);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.app{max-width:1280px;margin:auto;padding:28px 18px 60px}
-header{text-align:center;margin-bottom:24px}
-.logo{font-size:clamp(28px,5vw,54px);font-weight:900;letter-spacing:-.055em}
-.logo span{color:var(--accent2)}
-.subtitle{color:var(--muted);margin:7px 0 0}
-.modebar{display:flex;justify-content:center;gap:8px;margin:18px 0;flex-wrap:wrap}
-.mode{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:999px;cursor:pointer}.mode:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.45)}
-.mode.active{background:var(--accent);color:white;border-color:var(--accent)}
-.whats-new-btn{
-  border:1px solid #3b4668;
-  background:linear-gradient(180deg,#151a2b,#0e1220);
-  color:#f5f7ff;
-  padding:9px 15px;
-  border-radius:999px;
-  cursor:pointer;
-  font-weight:850;
-  letter-spacing:.02em;
-}
-.whats-new-btn:hover{filter:brightness(1.12);border-color:#7c5cff}
-.version-pill{
-  display:inline-block;
-  margin-left:6px;
-  padding:2px 7px;
-  border-radius:999px;
-  background:rgba(25,211,255,.12);
-  border:1px solid rgba(25,211,255,.28);
-  color:var(--accent2);
-  font-size:9px;
-  letter-spacing:.08em;
-  vertical-align:middle;
-}
 .changelog-overlay{
   position:fixed;inset:0;z-index:1000;
   display:none;align-items:center;justify-content:center;
@@ -514,95 +116,6 @@ header{text-align:center;margin-bottom:24px}
   margin-top:18px;padding:12px 14px;border-radius:12px;
   background:rgba(124,92,255,.08);border:1px solid rgba(124,92,255,.22);
   color:var(--muted);font-size:12px;line-height:1.5;
-}
-
-.game{display:grid;grid-template-columns:1fr 1.18fr;gap:18px}
-.card{background:linear-gradient(180deg,rgba(20,25,42,.96),rgba(10,13,23,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.28)}
-.left{padding:20px}.board{padding:20px}
-.section-title{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.slot-reels{width:min(100%,560px);display:grid;gap:5px;margin-bottom:10px}.reel-block{width:100%}.reel-title{font-size:10px;font-weight:950;letter-spacing:.18em;color:#8f9ab5;margin-bottom:4px}.reel-window{height:58px;border:1px solid #3b4668;border-radius:12px;background:linear-gradient(180deg,#0b1020,#11172a,#0b1020);display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;overflow:hidden;box-shadow:inset 0 0 24px rgba(124,92,255,.10)}.reel-side{font-size:10px;color:#59647e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}.reel-center{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:100%;display:grid;place-items:center;border-left:1px solid #34405e;border-right:1px solid #34405e;font-size:17px;font-weight:950;color:#fff;text-transform:uppercase;letter-spacing:.04em;background:rgba(124,92,255,.13);text-shadow:0 0 16px rgba(124,92,255,.55)}.reel-arrow{text-align:center;color:#7c5cff;font-size:12px;font-weight:900;line-height:10px}.reveal.spinning .reel-center{animation:reelGlow .18s infinite alternate}@keyframes reelGlow{from{filter:brightness(.85);transform:scale(.98)}to{filter:brightness(1.35);transform:scale(1.02)}}
-.reveal{min-height:335px;border:1px solid #323b5a;border-radius:18px;background:radial-gradient(circle at 50% 20%,rgba(124,92,255,.25),transparent 52%),#0a0e1a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;position:relative}
-.reveal.spinning{animation:pulse .32s infinite alternate}
-@keyframes pulse{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
-.avatar{width:170px;height:190px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 55px rgba(25,211,255,.22);margin-bottom:16px;overflow:hidden;position:relative}
-.avatar img{width:100%;height:100%;display:block;object-fit:cover}
-.hero-img-placeholder{width:100%;height:100%;display:grid;place-items:center;font-size:42px;font-weight:950}
-
-.hero-name{font-size:31px;font-weight:900}.hero-meta{color:var(--muted);margin-top:4px}
-.spin{width:100%;border:0;background:linear-gradient(90deg,var(--accent),#9b5cff);color:#fff;border-radius:14px;padding:15px;margin-top:14px;font-weight:900;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 30px rgba(124,92,255,.25)}
-.spin:hover{filter:brightness(1.1)}.spin:disabled{opacity:.45;cursor:not-allowed}#skipBtn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.35);border-color:#34394a!important;color:#777d8d!important;box-shadow:none}\n.reset:disabled{opacity:.35;cursor:not-allowed;filter:saturate(.35);border-color:#34394a!important;color:#777d8d!important}.respin-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;margin-top:14px}.respin-btn{width:100%;border:1px solid #705c22;background:transparent;color:#ffd166;border-radius:12px;padding:13px 8px;font-weight:900;cursor:pointer}.respin-btn:hover:not(:disabled){filter:brightness(1.12)}.respin-btn:disabled{opacity:.35;cursor:not-allowed;filter:saturate(.35)}.respin-btn small{display:block;font-size:9px;letter-spacing:.04em;color:#a9a9b8;margin-top:3px;font-weight:700}
-.instructions{margin-top:14px;padding:12px;border-radius:12px;background:#0a0e18;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.5}
-.board-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}
-.progress{color:var(--accent2);font-weight:900}
-.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.slot{min-height:86px;border:1px solid var(--line);background:#0b0f1a;border-radius:14px;padding:11px;transition:.2s}
-.slot.open{border-color:#37425f}.slot.clickable{cursor:pointer;box-shadow:inset 0 0 0 1px rgba(25,211,255,.08)}
-.slot.clickable:hover{border-color:var(--accent2);transform:translateY(-1px);background:#0e1524}
-.slot.filled{background:linear-gradient(135deg,#17172c,#101525);border-color:rgba(124,92,255,.7)}
-.slot-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
-.slot-hero-row{display:flex;align-items:center;gap:9px;margin-top:7px}
-.slot-avatar{width:42px;height:42px;border-radius:10px;overflow:hidden;flex:0 0 42px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;font-size:12px}
-.slot-avatar img{width:100%;height:100%;display:block;object-fit:cover}
-.slot-hero-name{font-weight:800}.slot-score{color:var(--gold);font-size:12px;margin-top:4px}
-.empty{color:#626b82;font-size:13px;margin-top:8px}
-.fit-badge{font-size:11px;font-weight:900;letter-spacing:.04em;margin-top:6px}
-.hero-team{margin-top:7px;font-size:11px;color:#c8d0e5}.hero-description{margin-top:5px;font-size:11px;line-height:1.35;color:#9fa9bf}.fit-reason{color:var(--muted);font-size:11px;line-height:1.35;margin-top:5px}
-.fit-great{color:var(--good)}.fit-good{color:#7dd3fc}.fit-ok{color:var(--gold)}.fit-poor{color:var(--danger)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.stat{background:#0b0f1a;border:1px solid var(--line);border-radius:13px;padding:12px}
-.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase}.stat strong{font-size:22px;display:block;margin-top:4px}
-.message{min-height:24px;text-align:center;color:var(--muted);font-size:13px;margin:12px 0}
-.reset{width:100%;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:11px;padding:10px;cursor:pointer;margin-top:12px}
-.reset:hover{color:white;border-color:#526080}
-.complete{display:none;text-align:center;margin-top:14px;padding:16px;border:1px solid var(--accent);border-radius:14px;background:#11152a}
-.complete.show{display:block}.bigscore{font-size:52px;font-weight:950;color:var(--accent2)}
-
-.tournament-overlay{position:fixed;inset:0;background:rgba(3,5,10,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
-.tournament-overlay.show{display:flex}
-.tournament-modal{width:min(900px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#12182a,#090d18);border:1px solid #3d4968;border-radius:24px;padding:24px;box-shadow:0 35px 120px #000}
-.tournament-header{text-align:center}.tournament-header h2{font-size:32px;margin:0}
-.tournament-summary{color:var(--muted);margin:8px 0 20px}.battle-panel{background:#0b101c;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.battle-versus{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:18px;text-align:center}
-.fighter{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.fighter strong{font-size:16px;line-height:1.2}.fighter-avatar{width:90px;height:90px;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#3948a5,#7c5cff);font-weight:950;font-size:20px}
-.fighter-avatar img{width:100%;height:100%}.custom-build-avatar{background:radial-gradient(circle at 50% 30%,#1c2b55,#070b14 72%);box-shadow:0 0 35px rgba(25,211,255,.16),inset 0 0 24px rgba(124,92,255,.12)}.custom-build-svg{width:100%;height:100%;display:block}.fighter-avatar.opponent{background:linear-gradient(135deg,#6b233c,#ff5577)}
-.versus{font-size:24px;font-weight:950;color:var(--gold)}
-.scenario-box{margin-top:18px;padding:15px;border:1px solid #303a56;border-radius:13px;background:#0a0f1a}
-.scenario-box h3{margin:4px 0;font-size:24px}.scenario-box p{margin:0;color:var(--muted);line-height:1.5}
-.battle-btn{width:100%;border:0;background:linear-gradient(90deg,var(--accent),#9b5cff);color:#fff;border-radius:12px;padding:14px;margin-top:15px;font-weight:900;cursor:pointer}
-.fighter-sub{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.scenario-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.scenario-tag{font-size:10px;font-weight:900;padding:5px 8px;border-radius:999px;border:1px solid #3a4665;background:#11182a;color:#aeb8d0}.battle-meter-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:10px 12px;border-radius:10px;background:#080d17;border:1px solid var(--line);font-size:12px;color:var(--muted)}.battle-meter-row strong{color:var(--accent2);font-size:12px}.score-comparison small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.battle-bars{display:grid;gap:10px;margin:14px 0}.battle-bars span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.bar{height:10px;background:#070b13;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .7s ease}.round-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.round-highlight{padding:10px;border:1px solid var(--line);background:#0a0f19;border-radius:10px;text-align:center}.round-highlight b{display:block;font-size:12px}.round-highlight span{display:block;color:var(--muted);font-size:10px;margin-top:3px}.score-comparison div{min-width:0}
-.result-banner{text-align:center;font-size:34px;font-weight:950;margin-bottom:12px}.result-banner.win{color:var(--good)}.result-banner.loss{color:var(--danger)}.result-banner.draw{color:var(--gold)}
-.battle-story,.why-result{color:#d8deef;line-height:1.6;background:#101627;border-left:3px solid var(--accent);padding:13px;border-radius:8px;margin:10px 0}.why-result{border-left-color:var(--gold)}
-.score-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.score-comparison div{background:#080c15;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-.score-comparison span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase}.score-comparison strong{display:block;font-size:28px;margin-top:4px}
-.final-score{font-size:68px;line-height:1;font-weight:950;color:var(--accent2);margin:8px 0;text-align:center}
-.final-tier{color:var(--gold);font-weight:900;letter-spacing:.08em;text-align:center}
-.rounds{display:grid;gap:9px}.round{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px;background:#0b101c;border:1px solid var(--line);border-radius:13px;padding:12px}
-.round-num{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:800}.round-match strong{display:block}.round-match span{font-size:12px;color:var(--muted)}
-.win{color:var(--good);font-weight:900}.loss{color:var(--danger);font-weight:900}.draw{color:var(--gold);font-weight:900}
-.tournament-actions{display:flex;gap:9px;margin-top:16px}.tournament-actions button{flex:1;border-radius:11px;padding:12px;cursor:pointer;font-weight:800}
-.close-tournament{background:transparent;border:1px solid var(--line);color:var(--muted)}.new-build{background:var(--accent);border:1px solid var(--accent);color:white}
-@media(max-width:850px){.game{grid-template-columns:1fr}}
-@media(max-width:600px){.slots{grid-template-columns:1fr}.tournament-modal{padding:16px}.battle-versus{grid-template-columns:1fr 45px 1fr;gap:8px}.fighter-avatar{width:70px;height:70px}.versus{font-size:18px}.round{grid-template-columns:52px 1fr auto}.hero-name{font-size:27px}.respin-grid{grid-template-columns:1fr 1fr}.respin-grid .spin{grid-column:1 / -1}.respin-btn{padding:11px 6px;font-size:11px}}
-@media(max-width:600px){.slot-reels{width:100%}.reel-window{height:54px}.reel-center{font-size:14px}.reel-side{font-size:9px}.avatar{width:150px;height:170px}.hero-name{font-size:28px}}
-
-/* V6.0.0 — What's New visibility polish */
-.whats-new-btn{
-  border-color:rgba(25,211,255,.52);
-  background:linear-gradient(180deg,#1a2140,#10162a);
-  box-shadow:0 0 0 1px rgba(124,92,255,.18) inset,0 0 18px rgba(25,211,255,.10);
-  padding:10px 16px;
-}
-.whats-new-btn:hover,.whats-new-btn:focus-visible{
-  border-color:rgba(25,211,255,.78);
-  box-shadow:0 0 0 1px rgba(124,92,255,.24) inset,0 0 22px rgba(25,211,255,.16);
-}
-.version-pill{
-  padding:3px 8px;
-  font-size:10px;
-  font-weight:900;
-  background:rgba(25,211,255,.16);
-  border-color:rgba(25,211,255,.42);
 }
 
 </style>
@@ -909,339 +422,17 @@ header{text-align:center;margin-bottom:24px}
 
 
 
-<style id="v621UniverseStyles">
-/* =========================================================
-   CURRENT VISUAL LAYER
-   Stars + lights + shooting stars + distinct universe styles.
-   No game mechanics/data are touched.
-   ========================================================= */
-#v640Atmosphere{
-  position:fixed!important;inset:0!important;z-index:1!important;
-  pointer-events:none!important;overflow:hidden!important;
-}
-#v640Stars,#v640Lights,#v640ShootingStars{
-  position:absolute;inset:0;overflow:hidden;
-}
-#v640Stars{
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.55px),
-    radial-gradient(circle,rgba(96,165,250,.72) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(167,139,250,.66) 0 1px,transparent 1.8px);
-  background-size:149px 181px,233px 257px,311px 227px;
-  opacity:.52;
-  filter:drop-shadow(0 0 6px rgba(255,255,255,.17));
-  animation:v621Starfield 54s linear infinite;
-}
-.v621-star{
-  position:absolute;width:3px;height:3px;border-radius:50%;
-  opacity:.2;background:var(--c);
-  box-shadow:0 0 6px var(--c),0 0 14px var(--c);
-  animation:v621Twinkle var(--d) ease-in-out infinite var(--delay),
-            v621Drift var(--m) ease-in-out infinite alternate;
-}
-@keyframes v621Starfield{
-  to{background-position:149px 181px,-233px 257px,311px -227px}
-}
-@keyframes v621Twinkle{
-  0%,100%{opacity:.15;transform:scale(.55)}
-  30%{opacity:.55;transform:scale(.9)}
-  53%{opacity:1;transform:scale(1.55)}
-  77%{opacity:.35;transform:scale(.82)}
-}
-@keyframes v621Drift{
-  from{translate:-4px -3px}
-  to{translate:7px 6px}
-}
-#v640Lights{
-  background:
-    radial-gradient(circle at 17% 18%,rgba(56,189,248,.10),transparent 24%),
-    radial-gradient(circle at 84% 16%,rgba(139,92,246,.12),transparent 25%),
-    radial-gradient(circle at 50% 88%,rgba(37,99,235,.08),transparent 30%);
-  animation:v621Lights 18s ease-in-out infinite alternate;
-}
-@keyframes v621Lights{
-  from{transform:scale(1) translate(-1%,0)}
-  to{transform:scale(1.09) translate(2%,-1%)}
-}
-
-/* ---------------- Universe-specific atmosphere ---------------- */
-body.v62-all{
-  background:
-    radial-gradient(circle at 16% 12%,rgba(96,165,250,.12),transparent 25%),
-    radial-gradient(circle at 84% 22%,rgba(167,139,250,.12),transparent 27%),
-    #050816!important;
-}
-body.v62-marvel{
-  background:
-    radial-gradient(circle at 12% 15%,rgba(220,38,38,.18),transparent 24%),
-    radial-gradient(circle at 87% 18%,rgba(37,99,235,.17),transparent 27%),
-    radial-gradient(circle at 50% 88%,rgba(124,58,237,.10),transparent 32%),
-    linear-gradient(145deg,#06050b,#071426 55%,#12070b)!important;
-}
-body.v62-dc{
-  background:
-    linear-gradient(160deg,rgba(2,6,23,.98),rgba(5,13,31,.97)),
-    radial-gradient(circle at 78% 16%,rgba(245,196,81,.15),transparent 28%)!important;
-}
-body.v62-anime{
-  background:
-    repeating-conic-gradient(from 230deg at 50% 48%,rgba(168,85,247,.035) 0 3deg,transparent 3deg 12deg),
-    radial-gradient(circle at 14% 15%,rgba(236,72,153,.16),transparent 23%),
-    radial-gradient(circle at 85% 18%,rgba(34,211,238,.14),transparent 26%),
-    #06070f!important;
-}
-body.v62-gaming{
-  background:
-    linear-gradient(rgba(6,182,212,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(139,92,246,.045) 1px,transparent 1px),
-    radial-gradient(circle at 50% 34%,rgba(6,182,212,.10),transparent 40%),
-    #03070d!important;
-  background-size:44px 44px,44px 44px,100% 100%;
-}
-body.v62-comics{
-  background:
-    radial-gradient(circle,rgba(249,115,22,.075) 0 1px,transparent 1.45px),
-    radial-gradient(circle,rgba(239,68,68,.055) 0 1px,transparent 1.5px),
-    linear-gradient(125deg,transparent 0 40%,rgba(249,115,22,.055) 41%,transparent 42%),
-    #0b0706!important;
-  background-size:18px 18px,25px 25px,100% 100%;
-}
-body.v62-cartoons{
-  background:
-    radial-gradient(circle at 16% 27%,rgba(236,72,153,.13) 0 20px,transparent 21px),
-    radial-gradient(circle at 79% 20%,rgba(34,211,238,.12) 0 31px,transparent 32px),
-    radial-gradient(circle at 66% 79%,rgba(250,204,21,.08) 0 23px,transparent 24px),
-    #060912!important;
-}
-body.v62-fantasy{
-  background:
-    radial-gradient(circle at 50% 44%,rgba(139,92,246,.15),transparent 31%),
-    radial-gradient(circle at 17% 70%,rgba(245,196,81,.08),transparent 21%),
-    radial-gradient(circle at 84% 24%,rgba(59,130,246,.10),transparent 23%),
-    #07050e!important;
-}
-
-/* Make each theme's ambient particles reflect the universe instead of
-   simply recoloring the whole page. */
-body.v62-marvel #v640Lights{
-  background:
-    conic-gradient(from 35deg at 24% 28%,transparent 0 40%,rgba(239,68,68,.08) 43%,transparent 47%),
-    conic-gradient(from 190deg at 77% 70%,transparent 0 38%,rgba(59,130,246,.08) 42%,transparent 46%);
-  animation:v621MarvelGlow 10s linear infinite;
-}
-body.v62-dc #v640Lights{
-  background:
-    linear-gradient(110deg,transparent 0 46%,rgba(245,196,81,.07) 47%,transparent 48%),
-    linear-gradient(72deg,transparent 0 61%,rgba(96,165,250,.07) 62%,transparent 63%);
-  animation:v621StormGlow 7s ease-in-out infinite alternate;
-}
-body.v62-anime #v640Lights{
-  background:repeating-linear-gradient(115deg,transparent 0 80px,rgba(34,211,238,.07) 82px 84px,transparent 86px 135px);
-  animation:v621Rush 5s linear infinite;
-}
-body.v62-gaming #v640Lights{
-  background:
-    linear-gradient(90deg,rgba(6,182,212,.08) 1px,transparent 1px),
-    linear-gradient(rgba(139,92,246,.08) 1px,transparent 1px);
-  background-size:88px 88px;
-  animation:v621Grid 8s linear infinite;
-}
-body.v62-comics #v640Lights{
-  background:
-    linear-gradient(125deg,transparent 0 43%,rgba(249,115,22,.07) 44% 45%,transparent 46%),
-    radial-gradient(circle at 74% 28%,rgba(239,68,68,.10),transparent 20%);
-  animation:v621Comic 8s ease-in-out infinite alternate;
-}
-body.v62-cartoons #v640Lights{
-  background:
-    radial-gradient(circle at 18% 66%,rgba(236,72,153,.08) 0 42px,transparent 43px),
-    radial-gradient(circle at 77% 58%,rgba(34,211,238,.07) 0 50px,transparent 51px);
-  animation:v621Bubbles 6s ease-in-out infinite alternate;
-}
-body.v62-fantasy #v640Lights{
-  background:conic-gradient(from 0deg at 50% 50%,transparent 0 16%,rgba(245,196,81,.06) 17%,transparent 19% 33%,rgba(139,92,246,.07) 34%,transparent 36% 100%);
-  animation:v621Magic 20s linear infinite;
-}
-@keyframes v621MarvelGlow{to{transform:rotate(360deg)}}
-@keyframes v621StormGlow{from{transform:translateX(-2%)}to{transform:translateX(2%) translateY(-1%)}}
-@keyframes v621Rush{to{background-position:170px 0}}
-@keyframes v621Grid{to{background-position:88px 88px}}
-@keyframes v621Comic{from{transform:translateX(-2%)}to{transform:translateX(2%) scale(1.04)}}
-@keyframes v621Bubbles{from{transform:translateY(4px) scale(.98)}to{transform:translateY(-9px) scale(1.03)}}
-@keyframes v621Magic{to{transform:rotate(360deg)}}
-
-/* Theme-specific active controls, while keeping the same clean layout. */
-body.v62-marvel .mode.active{background:linear-gradient(135deg,#dc2626,#4f46e5)!important}
-body.v62-dc .mode.active{background:linear-gradient(135deg,#2563eb,#172554)!important}
-body.v62-anime .mode.active{background:linear-gradient(135deg,#a855f7,#0891b2)!important}
-body.v62-gaming .mode.active{background:linear-gradient(135deg,#06b6d4,#7c3aed)!important}
-body.v62-comics .mode.active{background:linear-gradient(135deg,#f97316,#dc2626)!important}
-body.v62-cartoons .mode.active{background:linear-gradient(135deg,#ec4899,#06b6d4)!important}
-body.v62-fantasy .mode.active{background:linear-gradient(135deg,#7c3aed,#b8891c)!important}
-
-body.v62-marvel .spin{background:linear-gradient(135deg,#dc2626,#7c3aed)!important}
-body.v62-dc .spin{background:linear-gradient(135deg,#2563eb,#0f2f73)!important}
-body.v62-anime .spin{background:linear-gradient(135deg,#a855f7,#0891b2)!important}
-body.v62-gaming .spin{background:linear-gradient(135deg,#06b6d4,#7c3aed)!important}
-body.v62-comics .spin{background:linear-gradient(135deg,#f97316,#dc2626)!important}
-body.v62-cartoons .spin{background:linear-gradient(135deg,#ec4899,#06b6d4)!important}
-body.v62-fantasy .spin{background:linear-gradient(135deg,#7c3aed,#b8891c)!important}
-
-/* Polished panels: common structure, theme-specific accent edge. */
-.card,.board,.battle-panel{
-  position:relative;
-  background:linear-gradient(160deg,rgba(12,18,32,.84),rgba(5,9,18,.78))!important;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 22px 70px rgba(0,0,0,.30),0 0 0 1px rgba(255,255,255,.025) inset;
-}
-body.v62-marvel .card,body.v62-marvel .board{border-color:rgba(220,38,38,.22)!important}
-body.v62-dc .card,body.v62-dc .board{border-color:rgba(96,165,250,.20)!important}
-body.v62-anime .card,body.v62-anime .board{border-color:rgba(168,85,247,.22)!important}
-body.v62-gaming .card,body.v62-gaming .board{border-color:rgba(6,182,212,.22)!important}
-body.v62-comics .card,body.v62-comics .board{border-color:rgba(249,115,22,.20)!important}
-body.v62-cartoons .card,body.v62-cartoons .board{border-color:rgba(236,72,153,.20)!important}
-body.v62-fantasy .card,body.v62-fantasy .board{border-color:rgba(139,92,246,.22)!important}
-
-@media(max-width:700px){
-  #v640Stars{opacity:.42}
-  #v640Lights{opacity:.86}
-}
-@media(prefers-reduced-motion:reduce){
-  #v640Stars,#v640Lights,.v621-star{animation:none!important}
-}
-</style>
-
-
-<style id="v621ShootingStarCSS">
-.v621-shoot{
-  position:absolute;left:var(--x);top:var(--y);
-  width:var(--len);height:var(--thick);border-radius:999px;
-  opacity:0;transform:rotate(var(--angle));transform-origin:left center;
-  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.99) 28%,var(--star-color) 76%,transparent 100%);
-  box-shadow:0 0 8px rgba(255,255,255,.95),0 0 24px var(--star-color),0 0 50px var(--star-color);
-  animation:v621Shoot var(--duration) cubic-bezier(.16,.72,.22,1) forwards;
-}
-@keyframes v621Shoot{
-  0%{opacity:0;transform:rotate(var(--angle)) translateX(0) scaleX(.18)}
-  10%{opacity:1}
-  78%{opacity:.98;transform:rotate(var(--angle)) translateX(var(--travel)) scaleX(1)}
-  100%{opacity:0;transform:rotate(var(--angle)) translateX(calc(var(--travel) + 190px)) scaleX(1.08)}
-}
-</style>
 
 
 
 
 
-<style id="v85ReadableActive">
-.mode.active,
-body.v62-all .mode.active{
-  color:#111!important;
-  -webkit-text-fill-color:#111!important;
-}
-body.v62-marvel .mode.active{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.v62-dc .mode.active{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.v62-anime .mode.active{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.v62-gaming .mode.active{
-  color:#ecfeff!important;
-  -webkit-text-fill-color:#ecfeff!important;
-}
-body.v62-comics .mode.active{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.v62-cartoons .mode.active{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-body.v62-fantasy .mode.active{
-  color:#111!important;
-  -webkit-text-fill-color:#111!important;
-}
-</style>
 
 
 
 
-<style id="v87UniformTitles">
-.logo, .logo span,
-body.v62-all .logo, body.v62-all .logo span,
-body.v62-marvel .logo, body.v62-marvel .logo span,
-body.v62-dc .logo, body.v62-dc .logo span,
-body.v62-anime .logo, body.v62-anime .logo span,
-body.v62-gaming .logo, body.v62-gaming .logo span,
-body.v62-comics .logo, body.v62-comics .logo span,
-body.v62-cartoons .logo, body.v62-cartoons .logo span,
-body.v62-fantasy .logo, body.v62-fantasy .logo span{
-  display:inline!important;
-  background:none!important;
-  background-image:none!important;
-  background-color:transparent!important;
-  -webkit-background-clip:border-box!important;
-  background-clip:border-box!important;
-  filter:none!important;
-  padding:0!important;
-  border:0!important;
-  box-shadow:none!important;
-  width:auto!important;
-}
-.mode, .whats-new-btn{border-radius:10px!important}
-.universe-mark{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 8px!important}
 
-body.v62-all .logo, body.v62-all .logo span{
-  font-family:"Cinzel",serif!important;
-  color:#e8c989!important;
-  -webkit-text-fill-color:#e8c989!important;
-}
-body.v62-marvel .logo, body.v62-marvel .logo span{
-  font-family:"Anton",sans-serif!important;
-  letter-spacing:.04em!important;
-  color:#f87171!important;
-  -webkit-text-fill-color:#f87171!important;
-}
-body.v62-dc .logo, body.v62-dc .logo span{
-  font-family:"Cinzel",serif!important;
-  color:#93c5fd!important;
-  -webkit-text-fill-color:#93c5fd!important;
-}
-body.v62-anime .logo, body.v62-anime .logo span{
-  font-family:"Outfit",sans-serif!important;
-  font-weight:800!important;
-  color:#f9a8d4!important;
-  -webkit-text-fill-color:#f9a8d4!important;
-}
-body.v62-gaming .logo, body.v62-gaming .logo span{
-  font-family:"Orbitron",sans-serif!important;
-  color:#67e8f9!important;
-  -webkit-text-fill-color:#67e8f9!important;
-}
-body.v62-comics .logo, body.v62-comics .logo span{
-  font-family:"Bangers",cursive!important;
-  letter-spacing:.06em!important;
-  color:#fb923c!important;
-  -webkit-text-fill-color:#fb923c!important;
-}
-body.v62-cartoons .logo, body.v62-cartoons .logo span{
-  font-family:"Outfit",sans-serif!important;
-  font-weight:800!important;
-  color:#38bdf8!important;
-  -webkit-text-fill-color:#38bdf8!important;
-}
-body.v62-fantasy .logo, body.v62-fantasy .logo span{
-  font-family:"Cinzel",serif!important;
-  color:#e9d5ff!important;
-  -webkit-text-fill-color:#e9d5ff!important;
-}
-</style>
+
 
 
 <style id="arena1v1css">
@@ -1383,33 +574,6 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
 </style>
 
 
-<style id="v90ModeGrid">
-.modebar{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px!important;
-  max-width:560px;
-  margin-left:auto;
-  margin-right:auto;
-  position:relative;
-  z-index:40;
-}
-.modebar .mode,
-.modebar .whats-new-btn{
-  width:100%;
-  min-height:48px;
-  margin:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  box-sizing:border-box;
-}
-.modebar .whats-new-btn{grid-column:1 / -1;}
-@media(max-width:420px){
-  .modebar{grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-</style>
 
 
 <style id="auctionCss">
@@ -1454,97 +618,366 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
 @media(max-width:700px){.auc-stage{grid-template-columns:1fr}.auc-seats{grid-template-columns:1fr}}
 </style>
 
+<style id="mainKitCss">
+/* V12.0.0 MAIN MODE. Each universe sets colour, type and panel shape here; the online kit reuses
+   the same colours. The moving backdrop is drawn on #basScene by mainKitJs. */
+[data-uni="marvel"]{--u1:#ed1d24;--u2:#f7c948;--uf:"Anton",Impact,sans-serif;--uglow:rgba(237,29,36,.24);
+  --ubg:repeating-linear-gradient(-58deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px)}
+[data-uni="dc"]{--u1:#1f7bff;--u2:#c9d3e0;--uf:"Russo One",sans-serif;--uglow:rgba(31,123,255,.26);
+  --ubg:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 68% 14%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.5px 1.5px at 84% 58%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 32% 76%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 52% 44%,rgba(201,211,224,.3),transparent 60%)}
+[data-uni="anime"]{--u1:#ff3d7f;--u2:#a78bfa;--uf:"Outfit",sans-serif;--uglow:rgba(255,61,127,.22);
+  --ubg:repeating-conic-gradient(from 0deg at 50% -20%,rgba(255,255,255,.03) 0 1.2deg,transparent 1.2deg 7deg)}
+[data-uni="gaming"]{--u1:#2bff88;--u2:#00d1ff;--uf:"Orbitron",sans-serif;--uglow:rgba(43,255,136,.16);
+  --ubg:linear-gradient(rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px}
+[data-uni="comics"]{--u1:#ffd400;--u2:#ff2e2e;--uf:"Bangers",cursive;--uglow:rgba(255,212,0,.18);
+  --ubg:radial-gradient(rgba(255,212,0,.09) 1.4px,transparent 1.6px) 0 0/12px 12px}
+[data-uni="cartoons"]{--u1:#ff8a1f;--u2:#2ec5ff;--uf:"Outfit",sans-serif;--uglow:rgba(255,138,31,.22);
+  --ubg:radial-gradient(rgba(46,197,255,.07) 7px,transparent 8px) 0 0/46px 46px,radial-gradient(rgba(255,138,31,.06) 5px,transparent 6px) 23px 23px/46px 46px}
+[data-uni="fantasy"]{--u1:#3fbf8a;--u2:#e8c989;--uf:"Cinzel",serif;--uglow:rgba(63,191,138,.2);
+  --ubg:radial-gradient(80% 50% at 50% 120%,rgba(232,201,137,.12),transparent 70%)}
+[data-uni="all"]{--u1:#ff3d7f;--u2:#2bff88;--uf:"Anton",Impact,sans-serif;--uglow:rgba(124,92,255,.24);
+  --ubg:linear-gradient(115deg,rgba(255,61,127,.07),rgba(43,255,136,.05) 45%,rgba(31,123,255,.08))}
+[data-uni]{--on:#fff;--r:14px;--bd:1px solid color-mix(in srgb,var(--u1) 34%,transparent);--sh:0 18px 50px rgba(0,0,0,.42);--pan:rgba(12,14,24,.93);--sl:rgba(255,255,255,.045);--fw:400;--fst:normal}
+[data-uni="marvel"]{--r:5px;--pan:rgba(24,8,10,.94);--sl:rgba(255,120,110,.07)}
+[data-uni="dc"]{--r:3px;--sh:inset 0 3px 0 var(--u1),0 18px 50px rgba(0,0,0,.45);--pan:rgba(7,14,30,.94);--sl:rgba(120,170,255,.075)}
+[data-uni="anime"]{--r:16px;--fw:800;--fst:italic;--pan:rgba(26,12,38,.93);--sl:rgba(255,150,200,.075)}
+[data-uni="gaming"]{--r:0px;--on:#02160b;--fw:700;--pan:rgba(3,16,14,.94);--sl:rgba(90,255,180,.07);--bd:0 solid transparent;--sh:0 -4px 0 #149456,0 4px 0 #149456,4px 0 0 #149456,-4px 0 0 #149456}
+[data-uni="comics"]{--r:2px;--on:#140d00;--pan:#17110c;--sl:#231a12;--bd:3px solid #000;--sh:7px 7px 0 rgba(0,0,0,.75)}
+[data-uni="cartoons"]{--r:22px;--on:#1c0d00;--fw:800;--pan:#10264a;--sl:#1a3768;--bd:3px solid #071631;--sh:0 8px 0 #071631}
+[data-uni="fantasy"]{--r:10px;--on:#04170e;--fw:700;--pan:rgba(7,22,20,.94);--sl:rgba(232,201,137,.06);--bd:1px solid rgba(232,201,137,.42);--sh:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 4px rgba(7,22,20,.9),inset 0 0 0 5px rgba(232,201,137,.16)}
+[data-uni="all"]{--u1:#ff3d7f;--pan:rgba(15,11,30,.93);--sl:rgba(190,170,255,.07)}
+
+#basScene{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+#basMain{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:22px 16px 56px}
+
+/* ---- header ---- */
+#mainHead{text-align:center;margin:0 0 14px;padding:0}
+#mainHead .logo{margin:0;font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:clamp(34px,7.4vw,82px);line-height:1.06;letter-spacing:.01em;color:#fff;text-wrap:balance;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+#mainHead .logo span{color:inherit}
+#mainHead[data-uni="dc"] .logo{letter-spacing:-.01em;font-size:clamp(28px,6vw,68px)}
+#mainHead[data-uni="gaming"] .logo{font-size:clamp(25px,5.4vw,60px);text-shadow:0 0 22px rgba(43,255,136,.6),0 3px 0 #00301a}
+#mainHead[data-uni="comics"] .logo{color:var(--u1);letter-spacing:.03em;transform:rotate(-1.6deg);-webkit-text-stroke:1.5px #000;text-shadow:4px 4px 0 #000}
+#mainHead[data-uni="cartoons"] .logo{font-size:clamp(28px,6.4vw,72px);-webkit-text-stroke:.16em #0a2a63;paint-order:stroke fill;text-shadow:0 .09em 0 #0a2a63}
+#mainHead[data-uni="fantasy"] .logo{font-size:clamp(26px,5.6vw,62px);color:#f6e7c1}
+#mainHead[data-uni="anime"] .logo{font-size:clamp(28px,6.2vw,70px);letter-spacing:-.03em}
+#mainHead[data-uni="marvel"] .logo span{display:inline-block;line-height:1.12;background:var(--u1);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#mainHead .subtitle{display:table;margin:12px auto 0;max-width:60ch;padding:4px 14px;border-radius:16px;background:rgba(5,5,12,.62);font-size:15px;line-height:1.4;color:#fff}
+
+.modebar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:18px auto 0;position:relative;z-index:40}
+.mode{min-width:0;box-shadow:0 2px 10px rgba(0,0,0,.35);min-height:54px;padding:6px 4px;cursor:pointer;border:0;border-radius:6px;font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:16px;line-height:1.1;color:#fff;
+  background:linear-gradient(0deg,var(--u1) 0 4px,transparent 4px),rgba(8,9,16,.9);transition:transform .15s,background .2s}
+.mode[data-uni="gaming"],.mode[data-uni="fantasy"]{font-size:14px}
+.mode[data-uni="dc"]{font-size:18px}.mode[data-uni="comics"]{font-size:20px}
+.mode[data-uni="all"]{background:linear-gradient(90deg,#ed1d24,#ffd400,#2bff88,#1f7bff,#ff3d7f) bottom/100% 4px no-repeat,rgba(8,9,16,.9)}
+.mode:hover:not(:disabled){transform:translateY(-2px)}
+.mode.active{background:var(--u1);color:var(--on)}
+.mode[data-uni="all"].active{background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8)}
+.mode:disabled{cursor:not-allowed}.mode:disabled:not(.active){color:rgba(255,255,255,.58)}
+.head-tools{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.head-tools button{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.26);background:rgba(8,9,16,.82);color:#fff;font:600 13px "Outfit",sans-serif;cursor:pointer}
+.version-pill{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--u1);color:var(--on);font-size:12px;font-weight:700}
+
+/* ---- limited time ---- */
+.limited{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin:16px 0 0;padding:8px 8px 8px 16px;text-align:left;border:1px solid rgba(80,255,160,.5);border-radius:12px;background:rgba(2,14,9,.94)}
+/* its own block on the front page; Marvel has it as a mode, the other universes not at all */
+#mainHead:not([data-uni="all"]) .limited{display:none}
+.limited h2{margin:0;font:700 14px/1.15 "Outfit",sans-serif;color:#8dffbf}
+.limited .doomsday-cat{min-height:54px}
+.limited .doomsday-cat small{font-size:13px;letter-spacing:.02em;font-weight:600}
+#perfectHeroLauncher .ml-row #doomsdayMarvel{display:none;background:radial-gradient(120% 140% at 50% 0%,#12703f,#06261a 70%)!important;box-shadow:inset 0 -3px 0 #50ffa0!important;color:#d8ffe8;font-family:"Cinzel",serif!important}
+#perfectHeroLauncher[data-uni="marvel"] .ml-row #doomsdayMarvel{display:block}
+#perfectHeroLauncher .ml-row #doomsdayMarvel:hover{filter:brightness(1.25)}
+
+/* ---- mode launcher ---- */
+#perfectHeroLauncher{display:none;max-width:none!important;margin:0 0 16px;padding:0;border:0;background:none;box-shadow:none}
+#perfectHeroLauncher.show{display:grid;grid-template-columns:3fr 3fr 5fr;gap:10px}
+#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:4.2fr 3fr 5fr}
+.ml-group{min-width:0;margin:0;padding:10px;border:var(--bd);border-radius:var(--r);background:var(--pan);box-shadow:var(--sh)}
+.ml-group h2{margin:0 0 8px 2px;font:700 14px "Outfit",sans-serif;color:#fff}
+.ml-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#perfectHeroLauncher .ml-row button{width:100%;min-height:58px;padding:6px 4px;border:0!important;border-radius:calc(var(--r)*.55)!important;background:var(--sl)!important;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--mk,var(--u1)) 80%,transparent)!important;color:#fff;font:700 13.5px/1.15 "Outfit",sans-serif!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer;transition:background .15s}
+#perfectHeroLauncher .ml-row button:hover{background:color-mix(in srgb,var(--mk,var(--u1)) 34%,var(--pan))!important}
+.ml-group.g-online{--mk:var(--u2)}
+
+/* ---- game ---- */
+#buildGame{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:14px;align-items:start}
+#buildGame .card{border:var(--bd);border-radius:var(--r);background:var(--pan);box-shadow:var(--sh);padding:14px}
+#buildGame .left{position:sticky;top:12px}
+.reveal{position:relative;overflow:hidden;border-radius:calc(var(--r)*.7);background:#05060c}
+.uni-reel{display:none;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:8px 10px;background:color-mix(in srgb,var(--u1) 30%,#05060c);font-size:12px;color:rgba(255,255,255,.62);text-align:center;transition:background .3s}
+#buildGame[data-uni="all"] .uni-reel{display:grid}
+.uni-reel b{min-width:7em;font-family:var(--uf);font-weight:var(--fw);font-size:18px;line-height:1.2;color:#fff;letter-spacing:.02em}
+.reel-frame{position:relative;height:330px;overflow:hidden}
+.avatar,.reel-strip{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--u1) 30%,#07080f),#07080f 80%)}
+.avatar img,.reel-strip img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%}
+.reel-strip{display:none;will-change:transform}
+.spinning .reel-strip{display:block}.spinning .avatar{visibility:hidden}
+.reel-strip>div{height:100%;width:100%;overflow:hidden}
+.reel-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 var(--u1);background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 16%,transparent 84%,rgba(0,0,0,.5));opacity:0;transition:opacity .2s}
+.spinning .reel-frame::after{opacity:1}
+.reel-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,var(--u1) 55%,transparent 90%);opacity:0;pointer-events:none}
+.reveal.landed .reel-flash{animation:mkFlash .55s ease-out}
+.reveal.landed .avatar{animation:mkLand .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes mkFlash{0%{opacity:.6}100%{opacity:0}}
+@keyframes mkLand{0%{transform:scale(1.14)}100%{transform:scale(1)}}
+.hero-img-placeholder{width:100%;height:100%;display:grid;place-items:center;font-family:var(--uf);font-weight:var(--fw);font-size:150px;color:color-mix(in srgb,var(--u1) 75%,#fff);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--u1) 34%,#05060c),#05060c 72%)}
+.reel-plate{position:relative;padding:11px 14px 12px;background:linear-gradient(90deg,var(--u1) 0 5px,transparent 5px),color-mix(in srgb,var(--u1) 20%,#07080f)}
+.hero-name{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:29px;line-height:1.08;color:#fff;overflow-wrap:anywhere;min-height:1.08em}
+[data-uni="gaming"] .hero-name{font-size:23px}[data-uni="dc"] .hero-name{font-size:25px}[data-uni="fantasy"] .hero-name{font-size:25px}
+.hero-meta{margin-top:3px;font-size:14px;color:#d9d6e4}
+.respin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#buildGame .spin{grid-column:1/-1;width:100%;min-height:58px;margin:0;padding:8px 14px;border:0;border-radius:calc(var(--r)*.7);background:var(--u1);color:var(--on);font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:23px;letter-spacing:.01em;text-transform:none;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--u1) 55%,#000);transition:transform .1s,box-shadow .1s,filter .15s}
+[data-uni="gaming"] #spinBtn,#buildGame[data-uni="gaming"] .spin{font-size:18px}
+#buildGame[data-uni="all"] .spin{background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8);box-shadow:0 5px 0 #2c1466}
+#buildGame .spin:hover:not(:disabled){filter:brightness(1.1)}
+#buildGame .spin:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--u1) 55%,#000)}
+#buildGame .spin:disabled{background:var(--sl);color:rgba(255,255,255,.55);box-shadow:none;cursor:not-allowed}
+#buildGame .respin-btn{min-height:46px;padding:5px 8px;border:1px solid rgba(255,255,255,.24);border-radius:calc(var(--r)*.6);background:transparent;color:#fff;font:600 13.5px/1.2 "Outfit",sans-serif;cursor:pointer}
+#buildGame .respin-btn small{display:block;font-size:12px;font-weight:400;color:#c9c5d6}
+#buildGame .respin-btn:disabled{opacity:.45;cursor:not-allowed}
+#buildGame .respin-btn[hidden]{display:none}
+#buildGame .respin-btn.wide{grid-column:1/-1}
+.message{min-height:60px;margin:11px 2px 0;font-size:14px;line-height:1.42;color:#eae7f2;text-align:left}
+.instructions{margin-top:8px;font-size:13.5px;line-height:1.5;color:#cfcbdb}
+.instructions summary{cursor:pointer;font-weight:600;color:#fff;padding:4px 2px}
+.instructions p{margin:6px 2px}
+
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.board-head h2,.complete h2{margin:0;font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:26px;line-height:1.1;color:#fff}
+.progress{font:700 17px "Outfit",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.pips{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:9px 0 11px}
+.pips i{height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.pips i.fit-great{background:#3fe08f}.pips i.fit-good{background:#62c4ff}.pips i.fit-ok{background:#ffcf4d}.pips i.fit-poor{background:#ff6b7e}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#slots .slot{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;min-height:74px;padding:9px 11px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--r)*.6);background:var(--sl);text-align:left;transition:background .15s,border-color .15s}
+#slots .slot:last-child{grid-column:1/-1;min-height:62px}
+.slot-label{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:17px;line-height:1.15;color:#fff}
+[data-uni="gaming"] .slot-label{font-size:13.5px}[data-uni="dc"] .slot-label,[data-uni="fantasy"] .slot-label{font-size:15px}
+.slot-hint{margin-top:2px;font-size:12.5px;line-height:1.25;color:#bdb8cb}
+#slots .slot.clickable{cursor:pointer;border-color:color-mix(in srgb,var(--u1) 70%,transparent);background:color-mix(in srgb,var(--u1) 15%,var(--sl))}
+#slots .slot.clickable::after{content:"+";font:700 24px/1 "Outfit",sans-serif;color:color-mix(in srgb,var(--u1) 55%,#fff)}
+#slots .slot.clickable:hover,#slots .slot.clickable:focus-visible{background:color-mix(in srgb,var(--u1) 40%,var(--sl))}
+#slots .slot.filled{grid-template-columns:52px minmax(0,1fr) auto;cursor:pointer;padding:0 10px 0 0;column-gap:9px;border-color:rgba(255,255,255,.2)}
+.slot-avatar{align-self:stretch;width:52px;overflow:hidden;background:color-mix(in srgb,var(--u1) 24%,#07080f)}
+.slot-avatar img{width:100%;height:100%;min-height:72px;display:block;object-fit:cover;object-position:center 15%}
+#slots .slot:last-child .slot-avatar img{min-height:60px}
+#slots .filled .slot-label{font:500 12.5px/1.2 "Outfit",sans-serif;color:#bdb8cb}
+.slot-hero-name{font:700 14.5px/1.16 "Outfit",sans-serif;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fit-badge{margin-top:2px;font:600 12.5px/1.2 "Outfit",sans-serif}
+.fit-great{color:#5cf0a6}.fit-good{color:#8fd4ff}.fit-ok{color:#ffd76b}.fit-poor{color:#ff93a1}
+.slot-score{font-family:var(--uf);font-weight:var(--fw);font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+[data-uni="gaming"] .slot-score{font-size:21px}
+#slots .slot.sel{outline:2px solid var(--u1);outline-offset:-2px}
+#slots .slot.just{animation:mkSlam .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mkSlam{0%{transform:scale(1.13);filter:brightness(1.9)}100%{transform:scale(1);filter:none}}
+.slot-detail{margin-top:9px;padding:11px 13px;border-left:4px solid var(--u1);border-radius:calc(var(--r)*.4);background:var(--sl);font-size:14px;line-height:1.5;color:#e4e0ee}
+.slot-detail b{color:#fff}.slot-detail p{margin:4px 0 0}
+#buildGame .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#buildGame .stat{padding:9px 12px;border-radius:calc(var(--r)*.6);background:var(--sl)}
+.stat small{display:block;font-size:12.5px;color:#bdb8cb}
+.stat strong{display:block;margin-top:2px;font-family:var(--uf);font-weight:var(--fw);font-size:22px;line-height:1.1;color:#fff;overflow-wrap:anywhere}
+[data-uni="gaming"] .stat strong,[data-uni="dc"] .stat strong,[data-uni="fantasy"] .stat strong{font-size:16.5px}
+#buildGame .reset{width:100%;min-height:42px;margin-top:10px;border:1px solid rgba(255,255,255,.22);border-radius:calc(var(--r)*.6);background:transparent;color:#e4e0ee;font:600 14px "Outfit",sans-serif;letter-spacing:0;cursor:pointer}
+#buildGame .reset:hover{border-color:#fff;color:#fff}
+.complete{display:none;margin-top:12px;padding:14px;border-radius:calc(var(--r)*.7);background:color-mix(in srgb,var(--u1) 24%,#07080f)}
+.complete.show{display:block;animation:mkSlam .5s cubic-bezier(.2,1.4,.4,1)}
+.complete-hero{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.complete-avatar{width:120px;height:120px;border-radius:calc(var(--r)*.7);overflow:hidden;background:#07080f}
+.complete-avatar svg{width:100%;height:100%;display:block}
+.bigscore{font-family:var(--uf);font-weight:var(--fw);font-size:62px;line-height:1;color:#fff}
+.complete-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#buildGame .complete-actions .spin{grid-column:auto;font-size:18px}
+#buildGame .complete-actions .arena-engage{min-height:58px;margin:0;border:2px solid var(--u1);border-radius:calc(var(--r)*.7);background:#07080f;color:#fff;font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:18px;letter-spacing:.01em;text-transform:none;cursor:pointer}
+
+/* ---- tournament ---- */
+.tournament-overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,4,9,.66)}
+.tournament-overlay.show{display:flex}
+.tournament-modal{width:min(860px,100%);max-height:100%;overflow:auto;padding:20px;border:var(--bd);border-radius:var(--r);background:linear-gradient(var(--pan),var(--pan)),#07070d;box-shadow:var(--sh);color:#f3f0fa}
+.tournament-header{text-align:center}
+.t-stage{font:600 14px "Outfit",sans-serif;color:#cfcbdb}
+.t-pips{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.t-pips i{width:34px;height:7px;border-radius:4px;background:rgba(255,255,255,.17)}
+.t-pips i.now{background:var(--u1)}.t-pips i.win{background:#3fe08f}.t-pips i.loss{background:#ff6b7e}.t-pips i.draw{background:#ffcf4d}
+.tournament-header h2{margin:0;font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:clamp(25px,4.6vw,40px);line-height:1.08}
+.tournament-summary{max-width:62ch;margin:7px auto 0;font-size:14.5px;line-height:1.5;color:#d9d6e4}
+.battle-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:14px;text-align:center}
+.battle-versus[hidden]{display:none}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;transition:opacity .3s,filter .3s}
+.fighter strong{font-family:var(--uf);font-weight:var(--fw);font-size:19px;line-height:1.1;overflow-wrap:anywhere}
+.fighter-sub{font-size:13px;color:#c9c5d6}
+.fighter-avatar{width:min(190px,34vw);height:min(190px,34vw);overflow:hidden;border-radius:calc(var(--r)*.8);border:4px solid var(--u1);background:#07080f;display:grid;place-items:center}
+.fighter.them .fighter-avatar{border-color:var(--u2)}
+.fighter-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.custom-build-svg{width:100%;height:100%;display:block}
+.versus{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:44px;color:var(--u1)}
+.battle-versus.clash #fighterUs .fighter-avatar{animation:mkHitL .45s cubic-bezier(.5,0,.5,1)}
+.battle-versus.clash #fighterThem .fighter-avatar{animation:mkHitR .45s cubic-bezier(.5,0,.5,1)}
+@keyframes mkHitL{0%,100%{transform:none}35%{transform:translateX(-14px) rotate(-3deg)}58%{transform:translateX(52px) rotate(5deg)}}
+@keyframes mkHitR{0%,100%{transform:none}35%{transform:translateX(14px) rotate(3deg)}58%{transform:translateX(-52px) rotate(-5deg)}}
+.fighter.beat{opacity:.5;filter:grayscale(.85)}
+.battle-panel{margin-top:12px}
+.scenario-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.scenario-tag{padding:5px 11px;border-radius:calc(var(--r)*.4 + 2px);background:color-mix(in srgb,var(--u1) 26%,transparent);font-size:13px;font-weight:600}
+.battle-meter-row{display:flex;justify-content:center;gap:8px;margin-top:11px;font-size:15px;color:#d9d6e4}
+.battle-btn,.tournament-actions button{width:100%;min-height:54px;margin-top:13px;border:0;border-radius:calc(var(--r)*.7);background:var(--u1);color:var(--on);font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:20px;cursor:pointer}
+[data-uni="gaming"] .battle-btn,[data-uni="gaming"] .tournament-actions button{font-size:16px}
+.battle-btn:hover,.tournament-actions button:hover{filter:brightness(1.1)}
+.result-banner{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:46px;line-height:1;text-align:center}
+.result-banner.go{animation:mkSlam .45s cubic-bezier(.2,1.4,.4,1)}
+.result-banner.win,.win{color:#5cf0a6}.result-banner.loss,.loss{color:#ff93a1}.result-banner.draw,.draw{color:#ffd76b}
+.score-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.score-comparison>div{padding:11px 13px;border-radius:calc(var(--r)*.6);background:var(--sl)}
+.score-comparison span,.score-comparison small{display:block;font-size:13px;color:#cfcbdb}
+.score-comparison strong{display:block;margin:2px 0 6px;font-family:var(--uf);font-weight:var(--fw);font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
+.score-comparison .bar{height:8px;margin-bottom:6px;border-radius:4px;background:rgba(255,255,255,.13);overflow:hidden}
+.score-comparison .bar i{display:block;height:100%;width:0;background:var(--u1);transition:width .7s cubic-bezier(.2,.8,.3,1)}
+.score-comparison .them .bar i{background:var(--u2)}
+.round-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.round-highlight{padding:9px 11px;border-radius:calc(var(--r)*.5);background:var(--sl)}
+.round-highlight b{display:block;font-size:14px}.round-highlight span{font-size:13px;color:#cfcbdb}
+.battle-story,.why-result{margin-top:9px;font-size:14.5px;line-height:1.55;color:#e4e0ee}
+.why-result{padding-left:12px;border-left:4px solid var(--u1)}
+.final-score{font-family:var(--uf);font-weight:var(--fw);font-size:92px;line-height:1;text-align:center;color:#fff}
+.final-tier{margin-top:4px;text-align:center;font-weight:600;font-size:15px;color:#e4e0ee}
+.rounds{display:grid;gap:7px;margin-top:13px}
+.round{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:11px;padding:7px 12px 7px 7px;border-radius:calc(var(--r)*.5);background:var(--sl)}
+.round img{width:44px;height:44px;object-fit:cover;object-position:center 15%;border-radius:calc(var(--r)*.3);display:block}
+.round-match strong{display:block;font-size:14.5px;line-height:1.25}.round-match span{font-size:13px;color:#cfcbdb}
+.round>.win,.round>.loss,.round>.draw{font-family:var(--uf);font-weight:var(--fw);font-size:18px}
+.tournament-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tournament-actions .close-tournament{background:transparent;border:2px solid var(--u1);color:#fff}
+
+/* panel personality */
+#perfectHeroLauncher.show:is([data-uni="gaming"],[data-uni="cartoons"]),#buildGame:is([data-uni="gaming"],[data-uni="cartoons"]){gap:16px}
+@media(max-width:800px){#perfectHeroLauncher.show:is([data-uni="gaming"],[data-uni="cartoons"]){gap:13px}#buildGame:is([data-uni="gaming"],[data-uni="cartoons"]) .board{margin-top:15px}}
+#buildGame[data-uni="comics"] .reveal,#buildGame[data-uni="comics"] #slots .slot{border:2px solid #000}
+#buildGame[data-uni="marvel"] #slots .slot.filled{border-color:rgba(247,201,72,.4)}
+#basMain :focus-visible,.tournament-modal :focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+@media(max-width:1000px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr 1fr}.ml-group.g-duo{grid-column:1/-1}}
+@media(max-width:800px){
+  #basMain{padding:14px 10px 40px}
+  .modebar{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  .mode{min-height:46px;font-size:15px}.mode[data-uni="gaming"],.mode[data-uni="fantasy"],.mode[data-uni="all"]{font-size:12.5px}.mode[data-uni="comics"]{font-size:18px}
+  #mainHead .subtitle{margin-top:8px;font-size:14px}
+  #perfectHeroLauncher.show{gap:7px;margin-bottom:10px}.ml-group{padding:8px}.ml-group h2{margin-bottom:6px;font-size:13px}
+  .ml-row{gap:5px}#perfectHeroLauncher .ml-row button{min-height:50px;font-size:12px!important;padding:4px 3px}
+  /* the hero and the spin button stay on screen while you pick a slot further down */
+  #buildGame{display:block}#buildGame .card{padding:10px}#buildGame .board{margin-top:9px}
+  #buildGame .left{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:7px;background:linear-gradient(var(--pan),var(--pan)),#07070d}
+  #buildGame.finished .left{position:static}
+  .reveal,.respin-grid{display:contents}
+  .uni-reel{grid-column:1/-1;padding:3px 10px;border-radius:calc(var(--r)*.5)}.uni-reel b{font-size:15px}
+  .reel-frame{grid-column:1/3;grid-row:span 2;height:auto;min-height:118px;border-radius:calc(var(--r)*.6)}.hero-img-placeholder{font-size:64px}
+  .reel-plate{grid-column:3/-1;display:flex;flex-direction:column;justify-content:center;min-height:66px;padding:5px 8px 5px 14px;border-radius:calc(var(--r)*.5)}
+  .hero-name{font-size:21px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}[data-uni="gaming"] .hero-name{font-size:16px}[data-uni="dc"] .hero-name,[data-uni="fantasy"] .hero-name{font-size:18px}
+  .hero-meta{font-size:13px;margin-top:2px}
+  #buildGame .left .spin{grid-column:3/-1;min-height:46px;margin-bottom:4px;font-size:19px}[data-uni="gaming"] #spinBtn{font-size:15px!important}
+  #buildGame .respin-btn{grid-column:span 3;min-height:40px;padding:2px 6px;font-size:13px}#buildGame .respin-btn small{font-size:11.5px}
+  .message{grid-column:1/-1;min-height:36px;margin:0 3px;font-size:13px;line-height:1.38}
+  .slots{gap:6px}#slots .slot{min-height:62px;padding:7px 9px}#slots .slot.filled{grid-template-columns:42px minmax(0,1fr) auto;column-gap:7px;padding-right:7px}
+  .slot-avatar{width:42px}.slot-avatar img{min-height:60px}#slots .slot:last-child{min-height:52px}#slots .slot:last-child .slot-avatar img{min-height:50px}
+  .slot-label{font-size:15.5px}[data-uni="gaming"] .slot-label{font-size:12px}.slot-hint{font-size:12px}
+  .slot-hero-name{font-size:13px}#slots .filled .slot-label,.fit-badge{font-size:12px}.slot-score{font-size:22px}[data-uni="gaming"] .slot-score{font-size:17px}
+  .tournament-overlay{padding:8px;align-items:flex-start}.tournament-modal{padding:14px 12px}
+  .versus{font-size:30px}.result-banner{font-size:38px}.battle-versus{gap:8px}.fighter strong{font-size:16px}
+  .complete-hero{grid-template-columns:92px 1fr;gap:12px}.complete-avatar{width:92px;height:92px}.bigscore{font-size:50px}
+}
+@media(max-width:480px){#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr}.limited{gap:10px;padding:7px 7px 7px 10px}.limited h2{width:52px}.limited .doomsday-cat small{padding:0 48px;font-size:12px}.limited .ds-cat-runes svg{width:38px;height:38px}
+  #perfectHeroLauncher[data-uni="marvel"] .g-solo .ml-row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#perfectHeroLauncher[data-uni="marvel"] #doomsdayMarvel{grid-column:1/-1}
+ .ml-group{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px}.ml-group h2{margin:0}
+  .ml-group.g-duo .ml-row{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}.g-duo .ml-row button{grid-column:span 2}.g-duo .ml-row button:nth-child(n+4){grid-column:span 3}#perfectHeroLauncher .ml-row button{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#basMain *,.tournament-modal *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 
-<div id="v640Atmosphere" aria-hidden="true">
-  <div id="v640Stars"></div>
-  <div id="v640Lights"></div>
-  <div id="v640ShootingStars"></div>
-</div>
+<canvas id="basScene" aria-hidden="true"></canvas>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <div id="v62Dust"></div>
-  <div id="v62Speedlines"></div>
-  <span class="v62-shooting s1"></span>
-  <span class="v62-shooting s2"></span>
-  <span class="v62-shooting s3"></span>
-</div>
-
-
-<div class="v63-silhouette s2"></div>
-  <div class="v63-silhouette s3"></div>
-  <div class="v63-silhouette s4"></div>
-</div>
-
-
-<div id="v633ShootingStars" aria-hidden="true"></div>
-
-
-<div class="app">
-<header>
-  <div class="universe-mark" id="universeMark">ALL CHARACTERS</div>
-  <div class="logo">BUILD-A-<span>SUPERHERO</span></div>
-  <div class="subtitle">Spin. Reveal. Place. Build the ultimate superhero.</div>
-  <div class="modebar">
-<button type="button" class="mode active" data-filter="All">ALL CHARACTERS</button>
-<button type="button" class="mode" data-filter="Marvel">MARVEL</button>
-<button type="button" class="mode" data-filter="DC">DC</button>
-<button type="button" class="mode" data-filter="Anime">ANIME</button>
-<button type="button" class="mode" data-filter="Gaming">GAMING</button>
-<button type="button" class="mode" data-filter="Comics">COMICS</button>
-<button type="button" class="mode" data-filter="Cartoons">CARTOONS</button>
-<button type="button" class="mode" data-filter="Fantasy">FANTASY</button>
-<button type="button" class="doomsday-cat" id="doomsdayOpen" aria-label="Doomsday mode: build an Avengers Doomsday team to stop Doctor Doom"><span>DOOMSDAY</span><small>AVENGERS: DOOMSDAY • STOP THE INCURSIONS</small></button>
-<button type="button" class="whats-new-btn" id="whatsNewBtn">WHAT'S NEW <span class="version-pill">11.13.0</span></button>
+<div class="app" id="basMain">
+<header id="mainHead" data-uni="all">
+  <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
+  <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
+<section class="limited" aria-labelledby="limitedHead">
+  <h2 id="limitedHead">Limited time</h2>
+  <button type="button" class="doomsday-cat" id="doomsdayOpen" aria-label="Doomsday mode: build an Avengers Doomsday team to stop Doctor Doom"><span>DOOMSDAY</span><small>Avengers: Doomsday. Stop the incursions.</small></button>
+</section>
+  <div class="modebar" aria-label="Pick a universe">
+<button type="button" class="mode active" data-filter="All" data-uni="all">All characters</button>
+<button type="button" class="mode" data-filter="Marvel" data-uni="marvel">Marvel</button>
+<button type="button" class="mode" data-filter="DC" data-uni="dc">DC</button>
+<button type="button" class="mode" data-filter="Anime" data-uni="anime">Anime</button>
+<button type="button" class="mode" data-filter="Gaming" data-uni="gaming">Gaming</button>
+<button type="button" class="mode" data-filter="Comics" data-uni="comics">Comics</button>
+<button type="button" class="mode" data-filter="Cartoons" data-uni="cartoons">Cartoons</button>
+<button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
+  </div>
+  <div class="head-tools">
+    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.0.0</span></button>
+    <button type="button" class="ok-snd" aria-pressed="true" title="Sound">Sound on</button>
   </div>
 </header>
-<div id="perfectHeroLauncher" aria-hidden="true">
-  <button type="button" id="perfectHeroOpen">PERFECT HERO — MARVEL</button>
-  <button type="button" id="heroTeamOpen">HERO TEAM — MARVEL</button>
-  <button type="button" id="pvpOpen">1V1 ONLINE — MARVEL</button>
-  <button type="button" id="arenaOpen">ARENA 1V1 — MARVEL</button>
-  <button type="button" id="arenaOnlineOpen">ARENA 1V1 ONLINE — MARVEL</button>
-  <button type="button" id="auctionOpen">AUCTION — MARVEL</button>
-  <button type="button" id="duoDraftOpen">2V2 DUO DRAFT — MARVEL</button>
-  <button type="button" id="duoBlindOpen">2V2 BLIND PARTNER — MARVEL</button>
-  <button type="button" id="duoRelayOpen">2V2 PH RELAY — MARVEL</button>
-  <button type="button" id="duoStealOpen">2V2 STEAL — MARVEL</button>
-  <button type="button" id="duoCaptainOpen">2V2 CAPTAIN'S CALL — MARVEL</button>
-  <button type="button" id="perfectHeroDcOpen">PERFECT HERO — DC</button>
-  <button type="button" id="heroTeamDcOpen">HERO TEAM — DC</button>
-  <button type="button" id="pvpDcOpen">1V1 ONLINE — DC</button>
-  <button type="button" id="perfectHeroAnimeOpen">PERFECT HERO — ANIME</button>
-  <button type="button" id="heroTeamAnimeOpen">HERO TEAM — ANIME</button>
-  <button type="button" id="pvpAnimeOpen">1V1 ONLINE — ANIME</button>
-  <button type="button" id="perfectHeroGamingOpen">PERFECT HERO — GAMING</button>
-  <button type="button" id="heroTeamGamingOpen">HERO TEAM — GAMING</button>
-  <button type="button" id="pvpGamingOpen">1V1 ONLINE — GAMING</button>
-  <button type="button" id="perfectHeroComicsOpen">PERFECT HERO — COMICS</button>
-  <button type="button" id="heroTeamComicsOpen">HERO TEAM — COMICS</button>
-  <button type="button" id="pvpComicsOpen">1V1 ONLINE — COMICS</button>
-  <button type="button" id="perfectHeroCartoonsOpen">PERFECT HERO — CARTOONS</button>
-  <button type="button" id="heroTeamCartoonsOpen">HERO TEAM — CARTOONS</button>
-  <button type="button" id="pvpCartoonsOpen">1V1 ONLINE — CARTOONS</button>
-  <button type="button" id="perfectHeroFantasyOpen">PERFECT HERO — FANTASY</button>
-  <button type="button" id="heroTeamFantasyOpen">HERO TEAM — FANTASY</button>
-  <button type="button" id="pvpFantasyOpen">1V1 ONLINE — FANTASY</button>
-  <button type="button" id="perfectHeroAllOpen">PERFECT HERO — ALL</button>
-  <button type="button" id="heroTeamAllOpen">HERO TEAM — ALL</button>
-  <button type="button" id="pvpAllOpen">1V1 ONLINE — ALL</button>
+<div id="perfectHeroLauncher" data-uni="all">
+  <section class="ml-group g-solo"><h2>Solo</h2><div class="ml-row"><button type="button" id="doomsdayMarvel" aria-label="Doomsday, limited time Marvel mode">Doomsday</button><button type="button" id="perfectHeroOpen"></button><button type="button" id="heroTeamOpen"></button><button type="button" id="arenaOpen"></button></div></section>
+  <section class="ml-group g-online"><h2>Online</h2><div class="ml-row"><button type="button" id="pvpOpen"></button><button type="button" id="arenaOnlineOpen"></button><button type="button" id="auctionOpen"></button></div></section>
+  <section class="ml-group g-duo"><h2>2v2</h2><div class="ml-row"><button type="button" id="duoDraftOpen"></button><button type="button" id="duoBlindOpen"></button><button type="button" id="duoRelayOpen"></button><button type="button" id="duoStealOpen"></button><button type="button" id="duoCaptainOpen"></button></div></section>
+  <div hidden><button type="button" id="perfectHeroDcOpen">PERFECT HERO — DC</button><button type="button" id="heroTeamDcOpen">HERO TEAM — DC</button><button type="button" id="pvpDcOpen">1V1 ONLINE — DC</button><button type="button" id="perfectHeroAnimeOpen">PERFECT HERO — ANIME</button><button type="button" id="heroTeamAnimeOpen">HERO TEAM — ANIME</button><button type="button" id="pvpAnimeOpen">1V1 ONLINE — ANIME</button><button type="button" id="perfectHeroGamingOpen">PERFECT HERO — GAMING</button><button type="button" id="heroTeamGamingOpen">HERO TEAM — GAMING</button><button type="button" id="pvpGamingOpen">1V1 ONLINE — GAMING</button><button type="button" id="perfectHeroComicsOpen">PERFECT HERO — COMICS</button><button type="button" id="heroTeamComicsOpen">HERO TEAM — COMICS</button><button type="button" id="pvpComicsOpen">1V1 ONLINE — COMICS</button><button type="button" id="perfectHeroCartoonsOpen">PERFECT HERO — CARTOONS</button><button type="button" id="heroTeamCartoonsOpen">HERO TEAM — CARTOONS</button><button type="button" id="pvpCartoonsOpen">1V1 ONLINE — CARTOONS</button><button type="button" id="perfectHeroFantasyOpen">PERFECT HERO — FANTASY</button><button type="button" id="heroTeamFantasyOpen">HERO TEAM — FANTASY</button><button type="button" id="pvpFantasyOpen">1V1 ONLINE — FANTASY</button><button type="button" id="perfectHeroAllOpen">PERFECT HERO — ALL</button><button type="button" id="heroTeamAllOpen">HERO TEAM — ALL</button><button type="button" id="pvpAllOpen">1V1 ONLINE — ALL</button></div>
+</div>
+<main class="game" id="buildGame" data-uni="all">
+<section class="card left" aria-label="Hero reel">
+  <div class="reveal" id="reveal" data-uni="all">
+    <div class="uni-reel" id="uniReel"><span id="universePrev">—</span><b id="universeCurrent">READY</b><span id="universeNext">—</span></div>
+    <div class="reel-frame">
+      <div class="avatar" id="avatar"><div class="hero-img-placeholder">?</div></div>
+      <div class="reel-strip" id="reelStrip" aria-hidden="true"></div>
+      <i class="reel-flash" aria-hidden="true"></i>
+    </div>
+    <div class="reel-plate">
+      <div class="hero-name" id="heroName">Ready to Spin</div>
+      <div class="hero-meta" id="heroMeta">Your first hero is waiting...</div>
+    </div>
+  </div>
+  <div class="respin-grid">
+    <button type="button" class="spin" id="spinBtn">Spin for a hero</button>
+    <button type="button" class="respin-btn" id="characterRespinBtn">Character respin <small>1 left</small></button>
+    <button type="button" class="respin-btn" id="universeRespinBtn">Universe respin <small>1 left</small></button>
+  </div>
+  <p class="message" id="message" aria-live="polite">You do not choose the hero. You only choose where they go.</p>
+</section>
+
+<section class="card board" aria-label="Your build">
+  <div class="board-head">
+    <h2>Your build</h2>
+    <div class="progress" id="progress">0 / 13</div>
+  </div>
+  <div class="pips" id="buildPips" aria-hidden="true"></div>
+  <div class="slots" id="slots"></div>
+  <div class="slot-detail" id="slotDetail" hidden></div>
+  <div class="stats">
+    <div class="stat"><small>Overall</small><strong id="overall">—</strong></div>
+    <div class="stat"><small>Power tier</small><strong id="tier">—</strong></div>
+    <div class="stat"><small>Best slot</small><strong id="bestSlot">—</strong></div>
+  </div>
+  <div class="complete" id="complete">
+    <div class="complete-hero"><div class="complete-avatar" id="completeAvatar"></div>
+      <div><h2 id="completeName">Build complete</h2>
+        <div class="bigscore" id="finalScore">—</div>
+        <div class="hero-meta" id="finalTier">—</div></div></div>
+    <div class="complete-actions">
+      <button type="button" class="spin" id="replayTournament">Enter the tournament</button>
+      <button type="button" class="arena-engage" id="arenaFromComplete">Fight in the arena</button>
+    </div>
+  </div>
+  <button type="button" class="reset" id="resetBtn">Reset build</button>
+  <details class="instructions"><summary>How to play</summary>
+    <p>Pick a universe, then spin. Your first spin locks that universe for the build.</p>
+    <p>Each hero goes into one open slot, for good, and is used once. Ratings stay hidden until you place them. Then you see the score and the best slot you had open.</p>
+    <p>Weakness is a vulnerability rating, so a low number is good. You get one character respin, plus one universe respin when you play All characters.</p>
+  </details>
+</section>
+</main>
 </div>
 
 
@@ -1709,7 +1142,22 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
       <button type="button" class="changelog-close" id="changelogClose" aria-label="Close changelog">×</button>
     </div>
 
-    <div class="changelog-entry current"><div class="changelog-entry-head">
+    <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.0.0</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
+<div class="changelog-subtitle">The main game, rebuilt for every universe</div>
+<ul>
+<li><b>Moving worlds:</b> all 8 universes have their own live background, and it reacts when you spin and place. Marvel opens a ring of sparks over a red city, DC gets rain and searchlights, Anime a sunset with petals, Gaming a pixel side-scroller, Comics a rolling halftone page, Cartoons a bright cartoon sky, Fantasy an aurora over a castle, and All characters mixes every colour.</li>
+<li><b>New look:</b> each universe has its own colours, lettering and panel shape, and the mode buttons are grouped into Solo, Online and 2v2 so the game is right there. Dots no longer cover characters' faces.</li>
+<li><b>Real reel:</b> spins roll through portraits, slow down and land. Picking one universe skips the pointless universe spin.</li>
+<li><b>Sounds:</b> every universe has its own reveal sound, plus sounds for placements, fights and results. There is a Sound button at the top.</li>
+<li><b>Tournament:</b> fighters stay on screen and clash, scores count up, and the matchup hint no longer gives away the exact result. You can enter a new tournament with the same build.</li>
+<li><b>Doomsday:</b> it now has its own Limited time section above the universes, and it is the first mode when you pick Marvel. The other universes no longer show it.</li>
+<li><b>Balance:</b> a full pass over the roster. Characters rated too low went up, such as Batman, Saitama, Luffy, Naruto, Aquaman, Loki, Aang, Korra, the Turtles, the Powerpuff Girls, Gandalf and Gimli.</li>
+<li><b>Fixed:</b> New build keeps the universe you were playing, and a finger scroll that starts on a universe button no longer selects it.</li>
+<li><b>New version numbers:</b> the first number is for huge updates, the second for new additions, and the last for small updates and bug fixes.</li>
+</ul>
+</div>
+<div class="changelog-entry"><div class="changelog-entry-head">
         <div class="changelog-version">V11.13.0</div>
         <div class="changelog-date">Online overhaul</div>
       </div>
@@ -2079,95 +1527,40 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
     </div>
 
       <div class="changelog-footer">
-      Major modes use x.0.0, feature drops use x.y.0, and small fixes use x.y.z so the release history stays clear.
+      The first number is for huge updates, the second for new additions, and the last for small updates and bug fixes.
     </div>
   </div>
 </div>
-</div>
 
-<div class="game">
-<section class="card left">
-  <div class="section-title">Random Hero Generator</div>
-  <div class="reveal" id="reveal">
-    <div class="slot-reels">
-      <div class="reel-block">
-        <div class="reel-title">UNIVERSE</div>
-        <div class="reel-window"><div class="reel-side" id="universePrev">—</div><div class="reel-center" id="universeCurrent">READY</div><div class="reel-side" id="universeNext">—</div></div>
-      </div>
-      <div class="reel-arrow">▼</div>
-      <div class="reel-block">
-        <div class="reel-title">HERO</div>
-        <div class="reel-window"><div class="reel-side" id="characterPrev">—</div><div class="reel-center" id="characterCurrent">READY</div><div class="reel-side" id="characterNext">—</div></div>
-      </div>
-    </div>
-    <div class="avatar" id="avatar"><div class="hero-img-placeholder">?</div></div>
-    <div class="hero-name" id="heroName">Ready to Spin</div>
-    <div class="hero-meta" id="heroMeta">Your first hero is waiting...</div>
-  </div>
-  <div class="respin-grid">
-    <button type="button" class="spin" id="spinBtn" style="margin-top:0">SPIN FOR A HERO</button>
-    <button type="button" class="respin-btn" id="universeRespinBtn">UNIVERSE RESPIN <small>1 REMAINING</small></button>
-    <button type="button" class="respin-btn" id="characterRespinBtn">CHARACTER RESPIN <small>1 REMAINING</small></button>
-  </div>
-  <div class="message" id="message">You do not choose the hero. You only choose where they go.</div>
-  <div class="instructions"><b>How to play:</b> Choose your universe filter before your first spin; once you spin, that choice is locked for the build. Spin to reveal a random hero, then choose exactly ONE open category. You have one Universe Respin and one Character Respin. Ratings stay hidden until after placement. After each placement, the game reveals the best available category you could have chosen. Weakness is vulnerability: lower is better. A hero can only be used once.</div>
-</section>
-
-<section class="card board">
-  <div class="board-head">
-    <div>
-      <div class="section-title" style="margin:0">Your Superhero Build</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">Click any open slot to place the revealed hero.</div>
-    </div>
-    <div class="progress" id="progress">0 / 13</div>
-  </div>
-  <div class="slots" id="slots"></div>
-  <div class="stats">
-    <div class="stat"><small>Overall</small><strong id="overall">—</strong></div>
-    <div class="stat"><small>Power Tier</small><strong id="tier">—</strong></div>
-    <div class="stat"><small>Heroes Used</small><strong id="used">0</strong></div>
-  </div>
-  <div class="complete" id="complete">
-    <h2>BUILD COMPLETE</h2>
-    <div class="bigscore" id="finalScore">—</div>
-    <div class="hero-meta" id="finalTier">—</div>
-    <button type="button" class="arena-engage" id="arenaFromComplete" style="margin-top:12px">FIGHT IN THE ARENA</button>
-  </div>
-  <button type="button" class="reset" id="resetBtn">RESET BUILD</button>
-</section>
-</div>
-</div>
-
-<div class="tournament-overlay" id="tournamentOverlay">
-  <div class="tournament-modal">
+<div class="tournament-overlay" id="tournamentOverlay" data-uni="all">
+  <div class="tournament-modal" role="dialog" aria-modal="true" aria-labelledby="tournamentTitle">
     <div class="tournament-header">
-      <div class="section-title" id="tournamentStage">YOUR TOURNAMENT</div>
+      <div class="t-stage" id="tournamentStage">YOUR TOURNAMENT</div>
+      <div class="t-pips" id="roundPips" aria-hidden="true"></div>
       <h2 id="tournamentTitle">Round 1</h2>
       <div class="tournament-summary" id="tournamentSummary"></div>
     </div>
 
+    <div class="battle-versus" id="battleVersus">
+      <div class="fighter" id="fighterUs">
+        <div class="fighter-avatar" id="customFighterAvatar">★</div>
+        <strong id="customFighterName">YOUR BUILD</strong>
+        <span id="customBuildLabel" class="fighter-sub">13 HEROES • CUSTOM BUILD</span>
+      </div>
+      <div class="versus">VS</div>
+      <div class="fighter them" id="fighterThem">
+        <div class="fighter-avatar opponent" id="opponentAvatar">?</div>
+        <strong id="opponentName">Opponent</strong>
+        <span id="opponentBuildLabel" class="fighter-sub">MATCHED OPPONENT</span>
+      </div>
+    </div>
+
     <div id="battleIntro" class="battle-panel">
-      <div class="battle-versus">
-        <div class="fighter">
-          <div class="fighter-avatar" id="customFighterAvatar">★</div>
-          <strong id="customFighterName">YOUR BUILD</strong>
-          <span id="customBuildLabel" class="fighter-sub">13 HEROES • CUSTOM BUILD</span>
-        </div>
-        <div class="versus">VS</div>
-        <div class="fighter">
-          <div class="fighter-avatar opponent" id="opponentAvatar">?</div>
-          <strong id="opponentName">Opponent</strong>
-          <span id="opponentBuildLabel" class="fighter-sub">MATCHED OPPONENT</span>
-        </div>
-      </div>
-      <div class="scenario-box">
-        <div class="section-title">BATTLE CONDITION</div>
-        <h3 id="scenarioName">—</h3>
-        <p id="scenarioDesc">—</p>
-        <div class="scenario-tags" id="scenarioTags"></div>
-      </div>
+      <h3 id="scenarioName" hidden>—</h3>
+      <p id="scenarioDesc" hidden>—</p>
+      <div class="scenario-tags" id="scenarioTags"></div>
       <div class="battle-meter-row">
-        <span>Expected matchup</span><strong id="matchupPreview">EVEN</strong>
+        <span>Going in</span><strong id="matchupPreview">EVEN</strong>
       </div>
       <button type="button" class="battle-btn" id="startRoundBtn">FIGHT ROUND 1</button>
     </div>
@@ -2175,28 +1568,23 @@ body.v62-fantasy .logo, body.v62-fantasy .logo span{
     <div id="battleResult" class="battle-panel" style="display:none">
       <div class="result-banner" id="resultBanner">YOU WIN</div>
       <div class="score-comparison">
-        <div><span>YOUR SCORE</span><strong id="ourBattleScore">—</strong><small id="ourBattleDelta">—</small></div>
-        <div><span>OPPONENT</span><strong id="theirBattleScore">—</strong><small id="theirBattleDelta">—</small></div>
+        <div><span>Your build</span><strong id="ourBattleScore">—</strong><div class="bar"><i id="ourBar"></i></div><small id="ourBattleDelta">—</small></div>
+        <div class="them"><span id="theirScoreName">Opponent</span><strong id="theirBattleScore">—</strong><div class="bar"><i id="theirBar"></i></div><small id="theirBattleDelta">—</small></div>
       </div>
-      <div class="battle-bars">
-        <div><span>Your performance</span><div class="bar"><i id="ourBar"></i></div></div>
-        <div><span>Opponent performance</span><div class="bar"><i id="theirBar"></i></div></div>
-      </div>
+      <div class="round-highlights" id="roundHighlights"></div>
       <div class="battle-story" id="battleStory"></div>
       <div class="why-result" id="whyResult"></div>
-      <div class="round-highlights" id="roundHighlights"></div>
       <button type="button" class="battle-btn" id="nextRoundBtn">NEXT ROUND</button>
     </div>
 
     <div id="tournamentFinal" class="battle-panel" style="display:none">
-      <div class="result-banner" id="finalBanner">TOURNAMENT COMPLETE</div>
       <div class="final-score" id="tournamentScore">—</div>
       <div class="final-tier" id="tournamentTier">—</div>
       <p class="tournament-summary" id="finalSummary"></p>
       <div class="rounds" id="tournamentRounds"></div>
       <div class="tournament-actions">
-        <button type="button" class="close-tournament" id="closeTournament">VIEW BUILD</button>
-        <button type="button" class="new-build" id="newBuildFromTournament">NEW BUILD</button>
+        <button type="button" class="close-tournament" id="closeTournament">View build</button>
+        <button type="button" class="new-build" id="newBuildFromTournament">New build</button>
       </div>
     </div>
   </div>
@@ -3031,6 +2419,81 @@ const v1113Balance={
 "Din Djarin":{"Durability":88}
 };
 for(const h of heroes){ if(v1113Balance[h.name]) Object.assign(h.s,v1113Balance[h.name]); }
+
+/* V12.0.0: full-roster pass for the main builder, applied last. Two kinds of fixes, always from the source material:
+   ratings far below what the character does (Batman's gadgets, Aang's Avatar State, Loki's Asgardian body), and
+   trained humans whose Weakness said they fall over at a touch. */
+const v12Balance={
+"Rocket Raccoon":{"Durability":50,"Hax":54,"Weakness":70},
+"Hawkeye":{"Hax":48,"Weakness":74},
+"Black Widow":{"Hax":50,"Weakness":72},
+"The Punisher":{"Hax":46,"Weakness":72},
+"Star-Lord":{"Weakness":66},
+"Captain America":{"Powers":62},
+"Loki":{"Strength":78,"Durability":84,"Stamina":84},
+"Sersi":{"Strength":78,"Durability":86,"Stamina":92},
+"Makkari":{"Strength":78,"Durability":88},
+"Doctor Strange":{"Durability":62,"Stamina":74},
+"Magneto":{"Durability":84,"Stamina":80},
+"Batman":{"Durability":70,"Stamina":92,"Powers":42,"Hax":60,"Weakness":66},
+"Nightwing":{"Durability":70,"Hax":44,"Weakness":70},
+"Robin (Damian Wayne)":{"Hax":46,"Weakness":72},
+"Red Hood (Jason Todd)":{"Weakness":68},
+"Green Arrow":{"Strength":56,"Durability":60,"Powers":44,"Hax":48,"Weakness":74},
+"Red Arrow":{"Powers":43,"Hax":44,"Weakness":74},
+"Catwoman":{"Weakness":72},
+"Mister Terrific":{"Durability":68,"Powers":78,"Hax":72,"Weakness":68},
+"Steel":{"Weakness":62},
+"Aquaman":{"Strength":94,"Durability":93,"Leadership":95,"Powers":88,"Magic":45,"Hax":60},
+"Katana":{"Powers":68,"Magic":62,"Hax":68},
+"John Constantine":{"Powers":84,"Weakness":70},
+"Zatanna":{"Strength":34,"Durability":56},
+"Raven":{"Durability":72},
+"Doctor Fate":{"Strength":70,"Durability":92,"Stamina":90},
+"Superman":{"Intelligence":92,"Battle IQ":92},
+"Saitama":{"Build":72,"Combat":96,"Battle IQ":78,"Intelligence":55,"Leadership":44,"Hax":86,"Weakness":8},
+"Naruto":{"Strength":90,"Speed":95,"Durability":92,"Powers":98,"Magic":20,"Hax":84},
+"Luffy":{"Strength":95,"Durability":95,"Powers":97,"Hax":84},
+"Yuji Itadori":{"Durability":89,"Powers":91,"Hax":72},
+"Deku":{"Strength":90},
+"Krillin":{"Build":52},
+"Doom Slayer":{"Strength":95,"Durability":96,"Weakness":28},
+"Solid Snake":{"Powers":50,"Hax":56,"Weakness":68},
+"Aloy":{"Weakness":70},
+"Lara Croft":{"Stamina":88,"Hax":44},
+"Link":{"Strength":78},
+"M.M.":{"Strength":60,"Durability":58,"Combat":82,"Powers":40,"Hax":24,"Weakness":74},
+"Kick-Ass":{"Strength":48,"Speed":56,"Battle IQ":68,"Hax":26,"Weakness":80},
+"Rorschach":{"Strength":54,"Durability":60,"Weakness":74},
+"Leonardo":{"Strength":74,"Durability":76,"Powers":62},
+"Donatello":{"Strength":70,"Durability":74,"Powers":64,"Hax":44},
+"Michelangelo":{"Strength":72,"Durability":74,"Powers":62},
+"Raphael":{"Strength":81,"Durability":80,"Powers":62},
+"Hancock":{"Strength":95,"Durability":96,"Speed":91},
+"Atom Eve":{"Durability":82},
+"Kim Possible":{"Powers":46,"Hax":52,"Weakness":68},
+"Captain Planet":{"Combat":78,"Battle IQ":74,"Intelligence":76},
+"Danny Phantom":{"Hax":90},
+"Aang":{"Strength":66,"Durability":76,"Powers":100},
+"Korra":{"Strength":76,"Durability":78},
+"Samurai Jack":{"Strength":84,"Powers":66,"Magic":46,"Hax":62},
+"Ben 10":{"Strength":90,"Durability":90},
+"Buttercup":{"Strength":95,"Speed":91,"Durability":92},
+"Bubbles":{"Strength":91,"Speed":90,"Durability":90,"Stamina":86},
+"Blossom":{"Strength":91,"Speed":91,"Durability":90,"Stamina":88,"Hax":66},
+"Dash Parr":{"Durability":60},
+"Gimli":{"Combat":92,"Leadership":70,"Powers":38,"Hax":26},
+"Frodo":{"Stamina":82,"Hax":70},
+"Han Solo":{"Hax":42,"Weakness":72},
+"Legolas":{"Strength":70,"Durability":72,"Powers":60},
+"Aragorn":{"Powers":60,"Weakness":58},
+"Leia Organa":{"Weakness":64},
+"Luke Skywalker":{"Strength":62,"Durability":70},
+"Yoda":{"Strength":62,"Stamina":78},
+"Albus Dumbledore":{"Durability":62,"Stamina":74},
+"Gandalf":{"Strength":66,"Speed":62,"Durability":84,"Stamina":90}
+};
+for(const h of heroes){ if(v12Balance[h.name]) Object.assign(h.s,v12Balance[h.name]); }
 
 const superheroExactImages={
   "The Flash":"265-flash-ii.jpg","Black Panther":"106-black-panther.jpg","Doctor Strange":"226-doctor-strange.jpg",
@@ -3884,34 +3347,48 @@ function availableHeroes(){
   );
 }
 
-function render(){
-  const count=categories.filter(c=>board[c]).length;
-  $("progress").textContent=`${count} / ${categories.length}`;
-  $("used").textContent=usedHeroes.size;
-  $("slots").innerHTML=categories.map(c=>{
-    const h=board[c];
-    const clickable=!h&&current;
-    return `<div class="slot ${h?"filled":"open"} ${clickable?"clickable":""}" data-cat="${c}" ${clickable?'role="button" tabindex="0"':""}>
-      <div class="slot-label">${c}</div>
-      ${h
-        ?`<div class="slot-hero-row"><div class="slot-avatar">${portraitImgHtml(h)}</div><div class="slot-hero-name">${h.name}</div></div>
-          <div class="slot-score">${h.s[c]}/100 • ${c==="Weakness"?"VULNERABILITY":heroCategory(h)} • ${heroSourceLabel(h)}</div>
-          <div class="fit-badge ${fitLabel(h.s[c],c).cls}">${fitLabel(h.s[c],c).label}</div>
-          ${heroDetails[h.name]?`<div class="hero-team"><b>Team:</b> ${heroDetails[h.name].team}</div><div class="hero-description">${heroDetails[h.name].desc}</div>`:""}
-          <div class="fit-reason">${fitReason(c,h,h.s[c])}</div>
-          ${placementInsights[c]?`<div class="fit-reason" style="margin-top:8px;border-left-color:${placementInsights[c].chosenScore===placementInsights[c].bestScore?'var(--accent2)':'var(--gold)'}"><b>${placementInsights[c].chosenScore===placementInsights[c].bestScore?'BEST AVAILABLE PICK':'MISSED OPPORTUNITY'}</b><br>${placementInsights[c].chosenScore===placementInsights[c].bestScore?(placementInsights[c].tiedWith&&placementInsights[c].tiedWith.length?`You chose ${c} at ${placementInsights[c].chosenScore}/100, tied with ${placementInsights[c].tiedWith.join(", ")} at ${placementInsights[c].bestScore}/100 for the strongest open option.`:`You chose ${c} at ${placementInsights[c].chosenScore}/100, the strongest open option.`):`You chose ${c} (${placementInsights[c].chosenScore}/100). The strongest open option was ${placementInsights[c].bestCat} at ${placementInsights[c].bestScore}/100.`}</div>`:""}`
-        :current?`<div class="empty">CLICK TO PLACE ${current.name.toUpperCase()}</div>`:`<div class="empty">Waiting for a hero...</div>`}
-    </div>`;
-  }).join("");
-  document.querySelectorAll(".slot.clickable").forEach(slot=>{
+const SLOT_HINT={Build:"Size and physique",Strength:"Raw power",Speed:"Movement and reactions",Durability:"Taking hits",Combat:"Fighting skill","Battle IQ":"Tactics mid-fight",Intelligence:"Planning and science",Leadership:"Command and morale",Stamina:"Keeping it up",Powers:"Power set",Magic:"Magical ability",Hax:"Rule-breaking abilities",Weakness:"Lower is better here"};
+const mainFx=(fn,...a)=>{const m=window.BAS_MAIN;if(m&&m[fn])m[fn](...a);};
+let selectedSlot=null,justPlaced=null,finishTimer=0;
 
-    bindTap(slot,()=>place(slot.dataset.cat));
-    slot.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")place(slot.dataset.cat)};
+function tierName(avg){return avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";}
+function render(){
+  const filled=categories.filter(c=>board[c]);
+  $("progress").textContent=`${filled.length} / ${categories.length}`;
+  $("buildPips").innerHTML=categories.map(c=>`<i class="${board[c]?fitLabel(board[c].s[c],c).cls:""}"></i>`).join("");
+  $("slots").innerHTML=categories.map(c=>{
+    const h=board[c],clickable=!h&&current;
+    if(h){
+      const fit=fitLabel(h.s[c],c);
+      return `<div class="slot filled ${selectedSlot===c?"sel":""} ${justPlaced===c?"just":""}" data-cat="${c}" role="button" tabindex="0" aria-label="${c}: ${escapeHtml(h.name)}, ${h.s[c]}, ${fit.label.toLowerCase()}">
+        <div class="slot-avatar">${portraitImgHtml(h)}</div>
+        <div><div class="slot-label">${c}</div><div class="slot-hero-name">${escapeHtml(h.name)}</div><div class="fit-badge ${fit.cls}">${fit.label[0]+fit.label.slice(1).toLowerCase()}</div></div>
+        <div class="slot-score ${fit.cls}">${h.s[c]}</div></div>`;
+    }
+    return `<div class="slot open ${clickable?"clickable":""}" data-cat="${c}" ${clickable?`role="button" tabindex="0" aria-label="Place ${escapeHtml(current.name)} in ${c}"`:""}>
+      <div><div class="slot-label">${c}</div><div class="slot-hint">${SLOT_HINT[c]}</div></div></div>`;
+  }).join("");
+  document.querySelectorAll("#slots .slot.clickable,#slots .slot.filled").forEach(slot=>{
+    const go=()=>{const c=slot.dataset.cat;if(board[c]){selectedSlot=selectedSlot===c?null:c;justPlaced=null;render();}else place(c);};
+    bindTap(slot,go);
+    slot.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const c=slot.dataset.cat;go();const n=document.querySelector(`#slots .slot[data-cat="${c}"]`);if(n)n.focus();}};
   });
-  const vals=categories.filter(c=>board[c]).map(c=>buildSlotValue(c));
-  const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+  renderSlotDetail();
+  const avg=filled.length?Math.round(filled.reduce((a,c)=>a+buildSlotValue(c),0)/filled.length):null;
   $("overall").textContent=avg===null?"—":avg;
-  $("tier").textContent=avg===null?"—":avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";
+  $("tier").textContent=avg===null?"—":tierName(avg);
+  const top=filled.slice().sort((a,b)=>buildSlotValue(b)-buildSlotValue(a))[0];
+  $("bestSlot").textContent=top||"—";
+}
+function renderSlotDetail(){
+  const box=$("slotDetail"),c=selectedSlot,h=c&&board[c];
+  box.hidden=!h;
+  if(!h){box.innerHTML="";return;}
+  const info=heroDetails[h.name],ins=placementInsights[c];
+  const best=ins?(ins.chosenScore===ins.bestScore?"This was the best slot you had open.":`The best slot you had open was ${ins.bestCat} at ${ins.bestScore}.`):"";
+  box.innerHTML=`<b>${escapeHtml(h.name)}, ${c} ${h.s[c]}/100${c==="Weakness"?" vulnerability":""}.</b> ${best}
+    <p>Judged on ${escapeHtml(fitReason(c,h,h.s[c]))}</p>
+    ${info?`<p>${escapeHtml(info.desc)} <span>${escapeHtml(info.team)}.</span></p>`:""}`;
 }
 
 function setReel(idPrev,idCurrent,idNext,items,index){
@@ -3928,104 +3405,135 @@ function universeChoices(pool){
 }
 function updateFilterButtons(){document.querySelectorAll(".mode").forEach(b=>b.disabled=filterLocked);}
 function updateRespinButtons(){
-  const u=$("universeRespinBtn"),c=$("characterRespinBtn");
-  if(u){u.disabled=spinning||!current||universeRespinsLeft<=0||activeFilter!=="All";u.innerHTML=`UNIVERSE RESPIN <small>${activeFilter!=="All"?"LOCKED TO "+activeFilter.toUpperCase():universeRespinsLeft+" REMAINING"}</small>`;}
-  if(c){c.disabled=spinning||!current||characterRespinsLeft<=0;c.innerHTML=`CHARACTER RESPIN <small>${characterRespinsLeft} REMAINING • SAME UNIVERSE</small>`;}
+  const u=$("universeRespinBtn"),c=$("characterRespinBtn"),all=activeFilter==="All";
+  u.hidden=!all;c.classList.toggle("wide",!all);
+  u.disabled=spinning||!current||universeRespinsLeft<=0||!all;
+  u.innerHTML=`Universe respin <small>${universeRespinsLeft?"1 left, new universe":"Used"}</small>`;
+  c.disabled=spinning||!current||characterRespinsLeft<=0;
+  c.innerHTML=`Character respin <small>${characterRespinsLeft?(all?"1 left, same universe":"1 left"):"Used"}</small>`;
 }
 function lockFilter(){if(filterLocked)return;filterLocked=true;updateFilterButtons();}
-function animateHeroSpin(finalHero,pool,animateUniverse=true){
-  const spinId=++spinRunId;
-  spinning=true;$("spinBtn").disabled=true;updateRespinButtons();$("reveal").classList.add("spinning");
-  const lockedUniverse=heroCategory(finalHero);const universes=universeChoices(pool);const list=universes.length?universes:[lockedUniverse];
-  const finalUniverseIndex=Math.max(0,list.indexOf(lockedUniverse));let ui=(finalUniverseIndex+Math.max(6,list.length*2))%list.length;let ticks=0;
-  const finishCharacter=()=>{
-    const cp=pool.filter(h=>heroCategory(h)===lockedUniverse),names=cp.map(h=>h.name);if(!names.length){spinning=false;$("reveal").classList.remove("spinning");$("spinBtn").disabled=false;updateRespinButtons();return;}
-    const finalIndex=Math.max(0,names.indexOf(finalHero.name));let ci=(finalIndex+Math.max(10,names.length*2))%names.length;let ct=0;
-    setAvatar(cp[ci]);const timer=setInterval(()=>{if(spinId!==spinRunId){clearInterval(timer);return;}ci=(ci+1)%names.length;setReel("characterPrev","characterCurrent","characterNext",names,ci);const ph=cp[ci];setAvatar(ph);$("heroName").textContent=ph.name;$("heroMeta").textContent=`${lockedUniverse} • ${heroSourceLabel(ph)}`;ct++;
-      if(ct>=Math.max(16,Math.min(22,names.length+6))){clearInterval(timer);setReel("characterPrev","characterCurrent","characterNext",names,finalIndex);current=finalHero;currentUniverse=lockedUniverse;setAvatar(finalHero);$("heroName").textContent=finalHero.name;$("heroMeta").textContent=`${lockedUniverse} • ${heroSourceLabel(finalHero)}`;spinning=false;$("reveal").classList.remove("spinning");$("spinBtn").disabled=true;updateRespinButtons();$("message").textContent=`${finalHero.name} revealed! Choose an open category to place them.`;render();try{refreshDynamicImages()}catch(err){}}
-    },72);
+// While playing All characters the reel card takes the colours of the universe it lands on.
+function tintReel(u){$("reveal").setAttribute("data-uni",String(u||activeFilter).toLowerCase());}
+
+// One eased run: calls step(i) each time a new item reaches the window, then done().
+function easedRun(spinId,count,ms,move,step,done){
+  let seen=-1,over=false;const t0=performance.now();
+  const finish=()=>{if(over)return;over=true;clearTimeout(guard);if(spinId===spinRunId)done();};
+  const guard=setTimeout(finish,ms+900); // a hidden tab stops animation frames, the timer still lands the reel
+  const frame=now=>{
+    if(over||spinId!==spinRunId)return;
+    const p=Math.min(1,Math.max(0,(now-t0)/ms)),e=1-Math.pow(1-p,3.2),at=e*count;
+    move(at);
+    const i=Math.min(count,Math.round(at));
+    if(i!==seen){seen=i;step(i);}
+    if(p<1)requestAnimationFrame(frame);else finish();
   };
-  const begin=()=>{$("universeCurrent").textContent=lockedUniverse.toUpperCase();$("message").textContent=`UNIVERSE LOCKED: ${lockedUniverse}. Now choosing your hero...`;finishCharacter();};
-  if(!animateUniverse){begin();return;}
-  $("message").textContent="Choosing a universe...";setReel("universePrev","universeCurrent","universeNext",list,ui);
-  const ut=setInterval(()=>{if(spinId!==spinRunId){clearInterval(ut);return;}ui=(ui+1)%list.length;setReel("universePrev","universeCurrent","universeNext",list,ui);ticks++;if(ticks>=16){clearInterval(ut);begin();}},55);
+  requestAnimationFrame(frame);
+}
+function animateHeroSpin(finalHero,pool,animateUniverse=true){
+  const spinId=++spinRunId,calm=!!(window.BAS_MAIN&&BAS_MAIN.calm);
+  spinning=true;$("spinBtn").disabled=true;updateRespinButtons();
+  const reveal=$("reveal"),strip=$("reelStrip");
+  reveal.classList.remove("landed");mainFx("spin",true);
+  const home=heroCategory(finalHero);
+  const land=()=>{
+    current=finalHero;currentUniverse=home;spinning=false;
+    setAvatar(finalHero);reveal.classList.remove("spinning");strip.innerHTML="";
+    void reveal.offsetWidth;reveal.classList.add("landed");
+    $("heroName").textContent=finalHero.name;{const from=heroSourceLabel(finalHero);$("heroMeta").textContent=activeFilter!=="All"||from===home?from:`${home}, ${from}`;}
+    $("message").textContent=`${finalHero.name} is yours. Pick an open slot.`;
+    mainFx("spin",false);mainFx("pulse",1);mainFx("sfx","reveal",home);
+    updateRespinButtons();render();
+    try{refreshDynamicImages()}catch(err){}
+  };
+  const spinHero=()=>{
+    tintReel(home);
+    const others=shuffleArray(pool.filter(h=>heroCategory(h)===home&&h.name!==finalHero.name)).slice(0,calm?2:17);
+    const line=[...others,finalHero];
+    strip.innerHTML=line.map(h=>`<div>${portraitImgHtml(h)}</div>`).join("");
+    strip.style.transform="translate3d(0,0,0)";reveal.classList.add("spinning");
+    $("message").textContent=animateUniverse&&activeFilter==="All"?`${home} it is. Who are you getting?`:"Who are you getting?";
+    const n=line.length-1;
+    easedRun(spinId,n,calm?250:600+n*92,at=>{strip.style.transform=`translate3d(0,${-at*100}%,0)`;},
+      i=>{$("heroName").textContent=line[i].name;$("heroMeta").textContent=heroSourceLabel(line[i]);if(i&&i<n)mainFx("sfx","tick");},land);
+  };
+  const list=universeChoices(pool);
+  if(!animateUniverse||list.length<2){
+    $("universeCurrent").textContent=home;$("universePrev").textContent=$("universeNext").textContent="";
+    spinHero();return;
+  }
+  $("message").textContent="Choosing a universe...";$("heroName").textContent="...";$("heroMeta").textContent="";
+  const fin=Math.max(0,list.indexOf(home)),turns=calm?1:list.length*2,start=((fin-turns)%list.length+list.length)%list.length;
+  easedRun(spinId,turns,calm?150:950,()=>{},i=>{setReel("universePrev","universeCurrent","universeNext",list,start+i);tintReel(list[(start+i)%list.length]);if(i)mainFx("sfx","tick");},spinHero);
 }
 function spin(){
   if(spinning||current||categories.every(c=>board[c]))return;lockFilter();const pool=availableHeroes();
-  if(!pool.length){$("message").textContent="No characters remain in this category. Reset the build to choose a different universe filter.";return;}
-  const hero=chooseRandomHero(pool);if(!hero){$("message").textContent="No unused characters remain. Reset the build to start a fresh roster cycle.";return;}animateHeroSpin(hero,pool,true);
+  if(!pool.length){$("message").textContent="No characters are left in this universe. Reset the build to pick another.";return;}
+  const hero=chooseRandomHero(pool);if(!hero){$("message").textContent="No unused characters are left. Reset the build to start fresh.";return;}animateHeroSpin(hero,pool,true);
 }
 function characterRespin(){
   if(spinning||!current||characterRespinsLeft<=0)return;const old=current;const pool=availableHeroes().filter(h=>heroCategory(h)===currentUniverse&&h.name!==old.name);
-  if(!pool.length){$("message").textContent=`No unused ${currentUniverse} characters remain for a Character Respin.`;return;}
-  characterRespinsLeft--;blockedHeroes.add(old.name);rememberHero(old.name);current=null;setAvatar(null);$("heroName").textContent="CHARACTER RESPIN...";$("heroMeta").textContent=`Staying in ${currentUniverse}`;$("universeCurrent").textContent=currentUniverse.toUpperCase();updateRespinButtons();render();
-  animateHeroSpin(chooseRandomHero(pool),pool,false);
+  if(!pool.length){$("message").textContent=`No unused ${currentUniverse} characters are left to respin.`;return;}
+  characterRespinsLeft--;blockedHeroes.add(old.name);rememberHero(old.name);current=null;mainFx("sfx","skip");
+  render();animateHeroSpin(chooseRandomHero(pool),pool,false);
 }
 function universeRespin(){
   if(spinning||!current||universeRespinsLeft<=0||activeFilter!=="All")return;const old=current;const pool=availableHeroes().filter(h=>heroCategory(h)!==currentUniverse&&h.name!==old.name);
-  if(!pool.length){$("message").textContent="No unused characters remain outside the current universe for a Universe Respin.";return;}
-  universeRespinsLeft--;blockedHeroes.add(old.name);rememberHero(old.name);current=null;setAvatar(null);$("heroName").textContent="UNIVERSE RESPIN...";$("heroMeta").textContent="Rolling a different universe...";updateRespinButtons();render();
-  animateHeroSpin(chooseRandomHero(pool),pool,true);
+  if(!pool.length){$("message").textContent="No unused characters are left outside this universe.";return;}
+  universeRespinsLeft--;blockedHeroes.add(old.name);rememberHero(old.name);current=null;mainFx("sfx","skip");
+  render();animateHeroSpin(chooseRandomHero(pool),pool,true);
 }
 function place(cat){
   if(!current||board[cat])return;
   const placed=current;
-  const openBefore=categories.filter(c=>!board[c]);
-  const ranked=openBefore.map(c=>({cat:c,score:Math.round(scoreValue(placed,c))})).sort((a,b)=>b.score-a.score);
+  const ranked=categories.filter(c=>!board[c]).map(c=>({cat:c,score:Math.round(scoreValue(placed,c))})).sort((a,b)=>b.score-a.score);
   const best=ranked[0]||{cat,score:Math.round(scoreValue(placed,cat))};
   const bestCats=ranked.filter(x=>x.score===best.score).map(x=>x.cat);
   const chosenScore=Math.round(scoreValue(placed,cat));
-  const tiedWith=bestCats.filter(x=>x!==cat);
+  placementInsights[cat]={bestCat:best.cat,bestCats,bestScore:best.score,chosenScore,tiedWith:bestCats.filter(x=>x!==cat)};
 
-  placementInsights[cat]={
-    bestCat:best.cat,
-    bestCats,
-    bestScore:best.score,
-    chosenScore,
-    tiedWith
-  };
-
-  board[cat]=placed;
-  usedHeroes.add(placed.name);
-  rememberHero(placed.name);
-  current=null;
-  setAvatar(null);
-  $("heroName").textContent="Locked In!";
-  $("heroMeta").textContent=`${placed.name} → ${cat}`;
-
-  if(chosenScore===best.score){
-    if(tiedWith.length){
-      $("message").textContent=`Great pick — ${cat} at ${chosenScore}/100, tied with ${tiedWith.join(", ")} at ${chosenScore}/100 for the best available option.`;
-    }else{
-      $("message").textContent=`Great pick — ${cat} at ${chosenScore}/100, the strongest available option.`;
-    }
-  }else{
-    $("message").textContent=`${placed.name} is locked into ${cat} at ${chosenScore}/100. The best available option was ${best.cat} at ${best.score}/100.`;
-  }
+  board[cat]=placed;usedHeroes.add(placed.name);rememberHero(placed.name);
+  current=null;selectedSlot=cat;justPlaced=cat;
+  $("reveal").classList.remove("landed");
+  $("heroMeta").textContent=`Locked into ${cat}`;
+  $("message").textContent=chosenScore===best.score
+    ?`Great pick. ${cat} at ${chosenScore} was the best slot you had open for ${placed.name}.`
+    :`${placed.name} goes into ${cat} at ${chosenScore}. ${best.cat} would have been ${best.score}.`;
+  const fit=fitLabel(placed.s[cat],cat).cls;
+  mainFx("pulse",fit==="fit-great"?.8:.3);
+  mainFx("sfx",fit==="fit-great"?"great":fit==="fit-poor"?"poor":"good");
 
   $("spinBtn").disabled=false;
   updateRespinButtons();
-  render();
+  render();justPlaced=null;
   if(categories.every(c=>board[c]))finish();
 }
 function resetBoard(){
-  spinRunId++;board={};usedHeroes=new Set();blockedHeroes=new Set();current=null;spinning=false;filterLocked=false;universeRespinsLeft=1;characterRespinsLeft=1;currentUniverse=null;placementInsights={};tournamentState=null;activeFilter="All";
-  document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.filter==="All"));updateFilterButtons();$("spinBtn").disabled=false;
-  $("universePrev").textContent="—";$("universeCurrent").textContent="READY";$("universeNext").textContent="—";$("characterPrev").textContent="—";$("characterCurrent").textContent="READY";$("characterNext").textContent="—";
-  $("complete").classList.remove("show");$("tournamentOverlay").classList.remove("show");setAvatar(null);$("heroName").textContent="Ready to Spin";$("heroMeta").textContent="Your first hero is waiting...";$("message").textContent="Choose your universe filter, then spin. Your filter will lock after the first spin.";updateRespinButtons();render();
+  clearTimeout(finishTimer);
+  spinRunId++;board={};usedHeroes=new Set();blockedHeroes=new Set();current=null;spinning=false;filterLocked=false;universeRespinsLeft=1;characterRespinsLeft=1;currentUniverse=null;placementInsights={};tournamentState=null;selectedSlot=null;justPlaced=null;
+  updateFilterButtons();$("spinBtn").disabled=false;
+  $("universePrev").textContent="";$("universeCurrent").textContent="Any universe";$("universeNext").textContent="";
+  $("reveal").classList.remove("spinning","landed");$("reelStrip").innerHTML="";tintReel(activeFilter);mainFx("spin",false);
+  $("buildGame").classList.remove("finished");
+  $("complete").classList.remove("show");$("tournamentOverlay").classList.remove("show");setAvatar(null);
+  $("heroName").textContent="Ready to spin";$("heroMeta").textContent=activeFilter==="All"?"All characters":activeFilter;
+  $("message").textContent="You do not choose the hero. You only choose where they go.";
+  updateRespinButtons();render();
 }
-
 function finish(){
   $("spinBtn").disabled=true;updateRespinButtons();
-  const vals=categories.map(c=>buildSlotValue(c));const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
-  const tier=avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";
-  $("complete").classList.add("show");$("finalScore").textContent=avg;$("finalTier").textContent=`FINAL POWER TIER: ${tier}`;
-  $("message").textContent="Your hero is complete. The tournament is ready.";
+  const avg=Math.round(categories.reduce((a,c)=>a+buildSlotValue(c),0)/categories.length);
+  const me=customHeroProfile();
+  $("completeAvatar").innerHTML=customBattleAvatarHtml();$("completeName").textContent=me.name;
+  $("buildGame").classList.add("finished");
+  $("complete").classList.add("show");$("finalScore").textContent=avg;$("finalTier").textContent=`${tierName(avg)} build`;
+  $("message").textContent=`Your hero is complete: ${me.name}. The tournament is about to start.`;
+  mainFx("pulse",1);mainFx("sfx","done");
   if(window.arenaPending && typeof window.startArenaFight==="function"){
-    $("message").textContent="Your hero is complete. Opening the arena...";
-    setTimeout(()=>window.startArenaFight(),350);
+    finishTimer=setTimeout(()=>window.startArenaFight(),350);
   }else{
-    setTimeout(()=>runTournament(avg),450);
+    finishTimer=setTimeout(()=>runTournament(avg),1700);
   }
 }
 
@@ -4051,9 +3559,11 @@ function buildOverall(){
   const vals=categories.map(c=>buildSlotValue(c));
   return vals.reduce((a,b)=>a+safeStat(b,0),0)/vals.length;
 }
+// Opponents come from every universe. Smaller universes offer weaker stat spreads, so their opponents are matched a little lower.
+const HOME_EDGE={Comics:3.5,Cartoons:2,Fantasy:3};
 function randomOpponent(excluded,scenario){
   const pool=heroes.filter(h=>!excluded.has(h.name)&&!usedHeroes.has(h.name));if(!pool.length)return heroes.find(h=>!excluded.has(h.name))||heroes[0];
-  const targetOverall=buildOverall(),targetScenario=scenarioScore(scenario,board);
+  const targetOverall=buildOverall()-(HOME_EDGE[activeFilter]||0),targetScenario=scenarioScore(scenario,board);
   const ranked=pool.map(h=>{const overall=heroOverall(h),scenarioFit=scenarioScore(scenario,h);const overallDiff=Math.abs(overall-targetOverall),scenarioDiff=Math.abs(scenarioFit-targetScenario);return {hero:h,overall,scenarioFit,overallDiff,scenarioDiff,combined:overallDiff*.68+scenarioDiff*.32};}).sort((a,b)=>a.combined-b.combined);
   const roll=Math.random();
   if(roll<.68){const band=ranked.filter(x=>x.overallDiff<=8).slice(0,28);if(band.length)return band[Math.floor(Math.random()*band.length)].hero;}
@@ -4078,7 +3588,7 @@ function matchupText(diff){
   return "EVEN";
 }
 function weightedTopCats(source,weights){
-  return categories.map(c=>({c,v:safeStat(scoreValue(source,c),0)*safeStat(weights?.[c],0)}))
+  return categories.map(c=>({c,v:safeStat(source===board?buildSlotValue(c):scoreValue(source,c),0)*safeStat(weights?.[c],0)}))
     .filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3).map(x=>x.c);
 }
 function comparativeScenarioEdges(scenario,opponent){
@@ -4139,22 +3649,22 @@ function whyResult(r){
   if(r.result==="WIN"){
     const edge=ourEdge;
     return edge
-      ? `KEY EDGE: ${reasonName(edge.c)} gave your build the largest weighted advantage in ${r.scenario.name}. You were ${Math.round(edge.delta)} points higher in that category, with the scenario weighting applied.`
-      : `KEY EDGE: Your build won through its overall scenario profile in ${r.scenario.name}.`;
+      ? `Key edge: ${reasonName(edge.c)} gave your build the largest weighted advantage in ${r.scenario.name}. You were ${Math.round(edge.delta)} points higher in that category, with the scenario weighting applied.`
+      : `Key edge: your build won through its overall scenario profile in ${r.scenario.name}.`;
   }
   if(r.result==="LOSS"){
     const edge=theirEdge;
     return edge
-      ? `KEY EDGE FOR ${r.opponent.name.toUpperCase()}: ${reasonName(edge.c)} gave them the largest weighted advantage in ${r.scenario.name}. They were ${Math.round(-edge.delta)} points higher in that category, with the scenario weighting applied.`
-      : `KEY EDGE FOR ${r.opponent.name.toUpperCase()}: Their overall scenario profile was stronger in ${r.scenario.name}.`;
+      ? `Key edge for ${r.opponent.name}: ${reasonName(edge.c)} gave them the largest weighted advantage in ${r.scenario.name}. They were ${Math.round(-edge.delta)} points higher in that category, with the scenario weighting applied.`
+      : `Key edge for ${r.opponent.name}: Their overall scenario profile was stronger in ${r.scenario.name}.`;
   }
-  return `KEY FACTOR: The scenario produced no decisive comparative advantage. The final difference stayed inside the draw threshold after limited battle variance.`;
+  return `Key factor: the scenario produced no decisive comparative advantage. The final difference stayed inside the draw threshold after limited battle variance.`;
 }
 function roundHighlights(r){
   const cats=comparativeScenarioEdges(r.scenario,r.opponent)
     .sort((a,b)=>Math.abs(b.impact)-Math.abs(a.impact))
     .slice(0,3);
-  return cats.map(x=>`<div class="round-highlight"><b>${x.c}</b><span>${Math.round(x.ours)} vs ${Math.round(x.theirs)} • ${x.delta>=0?"+":""}${Math.round(x.delta)}</span></div>`).join("");
+  return cats.map(x=>`<div class="round-highlight"><b>${x.c}</b><span>${Math.round(x.ours)} to ${Math.round(x.theirs)}, ${x.delta>=0?"+":""}${Math.round(x.delta)}</span></div>`).join("");
 }
 // Custom hero portrait for "YOUR BUILD": a drawn hero bust whose look comes from the build.
 // The stats that stand out most (compared with the whole roster) choose the archetype and colors,
@@ -4355,50 +3865,80 @@ function customBattleAvatarHtml(b){
   </defs>`;
   return `<svg class="custom-build-svg" viewBox="12 8 156 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(P.name)}, your custom hero">${defs}<g clip-path="url(#${id}c)">${back.join("")}${headL.join("")}${front.join("")}</g></svg>`;
 }
+// Counts a number up in place; the timer guarantees it ends on the real value.
+function countUp(el,to){
+  el.textContent=to;
+  if(window.BAS_MAIN&&BAS_MAIN.calm)return;
+  const t0=performance.now(),run=(el._run=(el._run||0)+1);
+  const f=now=>{if(el._run!==run)return;const p=Math.min(1,(now-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);};
+  requestAnimationFrame(f);
+  setTimeout(()=>{if(el._run===run){el._run++;el.textContent=to;}},900);
+}
+function roundPips(done,resting){
+  $("roundPips").innerHTML=tournamentState.rounds.map((r,i)=>`<i class="${i<done?r.cls:i===done&&!resting?"now":""}"></i>`).join("");
+}
 function showRound(){
   const r=tournamentState.rounds[tournamentState.index],n=tournamentState.index+1;
-  const diff=r.previewDiff;
-  $("tournamentStage").textContent=`TOURNAMENT • ROUND ${n} OF ${tournamentState.rounds.length}`;
-  $("tournamentTitle").textContent=`Round ${n}: ${r.scenario.name}`;
+  $("tournamentStage").textContent=`Round ${n} of ${tournamentState.rounds.length}`;
+  roundPips(tournamentState.index);
+  $("tournamentTitle").textContent=r.scenario.name;
   $("tournamentSummary").textContent=r.scenario.desc;
   const me=customHeroProfile();
   $("customFighterAvatar").innerHTML=customBattleAvatarHtml();
   $("customFighterAvatar").classList.add("custom-build-avatar");
   $("customFighterName").textContent=me.name;
-  $("customBuildLabel").textContent=`YOUR BUILD • ${me.avg} OVERALL`;
-  $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${r.opponent.name}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)">`;
+  $("customBuildLabel").textContent=`Your build, ${me.avg} overall`;
+  $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${escapeHtml(r.opponent.name)}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)">`;
   $("opponentName").textContent=r.opponent.name;
-  $("opponentBuildLabel").textContent=`${heroSourceLabel(r.opponent)} • ${Math.round(heroOverall(r.opponent))} OVERALL`;
+  $("opponentBuildLabel").textContent=`${heroSourceLabel(r.opponent)}, ${Math.round(heroOverall(r.opponent))} overall`;
+  $("theirScoreName").textContent=r.opponent.name;
   $("scenarioName").textContent=r.scenario.name;
   $("scenarioDesc").textContent=r.scenario.desc;
-  $("scenarioTags").innerHTML=r.scenario.tags.map(t=>`<span class="scenario-tag">${t}</span>`).join("");
-  $("matchupPreview").textContent=matchupText(diff);
+  $("scenarioTags").innerHTML=r.scenario.tags.map(t=>`<span class="scenario-tag">${t[0]+t.slice(1).toLowerCase()}</span>`).join("");
+  $("matchupPreview").textContent=matchupText(r.previewDiff);
+  $("battleVersus").hidden=false;$("battleVersus").classList.remove("clash");
+  $("fighterUs").classList.remove("beat");$("fighterThem").classList.remove("beat");
   $("battleIntro").style.display="block";$("battleResult").style.display="none";$("tournamentFinal").style.display="none";
-  $("startRoundBtn").textContent=`FIGHT ROUND ${n}`;
+  $("startRoundBtn").textContent=`Fight round ${n}`;
+  document.querySelector(".tournament-modal").scrollTop=0;
 }
 function revealBattle(){
-  const r=tournamentState.rounds[tournamentState.index];
+  const r=tournamentState.rounds[tournamentState.index],vs=$("battleVersus"),banner=$("resultBanner");
+  roundPips(tournamentState.index+1,true);
   $("battleIntro").style.display="none";$("battleResult").style.display="block";
-  $("resultBanner").textContent=r.result==="WIN"?"YOU WIN":r.result==="LOSS"?"YOU LOSE":"DRAW";
-  $("resultBanner").className=`result-banner ${r.cls}`;
-  $("ourBattleScore").textContent=Math.round(r.ours);$("theirBattleScore").textContent=Math.round(r.theirs);
-  $("ourBattleDelta").textContent=`${r.ours>=80?"Excellent":r.ours>=65?"Strong":r.ours>=50?"Solid":"Weak"} scenario performance`;
-  $("theirBattleDelta").textContent=`${r.theirs>=80?"Excellent":r.theirs>=65?"Strong":r.theirs>=50?"Solid":"Weak"} scenario performance`;
+  vs.classList.remove("clash");banner.classList.remove("go");void vs.offsetWidth;vs.classList.add("clash");
+  $("fighterUs").classList.toggle("beat",r.result==="LOSS");$("fighterThem").classList.toggle("beat",r.result==="WIN");
+  banner.textContent=r.result==="WIN"?"YOU WIN":r.result==="LOSS"?"YOU LOSE":"DRAW";
+  banner.className=`result-banner ${r.cls} go`;
+  countUp($("ourBattleScore"),Math.round(r.ours));countUp($("theirBattleScore"),Math.round(r.theirs));
+  const how=v=>`${v>=80?"Excellent":v>=65?"Strong":v>=50?"Solid":"Weak"} in this fight`;
+  $("ourBattleDelta").textContent=how(r.ours);$("theirBattleDelta").textContent=how(r.theirs);
+  $("ourBar").style.width=$("theirBar").style.width="0%";void $("ourBar").offsetWidth;
   $("ourBar").style.width=`${Math.max(2,Math.min(100,r.ours))}%`;
   $("theirBar").style.width=`${Math.max(2,Math.min(100,r.theirs))}%`;
   $("battleStory").textContent=battleStory(r);$("whyResult").textContent=whyResult(r);
   $("roundHighlights").innerHTML=roundHighlights(r);
-  $("nextRoundBtn").textContent=tournamentState.index===tournamentState.rounds.length-1?"SEE FINAL TOURNAMENT RESULTS":"NEXT ROUND";
+  $("nextRoundBtn").textContent=tournamentState.index===tournamentState.rounds.length-1?"See the final result":"Next round";
+  document.querySelector(".tournament-modal").scrollTop=0;
+  mainFx("pulse",1);mainFx("sfx","hit");
+  setTimeout(()=>mainFx("sfx",r.result==="WIN"?"win":r.result==="LOSS"?"lose":"draw"),330);
 }
 function finalTournament(){
   const t=tournamentState,w=t.rounds.filter(r=>r.result==="WIN").length,l=t.rounds.filter(r=>r.result==="LOSS").length,d=t.rounds.filter(r=>r.result==="DRAW").length;
   const avg=safeStat(t.avg,0),margin=Math.round(t.rounds.reduce((a,r)=>a+Math.abs(r.ours-r.theirs),0)/t.rounds.length);
   const score=Math.round(Math.max(0,Math.min(100,avg*.55+w*8+d*4-margin*.20)));
   const title=w>=4&&score>=78?"TOURNAMENT CHAMPION":w>=3?"ELITE CONTENDER":w>=2?"DANGEROUS CHALLENGER":w===1?"HARD-FOUGHT RUN":"EARLY EXIT";
-  $("tournamentStage").textContent="TOURNAMENT COMPLETE";$("tournamentTitle").textContent=title;$("tournamentScore").textContent=score;$("tournamentTier").textContent=`${w} WINS • ${l} LOSSES • ${d} DRAWS • AVG MARGIN ${margin}`;
-  $("finalSummary").textContent=`Your custom hero averaged ${Math.round(avg)}/100 across the 13-category build. Opponents were selected using both overall power and the specific scenario, so a strong matchup can still become difficult when the battlefield favors the opponent's specialties.`;
-  $("tournamentRounds").innerHTML=t.rounds.map((r,i)=>`<div class="round"><div class="round-num">Round ${i+1}</div><div class="round-match"><strong>${r.scenario.name} vs. ${r.opponent.name}</strong><span>${r.result} • ${Math.round(r.ours)} vs ${Math.round(r.theirs)} • ${matchupText(r.previewDiff)}</span></div><div class="${r.cls}">${r.result}</div></div>`).join("");
+  const say=(n,one,many)=>`${n} ${n===1?one:many}`;
+  $("tournamentStage").textContent="Tournament complete";roundPips(t.rounds.length);
+  $("tournamentTitle").textContent=title;countUp($("tournamentScore"),score);
+  $("tournamentTier").textContent=`${say(w,"win","wins")}, ${say(l,"loss","losses")}, ${say(d,"draw","draws")}`;
+  $("tournamentSummary").textContent=`${customHeroProfile().name}, ${Math.round(avg)} overall.`;
+  $("finalSummary").textContent="Your score mixes your build's overall with your wins. Opponents are picked close to your power, then tested on that round's battlefield.";
+  $("tournamentRounds").innerHTML=t.rounds.map(r=>`<div class="round"><img src="${portraitData(r.opponent)}" alt="" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="v28RepairImage(this)"><div class="round-match"><strong>${escapeHtml(r.opponent.name)}</strong><span>${r.scenario.name}, ${Math.round(r.ours)} to ${Math.round(r.theirs)}</span></div><div class="${r.cls}">${r.result}</div></div>`).join("");
+  $("battleVersus").hidden=true;
   $("battleIntro").style.display="none";$("battleResult").style.display="none";$("tournamentFinal").style.display="block";
+  document.querySelector(".tournament-modal").scrollTop=0;
+  mainFx("pulse",1);mainFx("sfx",w>=3?"done":w>=1?"draw":"lose");
 }
 function runTournament(avg){
   const scenarios=[
@@ -4456,14 +3996,17 @@ function runTournament(avg){
     // A draw occurs ONLY when both displayed scores are exactly equal.
     const ourScore=Math.round(ours);
     const theirScore=Math.round(theirs);
-    const previewDiff=ourScore-theirScore;
+    // The hint shows the matchup on paper. The fight itself still has its swing.
+    const previewDiff=Math.round((baseOur*0.70+safeAvg*0.30)-(baseTheir*0.70+opponentAvg*0.30));
     let result="DRAW",cls="draw";
     if(ourScore>theirScore){result="WIN";cls="win"}
     else if(theirScore>ourScore){result="LOSS";cls="loss"}
     rounds.push({scenario,opponent,ours:ourScore,theirs:theirScore,previewDiff,result,cls});
   }
+  clearTimeout(finishTimer);
   tournamentState={rounds,index:0,avg:safeAvg};
   $("tournamentOverlay").classList.add("show");
+  mainFx("sfx","turn");
   showRound();
 }
 
@@ -4486,26 +4029,31 @@ function selectUniverse(btn){
   if(!btn||filterLocked)return;
   const f=btn.dataset.filter;
   if(!f)return;
+  const changed=f!==activeFilter;
   document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   activeFilter=f;
   window.basLeague=f;
-  $("message").textContent=activeFilter==="All"?"All characters selected. Spin to begin — this choice will lock.":`Category: ${activeFilter}. Spin to lock this universe filter.`;
+  if(changed){
+    mainFx("universe",f);tintReel(f);setAvatar(null);updateRespinButtons();
+    $("heroMeta").textContent=f==="All"?"All characters":f;
+    $("message").textContent=f==="All"?"Every universe is in play. Your first spin locks it in.":`${f} it is. Your first spin locks it in.`;
+  }
   const leagueClass={All:"all-mode",Marvel:null,DC:"dc-mode",Anime:"anime-mode",Gaming:"gaming-mode",Comics:"comics-mode",Cartoons:"cartoons-mode",Fantasy:"fantasy-mode"}[f];
   if(typeof window.showLeague==="function") window.showLeague(leagueClass||null);
   if(typeof window.basRetitle==="function") window.basRetitle(f);
 }
 document.querySelectorAll(".mode").forEach(btn=>{
+  // click only: picking a universe moves the page, so acting on finger-up would let the same tap hit whatever slides under it
   btn.addEventListener("click",()=>selectUniverse(btn));
-  btn.addEventListener("touchend",e=>{
-    if(e.cancelable) e.preventDefault();
-    selectUniverse(btn);
-  },{passive:false});
 });
 bindTap($("spinBtn"),spin);
 bindTap($("universeRespinBtn"),universeRespin);
 bindTap($("characterRespinBtn"),characterRespin);
 bindTap($("resetBtn"),resetBoard);
+bindTap($("replayTournament"),()=>{clearTimeout(finishTimer);runTournament(buildOverall());});
+$("arenaFromComplete").addEventListener("pointerdown",()=>clearTimeout(finishTimer));
+$("arenaFromComplete").addEventListener("click",()=>clearTimeout(finishTimer));
 bindTap($("startRoundBtn"),revealBattle);
 bindTap($("nextRoundBtn"),()=>{if(tournamentState.index<tournamentState.rounds.length-1){tournamentState.index++;showRound()}else finalTournament()});
 bindTap($("closeTournament"),()=>$("tournamentOverlay").classList.remove("show"));
@@ -6212,115 +5760,8 @@ v28LoadApiImages().catch(()=>{});
 </script>
 
 
-<script id="v62VisualRedesignJS">
-(function(){
-  "use strict";
-  const backdrop=document.getElementById("v62Backdrop");
-  const stars=document.getElementById("v62Stars");
-  if(backdrop && stars){
-    const frag=document.createDocumentFragment();
-    for(let i=0;i<42;i++){
-      const s=document.createElement("span");
-      s.className="v62-star";
-      s.style.left=(Math.random()*100)+"%";
-      s.style.top=(Math.random()*100)+"%";
-      s.style.setProperty("--dur",(2.4+Math.random()*4.6)+"s");
-      s.style.setProperty("--delay",(-Math.random()*6)+"s");
-      s.style.transform=`scale(${.5+Math.random()*1.3})`;
-      frag.appendChild(s);
-    }
-    stars.appendChild(frag);
-  }
-
-  const themeMap={
-    All:"all",Marvel:"marvel",DC:"dc",Anime:"anime",
-    Gaming:"gaming",Comics:"comics",Cartoons:"cartoons",Fantasy:"fantasy"
-  };
-
-  function applyTheme(filter){
-    Object.values(themeMap).forEach(t=>document.body.classList.remove("v62-"+t));
-    document.body.classList.add("v62-"+(themeMap[filter]||"all"));
-  }
-
-  function readActive(){
-    const active=document.querySelector('.mode.active');
-    applyTheme(active ? active.getAttribute("data-filter") : "All");
-  }
-
-  document.querySelectorAll(".mode").forEach(btn=>{
-    btn.addEventListener("click",()=>setTimeout(readActive,25),{passive:true});
-    btn.addEventListener("pointerup",()=>setTimeout(readActive,25),{passive:true});
-  });
-
-  const observer=new MutationObserver(readActive);
-  document.querySelectorAll(".mode").forEach(m=>observer.observe(m,{attributes:true,attributeFilter:["class"]}));
-  readActive();
-})();
-</script>
 
 
-<script id="v621StarsAndThemeJS">
-(function(){
-  "use strict";
-
-  const starField=document.getElementById("v640Stars");
-  const starLayer=document.getElementById("v640ShootingStars");
-
-  if(starField){
-    const frag=document.createDocumentFragment();
-    const colors=["#ffffff","#60a5fa","#a78bfa","#67e8f9"];
-    for(let i=0;i<88;i++){
-      const s=document.createElement("span");
-      s.className="v621-star";
-      s.style.left=(Math.random()*100)+"%";
-      s.style.top=(Math.random()*100)+"%";
-      s.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
-      s.style.setProperty("--d",(2.5+Math.random()*5)+"s");
-      s.style.setProperty("--delay",(-Math.random()*7)+"s");
-      s.style.setProperty("--m",(7+Math.random()*8)+"s");
-      frag.appendChild(s);
-    }
-    starField.appendChild(frag);
-  }
-
-  if(starLayer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    const colors=["#ffffff","#60a5fa","#a78bfa","#67e8f9","#f5c451"];
-    function shootingStar(){
-      if(document.hidden) return;
-      const s=document.createElement("span");
-      s.className="v621-shoot";
-      const w=Math.max(innerWidth,document.documentElement.clientWidth);
-      const h=Math.max(innerHeight,document.documentElement.clientHeight);
-      const edge=Math.floor(Math.random()*4);
-      let x,y;
-      if(edge===0){x=Math.random()*w;y=-100}
-      else if(edge===1){x=w+100;y=Math.random()*h*.84}
-      else if(edge===2){x=Math.random()*w;y=h+100}
-      else{x=-100;y=Math.random()*h*.84}
-      const angle=[12,22,32,48,132,148,158,-12,-22,-32][Math.floor(Math.random()*10)];
-      s.style.setProperty("--x",x+"px");
-      s.style.setProperty("--y",y+"px");
-      s.style.setProperty("--angle",angle+"deg");
-      s.style.setProperty("--travel",Math.round(Math.max(w,h)*(0.80+Math.random()*.90))+"px");
-      s.style.setProperty("--len",Math.round(165+Math.random()*210)+"px");
-      s.style.setProperty("--thick",(2.6+Math.random()*2.4)+"px");
-      s.style.setProperty("--duration",(950+Math.random()*900)+"ms");
-      s.style.setProperty("--star-color",colors[Math.floor(Math.random()*colors.length)]);
-      starLayer.appendChild(s);
-      s.addEventListener("animationend",()=>s.remove(),{once:true});
-    }
-    setTimeout(shootingStar,900);
-    function next(){
-      setTimeout(()=>{
-        shootingStar();
-        if(Math.random()<.25)setTimeout(shootingStar,240+Math.random()*550);
-        next();
-      },4300+Math.random()*8500);
-    }
-    next();
-  }
-})();
-</script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-database-compat.js"></script>
@@ -6342,22 +5783,7 @@ v28LoadApiImages().catch(()=>{});
   content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
   background:radial-gradient(120% 60% at 50% -10%,var(--uglow),transparent 60%),var(--ubg);
 }
-[data-uni="marvel"]{--u1:#ed1d24;--u2:#f7c948;--uf:"Anton",Impact,sans-serif;--uglow:rgba(237,29,36,.24);
-  --ubg:repeating-linear-gradient(-58deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px)}
-[data-uni="dc"]{--u1:#1f7bff;--u2:#c9d3e0;--uf:"Russo One",sans-serif;--uglow:rgba(31,123,255,.26);
-  --ubg:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 68% 14%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.5px 1.5px at 84% 58%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 32% 76%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 52% 44%,rgba(201,211,224,.3),transparent 60%)}
-[data-uni="anime"]{--u1:#ff3d7f;--u2:#a78bfa;--uf:"Outfit",sans-serif;--uglow:rgba(255,61,127,.22);
-  --ubg:repeating-conic-gradient(from 0deg at 50% -20%,rgba(255,255,255,.03) 0 1.2deg,transparent 1.2deg 7deg)}
-[data-uni="gaming"]{--u1:#2bff88;--u2:#00d1ff;--uf:"Orbitron",sans-serif;--uglow:rgba(43,255,136,.16);
-  --ubg:linear-gradient(rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(43,255,136,.05) 1px,transparent 1px) 0 0/22px 22px}
-[data-uni="comics"]{--u1:#ffd400;--u2:#ff2e2e;--uf:"Bangers",cursive;--uglow:rgba(255,212,0,.18);
-  --ubg:radial-gradient(rgba(255,212,0,.09) 1.4px,transparent 1.6px) 0 0/12px 12px}
-[data-uni="cartoons"]{--u1:#ff8a1f;--u2:#2ec5ff;--uf:"Outfit",sans-serif;--uglow:rgba(255,138,31,.22);
-  --ubg:radial-gradient(rgba(46,197,255,.07) 7px,transparent 8px) 0 0/46px 46px,radial-gradient(rgba(255,138,31,.06) 5px,transparent 6px) 23px 23px/46px 46px}
-[data-uni="fantasy"]{--u1:#3fbf8a;--u2:#e8c989;--uf:"Cinzel",serif;--uglow:rgba(63,191,138,.2);
-  --ubg:radial-gradient(80% 50% at 50% 120%,rgba(232,201,137,.12),transparent 70%)}
-[data-uni="all"]{--u1:#ff3d7f;--u2:#2bff88;--uf:"Anton",Impact,sans-serif;--uglow:rgba(124,92,255,.24);
-  --ubg:linear-gradient(115deg,rgba(255,61,127,.07),rgba(43,255,136,.05) 45%,rgba(31,123,255,.08))}
+/* the [data-uni] palettes live in mainKitCss */
 
 /* header titles take the universe's face */
 #pvpModal .pvp-title,#duoModal .duo-title,.arena-modal .arena-top h2{font-family:var(--uf)!important;letter-spacing:.03em;color:#fff;font-weight:400}
@@ -6660,7 +6086,284 @@ v28LoadApiImages().catch(()=>{});
     return "";
   }
   document.querySelectorAll(".ok-snd").forEach(x=>{ x.textContent=on()?"Sound on":"Sound off"; x.setAttribute("aria-pressed", String(on())); });
-  window.BAS_ONLINE={VER, uni, theme, play, soundButton, hero, marquee, verdict, versionProblem, esc, src};
+  window.BAS_ONLINE={tone, noise, VER, uni, theme, play, soundButton, hero, marquee, verdict, versionProblem, esc, src};
+})();
+</script>
+
+<script id="mainKitJs">
+/* V12.0.0 MAIN MODE KIT: the moving backdrop and the sounds of the main builder.
+   BAS_MAIN.universe(u) switches scene, .spin(on) speeds it up, .pulse(n) lights it, .sfx(name) plays. */
+(function(){
+  "use strict";
+  const cv=document.getElementById("basScene");
+  const g=cv&&cv.getContext&&cv.getContext("2d");
+  const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TAU=Math.PI*2, R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+  const wrap=(v,n)=>((v%n)+n)%n;
+  let W=0,H=0,D=1,S=1,cur="All",sc=null,boost=1,want=1,pulse=0,fade=0,snap=null,time=0;
+
+  // Off-screen layer in CSS pixels, drawn once and then only moved.
+  function layer(w,h,fn){
+    const c=document.createElement("canvas"); c.width=Math.max(1,Math.ceil(w*D)); c.height=Math.max(1,Math.ceil(h*D));
+    const x=c.getContext("2d"); x.scale(D,D); fn(x,w,h); c.w=w; c.h=h; return c;
+  }
+  function tile(c,off,y){ const x=-wrap(off,c.w); for(let i=x;i<W;i+=c.w) g.drawImage(c,i,y,c.w+.6,c.h); }
+  function grad(x,h,stops){ const q=x.createLinearGradient(0,0,0,h); stops.forEach(s=>q.addColorStop(s[0],s[1])); return q; }
+  const sky=stops=>layer(W,H,(x,w,h)=>{ x.fillStyle=grad(x,h,stops); x.fillRect(0,0,w,h); });
+  const put=c=>g.drawImage(c,0,0,W,H);
+  function glow(r,col){ return layer(r*2,r*2,x=>{ const q=x.createRadialGradient(r,r,0,r,r,r); q.addColorStop(0,col); q.addColorStop(1,"transparent"); x.fillStyle=q; x.fillRect(0,0,r*2,r*2); }); }
+  function city(w,h,min,max,wide,body,win,deco){
+    return layer(w,h,x=>{
+      let px=0;
+      while(px<w){
+        let bw=Math.min(R(wide*.6,wide*1.4),w-px); if(w-px-bw<wide*.5) bw=w-px;
+        const bh=R(min,max)*h, y=h-bh; x.fillStyle=body; x.fillRect(px,y,bw+.5,bh);
+        if(deco&&bw>24){ const k=bw*.2; x.fillRect(px+k,y-bw*.35,bw-2*k,bw*.4); x.fillRect(px+k*2,y-bw*.7,bw-4*k,bw*.4); x.fillRect(px+bw/2-1.2,y-bw*1.5,2.4,bw); }
+        x.fillStyle=win;
+        for(let wy=y+9;wy<h-6;wy+=11) for(let wx=px+6;wx<px+bw-7;wx+=9) if(Math.random()<.3){ x.globalAlpha=R(.25,.95); x.fillRect(wx,wy,3.4,5); }
+        x.globalAlpha=1; px+=bw;
+      }
+    });
+  }
+  function ridge(w,h,base,amp,col,step,seed){
+    const f=[1,2,5,9].map((n,i)=>({n,a:amp/(i*1.5+1),p:seed*(i+1.7)}));
+    return layer(w,h,x=>{ x.fillStyle=col; x.beginPath(); x.moveTo(0,h);
+      for(let i=0;i<=w;i+=step){ let y=base; f.forEach(k=>y+=Math.sin(i/w*TAU*k.n+k.p)*k.a); if(step>6) y=Math.round(y/step)*step; if(step>6){ x.lineTo(i,y); x.lineTo(i+step,y); } else x.lineTo(i,y); }
+      x.lineTo(w,h); x.closePath(); x.fill(); });
+  }
+
+  const SCENES={
+    /* Red city at night with a ring of sparks spinning open above it. */
+    Marvel(){
+      const bg=sky([[0,"#190306"],[.5,"#6d0c14"],[.78,"#b8202a"],[1,"#2a0508"]]);
+      const far=city(W+300,H*.42,.3,.82,54,"#5a0b12","#ff9a5a"), near=city(W+500,H*.36,.25,.8,88,"#1c0306","#ffd27a");
+      const n=Math.round(90*S), sp=Array.from({length:n},()=>({a:R(0,TAU),l:R(.1,1),v:R(.7,1.3),o:R(-1,1)}));
+      return dt=>{
+        put(bg); const cx=W/2, cy=H*.40, r=Math.min(W*.47,H*.40)*(1+pulse*.05);
+        g.globalCompositeOperation="lighter"; g.lineCap="round";
+        const q=g.createRadialGradient(cx,cy,r*.55,cx,cy,r*1.25); q.addColorStop(0,"rgba(255,120,30,0)"); q.addColorStop(.6,`rgba(255,130,40,${.20+pulse*.3})`); q.addColorStop(1,"rgba(255,90,20,0)");
+        g.fillStyle=q; g.fillRect(0,0,W,H);
+        for(const s of sp){
+          s.a+=dt*1.5*s.v*boost; s.l-=dt*1.1*s.v; if(s.l<=0){ s.l=1; s.a=R(0,TAU); s.o=R(-1,1); }
+          const out=(1-s.l)*70*s.v, rr=r+s.o*7+out, x=cx+Math.cos(s.a)*rr, y=cy+Math.sin(s.a)*rr, len=(14+10*boost)*s.l;
+          g.strokeStyle=s.l>.6?`rgba(255,236,170,${s.l})`:`rgba(255,140,40,${s.l})`; g.lineWidth=2.4*s.l+.4;
+          g.beginPath(); g.moveTo(x,y); g.lineTo(x+Math.sin(s.a)*len-Math.cos(s.a)*len*.35,y-Math.cos(s.a)*len-Math.sin(s.a)*len*.35); g.stroke();
+        }
+        g.globalCompositeOperation="source-over";
+        tile(far,time*7,H-far.h); tile(near,time*18,H-near.h);
+      };
+    },
+    /* Rain over a deco skyline, searchlights on the clouds, the odd far-off flash. */
+    DC(){
+      const bg=sky([[0,"#03060f"],[.55,"#0c2350"],[.85,"#2a5aa8"],[1,"#0a1830"]]);
+      const far=city(W+260,H*.5,.3,.66,50,"#0d2146","#9fc4ff",1), near=city(W+420,H*.42,.22,.6,84,"#040a18","#ffe9a8",1);
+      const cl=glow(190,"rgba(120,150,205,.30)"), clouds=Array.from({length:12},()=>({x:R(0,W),y:R(-.05,.32)*H,s:R(.8,2),v:R(4,14)}));
+      const rain=Array.from({length:Math.round(130*S)},()=>({x:R(0,W),y:R(0,H),l:R(10,26),v:R(620,1000)}));
+      let flash=0,next=R(6,11);
+      return dt=>{
+        put(bg);
+        for(const c of clouds){ c.x+=c.v*dt*boost; const w=380*c.s; if(c.x>W+20) c.x=-w; g.drawImage(cl,c.x,c.y,w,130*c.s); }
+        next-=dt; if(next<0){ flash=1; next=R(8,15); } flash=Math.max(0,flash-dt*1.6);
+        if(flash>0){ g.fillStyle=`rgba(170,200,255,${flash*.16})`; g.fillRect(0,0,W,H); }
+        g.globalCompositeOperation="lighter";
+        [[.16,.5,0],[.84,-.45,2]].forEach(([px,lean,ph])=>{
+          const x=W*px,y=H*.82,a=-Math.PI/2+lean*.5+Math.sin(time*.35*Math.min(boost,2)+ph)*.36,L=H*1.05,w=.085;
+          const q=g.createRadialGradient(x,y,10,x,y,L); q.addColorStop(0,`rgba(215,230,255,${.34+pulse*.3})`); q.addColorStop(1,"rgba(180,205,255,0)");
+          g.fillStyle=q; g.beginPath(); g.moveTo(x,y); g.lineTo(x+Math.cos(a-w)*L,y+Math.sin(a-w)*L); g.lineTo(x+Math.cos(a+w)*L,y+Math.sin(a+w)*L); g.closePath(); g.fill();
+        });
+        g.globalCompositeOperation="source-over";
+        tile(far,time*4,H-far.h); tile(near,time*10,H-near.h);
+        g.strokeStyle="rgba(190,215,255,.34)"; g.lineWidth=1; g.beginPath();
+        for(const p of rain){ p.y+=p.v*dt*(.7+boost*.3); p.x-=p.v*dt*.16; if(p.y>H){ p.y=-30; p.x=R(0,W*1.2); } g.moveTo(p.x,p.y); g.lineTo(p.x+p.l*.16,p.y-p.l); }
+        g.stroke();
+      };
+    },
+    /* Sunset, a huge sun and falling petals. Speed lines rush in while the reel spins. */
+    Anime(){
+      const bg=sky([[0,"#23104d"],[.42,"#8a2a78"],[.72,"#ff5e7e"],[.88,"#ffb36b"],[1,"#ffd08a"]]);
+      const r=Math.min(W*.42,H*.33), sun=layer(r*2.6,r*2.6,(x,w)=>{ const c=w/2,q=x.createRadialGradient(c,c,r*.9,c,c,c); q.addColorStop(0,"rgba(255,225,170,.55)"); q.addColorStop(1,"rgba(255,200,150,0)"); x.fillStyle=q; x.fillRect(0,0,w,w); x.fillStyle="#fff0cf"; x.beginPath(); x.arc(c,c,r,0,TAU); x.fill(); });
+      const m1=ridge(W+400,H*.36,H*.17,H*.07,"#7a2a72",4,1.3), m2=ridge(W+600,H*.24,H*.11,H*.045,"#3a1450",4,4.1);
+      const cloud=layer(520,70,x=>{ x.fillStyle="rgba(255,214,214,.5)"; [[40,34,440,12],[110,20,240,13],[180,46,300,10]].forEach(b=>{ x.beginPath(); x.roundRect?x.roundRect(b[0],b[1],b[2],b[3],b[3]/2):x.rect(b[0],b[1],b[2],b[3]); x.fill(); }); });
+      const cs=Array.from({length:7},()=>({x:R(-200,W),y:R(.08,.55)*H,s:R(.6,1.3),v:R(6,16)}));
+      const pet=Array.from({length:Math.round(46*S)},()=>({x:R(0,W),y:R(0,H),s:R(5,11),a:R(0,TAU),v:R(26,64),w:R(.6,1.8),c:pick(["#ffd3e2","#ffb0cb","#ff8fb5"])}));
+      return dt=>{
+        put(bg); g.drawImage(sun,W/2-sun.w/2,H*.52-sun.w/2+Math.sin(time*.3)*5,sun.w,sun.w);
+        for(const c of cs){ c.x-=c.v*dt*boost; if(c.x<-560*c.s) c.x=W+40; g.drawImage(cloud,c.x,c.y,520*c.s,70*c.s); }
+        tile(m1,time*6,H-m1.h); tile(m2,time*14,H-m2.h);
+        const k=Math.min(1,(boost-1)/4+pulse*.8);
+        if(k>.03){ g.fillStyle=`rgba(255,255,255,${k*.42})`; g.beginPath(); const cx=W/2,cy=H*.45,L=Math.hypot(W,H);
+          for(let i=0;i<54;i++){ const a=R(0,TAU),w=R(.003,.016),s=R(.34,.6)*Math.min(L*.6,900); g.moveTo(cx+Math.cos(a)*s,cy+Math.sin(a)*s); g.lineTo(cx+Math.cos(a-w)*L,cy+Math.sin(a-w)*L); g.lineTo(cx+Math.cos(a+w)*L,cy+Math.sin(a+w)*L); } g.fill(); }
+        for(const p of pet){ p.y+=p.v*dt; p.x-=(p.v*.7+Math.sin(time*p.w+p.a)*22)*dt*(.6+boost*.4); p.a+=dt*p.w; if(p.y>H+12||p.x<-14){ p.y=R(-40,H*.6); p.x=W+12; if(Math.random()<.5){ p.y=-12; p.x=R(0,W*1.2); } }
+          g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.scale(1,.35+.65*Math.abs(Math.sin(time*p.w+p.a))); g.fillStyle=p.c; g.beginPath(); g.moveTo(0,-p.s); g.quadraticCurveTo(p.s*.95,-p.s*.2,0,p.s); g.quadraticCurveTo(-p.s*.95,-p.s*.2,0,-p.s); g.fill(); g.restore(); }
+      };
+    },
+    /* A side-scroller that never ends: blocky hills, brick ground, coins, everything on a pixel grid. */
+    Gaming(){
+      const u=W<700?6:8, sn=v=>Math.round(v/u)*u;
+      const bg=layer(W,H,(x,w,h)=>{ ["#020b12","#03151b","#052226","#083331","#0c4a3f","#127a5a"].forEach((c,i,a)=>{ x.fillStyle=c; x.fillRect(0,sn(h*i/a.length),w,h); }); });
+      const stars=Array.from({length:Math.round(50*S)},()=>({x:R(0,1),y:R(0,.6),p:R(0,TAU)}));
+      const lw=n=>sn(Math.ceil((W+n)/u)*u);
+      const h1=ridge(lw(300),sn(H*.5),H*.22,H*.10,"#0b5a47",u*2,2.2), h2=ridge(lw(500),sn(H*.36),H*.15,H*.08,"#073b33",u*2,5.4);
+      const gh=u*9, ground=layer(u*24,gh,x=>{ x.fillStyle="#2bff88"; x.fillRect(0,0,u*24,u); x.fillStyle="#0fb866"; x.fillRect(0,u,u*24,u); x.fillStyle="#06281f"; x.fillRect(0,u*2,u*24,gh); x.fillStyle="#0c4536"; for(let r=0;r<4;r++) for(let c=0;c<5;c++){ x.fillRect((c*6+(r%2?3:0)-3)*u+1,(2+r*2)*u+1,u*6-2,u*2-2); } });
+      const coins=Array.from({length:Math.max(4,Math.round(W/210))},(_,i)=>({x:i*230+R(0,90),y:R(.12,.74),p:R(0,TAU)}));
+      const plats=Array.from({length:Math.max(3,Math.round(W/330))},(_,i)=>({x:i*380+R(0,120),y:R(.22,.7),w:Math.round(R(5,10))}));
+      const bits=Array.from({length:Math.round(24*S)},()=>({x:R(0,W),y:R(0,H),v:R(18,60),c:pick(["#2bff88","#00d1ff","#ffe14d"])}));
+      let run=0;
+      return dt=>{
+        run+=dt*46*boost; put(bg);
+        for(const s of stars){ g.globalAlpha=Math.sin(time*2+s.p)>0?.9:.3; g.fillStyle="#c9ffe6"; g.fillRect(sn(s.x*W),sn(s.y*H),u/2,u/2); } g.globalAlpha=1;
+        tile(h1,sn(run*.25),H-h1.h); tile(h2,sn(run*.5),H-h2.h);
+        const span=Math.max(W+240,plats.length*380);
+        for(const p of plats){ const x=sn(wrap(p.x-run*.8,span)-160),y=sn(p.y*H); g.fillStyle="#0fb866"; g.fillRect(x,y,p.w*u*2,u); g.fillStyle="#0c4536"; g.fillRect(x,y+u,p.w*u*2,u); }
+        const cspan=Math.max(W+120,coins.length*230);
+        for(const c of coins){ const f=Math.abs(Math.cos(time*3+c.p)),w=Math.max(1,Math.round(f*3))*u,x=sn(wrap(c.x-run*.8,cspan)-60),y=sn(c.y*H+Math.sin(time*2+c.p)*6); g.fillStyle="#ffe14d"; g.fillRect(x-w/2,y-u*2,w,u*4); if(w>u){ g.fillRect(x-w/2-u/2,y-u,w+u,u*2); g.fillStyle="#c98a00"; g.fillRect(x-u/2,y-u,u,u*2); } }
+        for(const b of bits){ b.y-=b.v*dt*(1+pulse*8); if(b.y<-10){ b.y=H; b.x=R(0,W); } g.fillStyle=b.c; g.globalAlpha=.7; g.fillRect(sn(b.x),sn(b.y),u/2,u/2); } g.globalAlpha=1;
+        tile(ground,sn(run),H-gh);
+      };
+    },
+    /* Printed page: turning sunburst, a halftone wave rolling through it, ink bursts at the edges. */
+    Comics(){
+      const st=W<700?22:24, burst=[]; let next=.4;
+      return dt=>{
+        g.fillStyle="#c3161c"; g.fillRect(0,0,W,H);
+        const cx=W/2,cy=H*.36,L=Math.hypot(W,H); g.fillStyle="#e8421d"; g.beginPath();
+        const sp=time*.05+spinA; for(let i=0;i<18;i++){ const a=sp+i*TAU/18; g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a)*L,cy+Math.sin(a)*L); g.lineTo(cx+Math.cos(a+TAU/36)*L,cy+Math.sin(a+TAU/36)*L); } g.fill();
+        spinA+=dt*.35*(boost-1);
+        next-=dt*boost; if(next<0&&burst.length<5){ next=R(.7,1.5); const side=Math.random()<.5; burst.push({x:side?R(0,.14)*W:R(.86,1)*W,y:R(.08,.94)*H,r:R(46,96)*(W<700?.7:1.15),a:R(0,TAU),t:0,c:pick(["#ffd400","#fff","#29b6ff"]),n:Math.round(R(9,13))}); }
+        for(let i=burst.length-1;i>=0;i--){ const b=burst[i]; b.t+=dt; if(b.t>2.6){ burst.splice(i,1); continue; }
+          const k=b.t<.18?b.t/.18*1.15:b.t>2.3?Math.max(0,(2.6-b.t)/.3):1; g.save(); g.translate(b.x,b.y); g.rotate(b.a); g.scale(k,k); g.beginPath(); for(let j=0;j<b.n*2;j++){ const rr=j%2?b.r*.56:b.r*(1+.14*Math.sin(j*5)),a=j*Math.PI/b.n; g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr); } g.closePath(); g.lineWidth=6; g.lineJoin="round"; g.strokeStyle="#000"; g.stroke(); g.fillStyle=b.c; g.fill(); g.restore(); }
+        g.fillStyle="#12060a"; g.beginPath();
+        for(let y=0,row=0;y<H+st;y+=st*.87,row++) for(let x=row%2?st/2:0;x<W+st;x+=st){
+          const v=.5+.5*Math.sin(x*.006+y*.004-time*.9)+(y/H-.5)*.75, r=Math.min(st*.6,Math.max(0,v)*st*.46*(1-pulse*.45)); if(r>1){ g.moveTo(x+r,y); g.arc(x,y,r,0,TAU); } }
+        g.fill();
+      };
+    },
+    /* Saturday morning: bright sky, rolling hills, a spinning sun, fat clouds and bubbles. */
+    Cartoons(){
+      const INK="#0a2a63", bg=sky([[0,"#0f63c9"],[.55,"#2aa6f5"],[1,"#9be7ff"]]);
+      const puff=layer(260,120,x=>{ const c=[[70,72,38],[120,52,46],[172,66,40],[205,82,26],[42,86,24]]; x.fillStyle=INK; c.forEach(k=>{ x.beginPath(); x.arc(k[0],k[1],k[2]+4,0,TAU); x.fill(); }); x.fillRect(38,82,172,32); x.fillStyle="#fff"; c.forEach(k=>{ x.beginPath(); x.arc(k[0],k[1],k[2],0,TAU); x.fill(); }); x.fillRect(42,80,164,30); });
+      const cs=Array.from({length:Math.max(4,Math.round(W/230))},(_,i)=>({x:i*260+R(-60,60),y:R(.02,.5)*H,s:R(.55,1.25),v:R(9,24)}));
+      const hill=(w,h,amp,n,col,ph)=>layer(w,h,x=>{ x.beginPath(); x.moveTo(-10,h+10); for(let i=-10;i<=w+10;i+=4) x.lineTo(i,h*.42-Math.abs(Math.sin(i/w*Math.PI*n+ph))*amp); x.lineTo(w+10,h+10); x.closePath(); x.fillStyle=col; x.fill(); x.lineWidth=6; x.strokeStyle=INK; x.stroke(); });
+      const a=hill(W+200,H*.36,H*.12,3,"#58d66b",0), b=hill(W+360,H*.25,H*.08,4,"#2fb553",0);
+      const bub=Array.from({length:Math.round(18*S)},()=>({x:R(0,W),y:R(0,H),r:R(8,28),v:R(18,46),p:R(0,TAU),c:pick(["#ff8a1f","#ff5fa2","#ffe14d","#fff"])}));
+      return dt=>{
+        put(bg); const sx=W*(W<700?.86:.9),sy=H*.15,sr=Math.min(74,W*.13); g.save(); g.translate(sx,sy); g.rotate(time*.18+spinA); spinA+=dt*.6*(boost-1); g.lineWidth=5; g.strokeStyle=INK; g.lineJoin="round"; g.fillStyle="#ff8a1f"; g.beginPath(); for(let i=0;i<24;i++){ const r=i%2?sr*1.12:sr*(1.6+pulse*.5),t=i*TAU/24; g.lineTo(Math.cos(t)*r,Math.sin(t)*r); } g.closePath(); g.stroke(); g.fill(); g.fillStyle="#ffe14d"; g.beginPath(); g.arc(0,0,sr,0,TAU); g.stroke(); g.fill(); g.restore();
+        for(const c of cs){ c.x+=c.v*dt*boost; if(c.x>W+20) c.x=-270*c.s; const sq=1+Math.sin(time*2+c.v)*.025; g.drawImage(puff,c.x,c.y,260*c.s*sq,120*c.s/sq); }
+        tile(a,time*10,H-a.h); tile(b,time*24,H-b.h);
+        for(const p of bub){ p.y-=p.v*dt*(.6+boost*.4+pulse*3); if(p.y<-40){ p.y=H+30; p.x=R(0,W); } const x=p.x+Math.sin(time+p.p)*16; g.globalAlpha=.85; g.lineWidth=3.5; g.strokeStyle=p.c; g.beginPath(); g.arc(x,p.y,p.r,0,TAU); g.stroke(); g.globalAlpha=.2; g.fillStyle=p.c; g.fill(); g.globalAlpha=.9; g.fillStyle="#fff"; g.beginPath(); g.arc(x-p.r*.35,p.y-p.r*.35,p.r*.18,0,TAU); g.fill(); g.globalAlpha=1; }
+      };
+    },
+    /* Moonlit mountains and a castle under an aurora, with mist and fireflies. */
+    Fantasy(){
+      const bg=sky([[0,"#030b18"],[.5,"#07303a"],[.8,"#1a6a5c"],[1,"#07201c"]]);
+      const mr=Math.min(62,W*.11), moon=layer(mr*6,mr*6,(x,w)=>{ const c=w/2,q=x.createRadialGradient(c,c,mr*.8,c,c,c); q.addColorStop(0,"rgba(245,235,200,.45)"); q.addColorStop(1,"rgba(245,235,200,0)"); x.fillStyle=q; x.fillRect(0,0,w,w); x.fillStyle="#f8efd0"; x.beginPath(); x.arc(c,c,mr,0,TAU); x.fill(); x.fillStyle="rgba(190,176,130,.35)"; [[-.3,-.2,.2],[.25,.1,.28],[-.1,.42,.14]].forEach(k=>{ x.beginPath(); x.arc(c+k[0]*mr,c+k[1]*mr,k[2]*mr,0,TAU); x.fill(); }); });
+      const m1=ridge(W+300,H*.5,H*.22,H*.11,"#0c4a48",3,.8), m2=ridge(W+300,H*.38,H*.19,H*.08,"#072e2e",3,3.1), m3=ridge(W+500,H*.24,H*.12,H*.05,"#031615",3,5.2);
+      const cs=Math.min(1.25,W/620), castle=layer(230,230,x=>{ x.fillStyle="#052524"; const T=(px,w,h)=>{ x.fillRect(px,230-h,w,h); x.beginPath(); x.moveTo(px-4,230-h); x.lineTo(px+w/2,230-h-w*1.7); x.lineTo(px+w+4,230-h); x.fill(); }; T(18,24,96); T(56,30,132); T(98,36,160); T(146,26,120); T(186,22,84); x.fillRect(18,160,190,80); x.fillStyle="#ffd98a"; [[66,120],[70,146],[110,92],[116,118],[112,148],[156,134],[27,156],[194,166]].forEach(p=>x.fillRect(p[0],p[1],4,8)); });
+      const st=Array.from({length:Math.round(80*S)},()=>({x:R(0,W),y:R(0,.55)*H,p:R(0,TAU),r:R(.6,1.6)}));
+      const fog=glow(200,"rgba(170,225,205,.20)"), fs=Array.from({length:7},()=>({x:R(-200,W),y:R(.58,.84)*H,v:R(6,16),s:R(1,2)}));
+      const ff=Array.from({length:Math.round(34*S)},()=>({x:R(0,W),y:R(.25,1)*H,p:R(0,TAU),v:R(.4,1.1)})), dot=glow(11,"rgba(255,226,130,.95)");
+      return dt=>{
+        put(bg); g.fillStyle="#eafff6"; for(const s of st){ g.globalAlpha=.35+.55*Math.abs(Math.sin(time*.8+s.p)); g.fillRect(s.x,s.y,s.r,s.r); } g.globalAlpha=1;
+        g.globalCompositeOperation="lighter";
+        [["63,191,138",.13,0],["120,140,255",.21,2],["232,201,137",.28,4]].forEach(([c,yy,ph],i)=>{
+          const y0=H*yy,h=H*.24,q=g.createLinearGradient(0,y0-h*.55,0,y0+h); q.addColorStop(0,`rgba(${c},0)`); q.addColorStop(.55,`rgba(${c},${(i===2?.14:.34)+pulse*.3})`); q.addColorStop(1,`rgba(${c},0)`); g.fillStyle=q; g.beginPath();
+          const w=x=>Math.sin(x*.004+time*.28*Math.min(boost,3)+ph)*38+Math.sin(x*.011-time*.4+ph)*15; for(let x=0;x<=W+20;x+=20) g.lineTo(x,y0-h*.5+w(x)); for(let x=W+20;x>=0;x-=20) g.lineTo(x,y0+h*.8+w(x+140)); g.closePath(); g.fill(); });
+        g.globalCompositeOperation="source-over";
+        g.drawImage(moon,W*.84-mr*3,H*.17-mr*3,mr*6,mr*6);
+        tile(m1,time*3,H-m1.h); g.drawImage(castle,W*.1-60*cs,H*.80-230*cs,230*cs,230*cs); tile(m2,time*6,H-m2.h);
+        for(const f of fs){ f.x+=f.v*dt*boost; if(f.x>W+30) f.x=-420*f.s; g.drawImage(fog,f.x,f.y,420*f.s,110*f.s); }
+        tile(m3,time*12,H-m3.h);
+        for(const f of ff){ f.x+=Math.sin(time*f.v+f.p)*20*dt; f.y-=(8+pulse*120)*f.v*dt*boost; if(f.y<H*.2){ f.y=H; f.x=R(0,W); } g.globalAlpha=.25+.75*Math.abs(Math.sin(time*1.4*f.v+f.p)); g.drawImage(dot,f.x-11,f.y-11,22,22); } g.globalAlpha=1;
+      };
+    },
+    /* Every universe at once: seven colours of light pouring out of one point, with drifting shards. */
+    All(){
+      const col=["#ff3b43","#4a94ff","#ff5fa6","#2bff88","#ffd400","#ff9a3d","#9f7bff"], bg=layer(W,H,(x,w,h)=>{ const q=x.createRadialGradient(w/2,h*.4,0,w/2,h*.4,Math.hypot(w,h)*.62); q.addColorStop(0,"#4a2291"); q.addColorStop(.4,"#1d0f4a"); q.addColorStop(1,"#070414"); x.fillStyle=q; x.fillRect(0,0,w,h); });
+      const L=()=>Math.hypot(W,H)*.6, ray=Array.from({length:Math.round(170*S)},(_,i)=>({a:R(0,TAU),d:Math.random(),v:R(.10,.34),c:col[i%7]}));
+      const sh=Array.from({length:14},(_,i)=>({a:i*TAU/14+R(-.2,.2),d:R(.42,.98),s:R(26,72),r:R(0,TAU),v:R(-.3,.3),c:col[i%7],k:[R(.5,1),R(.5,1),R(.5,1),R(.5,1)]}));
+      return dt=>{
+        put(bg); const cx=W/2,cy=H*.4,M=L(); g.lineCap="round";
+        for(const s of sh){ s.r+=s.v*dt*boost; s.a+=.02*dt*boost; const x=cx+Math.cos(s.a)*M*s.d,y=cy+Math.sin(s.a)*M*s.d; g.save(); g.translate(x,y); g.rotate(s.r); g.beginPath(); s.k.forEach((k,i)=>g.lineTo(Math.cos(i*TAU/4)*s.s*k,Math.sin(i*TAU/4)*s.s*k)); g.closePath(); g.globalAlpha=.2+pulse*.3; g.fillStyle=s.c; g.fill(); g.globalAlpha=.75; g.lineWidth=1.6; g.strokeStyle=s.c; g.stroke(); g.restore(); }
+        g.globalCompositeOperation="lighter";
+        for(const p of ray){ p.d+=dt*p.v*(.4+p.d*1.8)*boost; if(p.d>1){ p.d=R(.02,.14); p.a=R(0,TAU); } const d0=p.d*M,d1=d0+(8+p.d*46)*(.6+boost*.5); g.globalAlpha=Math.min(1,p.d*2.4); g.strokeStyle=p.c; g.lineWidth=.8+p.d*2.4; g.beginPath(); g.moveTo(cx+Math.cos(p.a)*d0,cy+Math.sin(p.a)*d0); g.lineTo(cx+Math.cos(p.a)*d1,cy+Math.sin(p.a)*d1); g.stroke(); }
+        g.globalAlpha=1; g.globalCompositeOperation="source-over";
+      };
+    }
+  };
+  let spinA=0;
+
+  function size(){
+    W=cv.clientWidth||innerWidth; H=cv.clientHeight||innerHeight; D=Math.min(window.devicePixelRatio||1,1.5); S=Math.min(1,Math.max(.5,W/1200));
+    cv.width=Math.round(W*D); cv.height=Math.round(H*D);
+  }
+  function build(){ spinA=0; try{ sc=SCENES[cur](); }catch(e){ sc=null; } }
+  function frame(dt){
+    if(!sc) return;
+    time+=dt; boost+=(want-boost)*Math.min(1,dt*(want>boost?5:2.2)); pulse=Math.max(0,pulse-dt*1.5);
+    g.setTransform(D,0,0,D,0,0); g.globalAlpha=1; g.globalCompositeOperation="source-over"; g.imageSmoothingEnabled=cur!=="Gaming";
+    sc(dt);
+    if(fade>0&&snap){ g.globalAlpha=fade; g.drawImage(snap,0,0,W,H); g.globalAlpha=1; fade=Math.max(0,fade-dt*2.4); if(!fade) snap=null; }
+  }
+  // Stand still while the tab is hidden or another mode covers the page.
+  let covered=false, last=0, painted=0;
+  function check(){ const e=document.elementFromPoint(innerWidth/2,innerHeight/2); covered=!!(e&&e!==document.body&&e!==document.documentElement&&!e.closest("#basMain,#tournamentOverlay")); }
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(document.hidden||covered){ last=t; return; }
+    if(t-last<30) return;                       // about 30 frames a second
+    const dt=Math.min(.06,(t-last)/1000); last=t; frame(dt); painted++;
+  }
+  function universe(u){
+    if(!SCENES[u]) u="All";
+    const slug=u.toLowerCase();
+    ["mainHead","buildGame","reveal","tournamentOverlay","perfectHeroLauncher"].forEach(id=>{ const e=document.getElementById(id); if(e) e.setAttribute("data-uni",slug); });
+    const line=document.getElementById("uniLine"); if(line&&window.BAS_ONLINE) line.textContent=BAS_ONLINE.uni(u).line;
+    if(u===cur&&sc) return;
+    const had=!!sc; cur=u; if(!g) return;
+    if(had&&!calm){ snap=document.createElement("canvas"); snap.width=cv.width; snap.height=cv.height; snap.getContext("2d").drawImage(cv,0,0); fade=1; }
+    build(); if(calm) frame(.02);
+  }
+
+  /* ---------- sound: each universe has its own voice ---------- */
+  const T=(...a)=>window.BAS_ONLINE&&BAS_ONLINE.tone&&BAS_ONLINE.tone(...a), N=(...a)=>window.BAS_ONLINE&&BAS_ONLINE.noise&&BAS_ONLINE.noise(...a);
+  const seq=(fs,gap,dur,type,vol)=>fs.forEach((f,i)=>T(f,i*gap,dur,type,vol));
+  const VOICE={
+    Marvel:{ hit(){ T(98,0,.5,"sawtooth",.09); seq([392,523,784],.07,.4,"sawtooth",.045); N(0,.3,.07,300,2600); }, sting(){ seq([262,392,523],.09,.36,"sawtooth",.045); T(131,0,.55,"triangle",.1); } },
+    DC:{ hit(){ T(55,0,.9,"sine",.24,41); T(220,.03,.7,"triangle",.09); T(262,.03,.7,"triangle",.07); N(0,.5,.06,2200,200); }, sting(){ T(73,0,.9,"sine",.2); seq([294,349,440],.13,.6,"triangle",.07); } },
+    Anime:{ hit(){ N(0,.16,.12,2500,9000); T(1200,.02,.28,"sawtooth",.035,2900); seq([587,880,1175],.06,.3,"triangle",.08); }, sting(){ seq([587,698,880,1175],.07,.24,"triangle",.08); N(0,.2,.05,1500,7000); } },
+    Gaming:{ hit(){ seq([523,659,784,1047,1319],.045,.09,"square",.05); }, sting(){ seq([392,523,659,523,784],.075,.09,"square",.045); } },
+    Comics:{ hit(){ N(0,.2,.2,2400,250); T(170,0,.26,"square",.09,60); T(740,.05,.12,"square",.05); }, sting(){ T(196,0,.12,"square",.07); T(196,.13,.12,"square",.07); T(392,.26,.3,"square",.06); N(.26,.14,.1,2000,500); } },
+    Cartoons:{ hit(){ T(240,0,.2,"sine",.17,820); T(820,.19,.22,"sine",.13,420); T(1046,.36,.12,"triangle",.09); }, sting(){ T(330,0,.35,"sine",.13,1100); seq([784,988],.12,.12,"triangle",.09); } },
+    Fantasy:{ hit(){ seq([392,494,587,784,988],.06,.7,"sine",.08); T(1568,.32,.9,"sine",.035); }, sting(){ seq([294,440,587,740],.12,.9,"sine",.075); } },
+    All:{ hit(){ seq([330,494,659,988],.05,.42,"triangle",.09); N(0,.35,.05,400,5000); }, sting(){ seq([262,330,392,523,659],.06,.34,"triangle",.075); } }
+  };
+  let voice="All";
+  function sfx(name,u){
+    if(muted()) return; const v=VOICE[u||voice]||VOICE.All;
+    try{
+      if(name==="reveal") v.hit();
+      else if(name==="universe") v.sting();
+      else if(name==="great"){ T(150,0,.2,"sine",.22,60); seq([784,1175,1568],.06,.3,"triangle",.07); }
+      else if(name==="good"){ T(150,0,.2,"sine",.2,60); T(659,.06,.2,"triangle",.07); }
+      else if(name==="poor"){ T(130,0,.22,"sine",.2,50); T(233,.07,.26,"triangle",.07,165); }
+      else if(name==="done"){ v.sting(); setTimeout(()=>BAS_ONLINE.play("win"),380); }
+      else if(window.BAS_ONLINE) BAS_ONLINE.play(name);
+    }catch(e){}
+  }
+  function muted(){ try{ return localStorage.getItem("basSound")==="off"; }catch(e){ return false; } }
+
+  window.BAS_MAIN={
+    universe(u,quiet){ voice=VOICE[u]?u:"All"; universe(u); if(!quiet) sfx("universe"); },
+    spin(on){ want=on?5:1; }, pulse(n){ pulse=Math.min(1,n||1); }, sfx, calm,
+    state:()=>({universe:cur,painted,covered,boost,W,H})
+  };
+  document.querySelectorAll(".ok-snd").forEach(b=>{ b.textContent=muted()?"Sound off":"Sound on"; b.setAttribute("aria-pressed",String(!muted())); });
+  if(!g) return;
+  size(); build(); frame(.02);
+  let rz=0; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ // phone toolbars change the height a little: ignore that
+    if(cv.clientWidth===W&&Math.abs(cv.clientHeight-H)<120) return; size(); build(); frame(.02); },180); });
+  if(calm) return;
+  setInterval(check,600); requestAnimationFrame(loop);
 })();
 </script>
 
@@ -8001,23 +7704,6 @@ v28LoadApiImages().catch(()=>{});
 </script>
 
 
-<script id="v80UniverseMarkJS">
-(function(){
-  const mark=document.getElementById("universeMark");
-  if(!mark) return;
-  function sync(){
-    const active=document.querySelector(".mode.active");
-    mark.textContent=(active && active.textContent || "ALL CHARACTERS").trim();
-  }
-  document.querySelectorAll(".mode").forEach(btn=>{
-    btn.addEventListener("click", ()=>setTimeout(sync,20));
-    btn.addEventListener("pointerup", ()=>setTimeout(sync,20));
-  });
-  const obs=new MutationObserver(sync);
-  document.querySelectorAll(".mode").forEach(m=>obs.observe(m,{attributes:true,attributeFilter:["class"]}));
-  sync();
-})();
-</script>
 
 
 
@@ -8591,16 +8277,9 @@ v28LoadApiImages().catch(()=>{});
     if(notMine) document.getElementById("arenaStatus").textContent="Wait — rival is attacking.";
   };
 
-  function label(){
-    const u=(window.basLeague || (document.querySelector(".mode.active")||{}).getAttribute?.("data-filter") || "All");
-    openBtn.textContent="ARENA 1V1 — "+String(u).toUpperCase();
-    if(onlineBtn) onlineBtn.textContent="ARENA 1V1 ONLINE — "+String(u).toUpperCase();
-  }
   document.querySelectorAll(".mode").forEach(btn=>btn.addEventListener("click", ()=>{
     window.basLeague=btn.getAttribute("data-filter")||btn.textContent.trim();
-    setTimeout(label,0);
   }));
-  label();
 })();
 </script>
 
@@ -8610,17 +8289,17 @@ v28LoadApiImages().catch(()=>{});
 (function(){
   const ids=["perfectHeroOpen","heroTeamOpen","pvpOpen","arenaOpen","arenaOnlineOpen","auctionOpen","duoDraftOpen","duoBlindOpen","duoRelayOpen","duoStealOpen","duoCaptainOpen"];
   const titles={
-    perfectHeroOpen:"PERFECT HERO",
-    heroTeamOpen:"HERO TEAM",
-    pvpOpen:"1V1 ONLINE",
-    arenaOpen:"ARENA 1V1",
-    arenaOnlineOpen:"ARENA 1V1 ONLINE",
-    auctionOpen:"AUCTION",
-    duoDraftOpen:"2V2 DUO DRAFT",
-    duoBlindOpen:"2V2 BLIND PARTNER",
-    duoRelayOpen:"2V2 PH RELAY",
-    duoStealOpen:"2V2 STEAL",
-    duoCaptainOpen:"2V2 CAPTAIN'S CALL"
+    perfectHeroOpen:"Perfect Hero",
+    heroTeamOpen:"Hero Team",
+    pvpOpen:"1V1 Online",
+    arenaOpen:"Arena 1V1",
+    arenaOnlineOpen:"Arena Online",
+    auctionOpen:"Auction",
+    duoDraftOpen:"Duo Draft",
+    duoBlindOpen:"Blind Partner",
+    duoRelayOpen:"PH Relay",
+    duoStealOpen:"Steal",
+    duoCaptainOpen:"Captain's Call"
   };
   window.basRetitle=retitle;
   function retitle(u){
@@ -8629,7 +8308,7 @@ v28LoadApiImages().catch(()=>{});
     const name=String(u).toUpperCase();
     ids.forEach(id=>{
       const el=document.getElementById(id);
-      if(el) el.textContent=titles[id]+" — "+name;
+      if(el){ el.textContent=titles[id]; el.setAttribute("aria-label",titles[id]+", "+name); }
     });
   }
   document.querySelectorAll(".mode").forEach(btn=>{
@@ -9407,7 +9086,7 @@ v28LoadApiImages().catch(()=>{});
 
 <style id="doomsdayCss">
 /* ---------- DOOMSDAY: category button ---------- */
-.modebar .doomsday-cat{grid-column:1 / -1;position:relative;overflow:hidden;width:100%;min-height:58px;margin:0;border-radius:10px;cursor:pointer;
+.doomsday-cat{position:relative;overflow:hidden;width:100%;min-height:58px;margin:0;border-radius:10px;cursor:pointer;
   border:1px solid rgba(74,255,148,.55);color:#eafff2;font-family:"Cinzel",serif;font-weight:900;letter-spacing:.22em;font-size:16px;
   background:radial-gradient(120% 140% at 50% 0%,#0f5a34 0%,#06261a 55%,#020d08 100%);
   box-shadow:0 0 0 1px rgba(0,0,0,.4) inset,0 0 22px rgba(46,255,140,.22),0 0 2px rgba(46,255,140,.8) inset;
@@ -9910,6 +9589,7 @@ function dsOnClick(e){
   else if(a==="close") dsClose();
 }
 let dsPrevOverflow="";
+let dsFrom=null; // the button that opened the mode gets focus back
 function dsOpen(){
   const o=dsShell();
   dsPrevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
@@ -9919,7 +9599,7 @@ function dsOpen(){
 function dsClose(){
   const o=document.getElementById("doomOverlay");if(!o) return;
   dsClearTimers();ds.busy=false;o.classList.remove("open");document.body.style.overflow=dsPrevOverflow;
-  const b=document.getElementById("doomsdayOpen");if(b) b.focus({preventScroll:true});
+  const m=document.getElementById("doomsdayMarvel"),b=dsFrom===m?m:document.getElementById("doomsdayOpen");if(b) b.focus({preventScroll:true});
 }
 if(typeof document!=="undefined"){
   document.addEventListener("keydown",e=>{
@@ -9929,7 +9609,8 @@ if(typeof document!=="undefined"){
   });
   const wire=()=>{
     const b=document.getElementById("doomsdayOpen");
-    if(b&&!b.dataset.dsWired){b.dataset.dsWired="1";b.insertAdjacentHTML("afterbegin",`<span class="ds-cat-runes" aria-hidden="true">${dsRuneSvg(5,14)}${dsRuneSvg(9,14)}</span>`);b.addEventListener("click",dsOpen);}
+    if(b&&!b.dataset.dsWired){b.dataset.dsWired="1";b.insertAdjacentHTML("afterbegin",`<span class="ds-cat-runes" aria-hidden="true">${dsRuneSvg(5,14)}${dsRuneSvg(9,14)}</span>`);b.addEventListener("click",()=>{dsFrom=b;dsOpen();});
+      const m=document.getElementById("doomsdayMarvel");if(m) m.addEventListener("click",()=>{dsFrom=m;dsOpen();});}
   };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",wire);else wire();
   window.openDoomsday=dsOpen;
