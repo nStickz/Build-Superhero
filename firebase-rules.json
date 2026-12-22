@@ -20,6 +20,13 @@
         }
       }
     },
+    "dailyUsers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.isString() && newData.val().matches(/^[A-Z2-9]{12}$/)"
+      }
+    },
     "dailySaves": {
       "$code": {
         ".read": "auth != null",
