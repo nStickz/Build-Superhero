@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.2.0</title>
+<title>Build-A-Superhero 12.2.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -923,7 +923,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
   </div>
   <div class="head-tools">
-    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.2.0</span></button>
+    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.2.1</span></button>
     <button type="button" class="ok-snd" aria-pressed="true" title="Sound">Sound on</button>
   </div>
 </header>
@@ -1151,6 +1151,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.2.1</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
+<div class="changelog-subtitle">Clearer Daily Boss scores</div>
+<ul>
+<li><b>Daily Boss:</b> the end screen now explains how damage is worked out, shows the ratings behind every hit, and says when the day's rule changed one.</li>
+<li><b>Daily Boss:</b> the squares and the best team now agree with each other. Damage and boss health have not changed.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.2.0</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
 <div class="changelog-subtitle">Three daily games</div>
 <ul>
@@ -9340,7 +9348,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-compare b{display:block;font:400 28px/1.1 "Bangers",cursive;letter-spacing:.02em}.dl-compare span{color:var(--soft)}
 .dl-end{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.dl-foot,.dl-key{margin:0 0 14px;color:var(--soft);font-size:15px}
 .dl-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}.dl-table caption{padding:6px 0;text-align:left;font-weight:600}.dl-table th,.dl-table td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid #c9ced6}.dl-table thead th{border:0;color:var(--soft);font-weight:600}.dl-table th i{display:inline-block;width:12px;height:12px;margin-right:7px}
-.dl-table td b{white-space:nowrap}
+.dl-table td b{white-space:nowrap}.dl-table td small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small em{font-style:normal;font-weight:700;color:var(--ink)}.dl-table tfoot{font-size:18px}.dl-table tfoot th,.dl-table tfoot td{border-top:3px solid var(--ink)}
 .dl-clue{margin:0 0 10px;padding:8px 12px;background:var(--y)}
 .dl-ask{position:relative;margin:0 0 12px}.dl-ask label{display:block;margin-bottom:4px;font-weight:700}.dl-ask>div{display:flex;gap:8px}
 .dl-ask input,.dl-copy{flex:1;min-width:0;width:100%;min-height:48px;padding:8px 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 17px "Outfit",sans-serif}.dl-copy{min-height:110px;margin:0 0 12px}
@@ -9509,24 +9517,27 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     HIT.forEach(s=>{ const k=p.weak.includes(s)?3:s===p.block?0:1; sum+=k*h.s[s]; w+=k; });
     return sum/w;
   }
-  function hits(p,team){
+  /* each hero's own hit, what the day's rule did to it, and what it was worth in the end */
+  function strikes(p,team){
     const u=team.map(n=>uniOf(byName(n)));
     const out=team.map((n,i)=>{
-      let v=punch(p,n);
-      if(p.rule==="last"&&i===4||p.rule==="first"&&i===0) v*=2;
-      if(p.rule==="mixed"&&u.indexOf(u[i])<i) v*=.5;
-      if(p.rule==="crew"&&u.filter(x=>x===u[i]).length>1) v*=1.25;
-      if(p.rule==="frail"&&byName(n).s.Weakness>=60) v*=.5;
-      return Math.round(v);
+      const raw=punch(p,n); let v=raw,note="";
+      if(p.rule==="last"&&i===4||p.rule==="first"&&i===0){ v*=2; note="doubled"; }
+      if(p.rule==="mixed"&&u.indexOf(u[i])<i){ v*=.5; note="halved, "+u[i]+" again"; }
+      if(p.rule==="crew"&&u.filter(x=>x===u[i]).length>1){ v*=1.25; note="25% more, "+u[i]+" teammate"; }
+      if(p.rule==="frail"&&byName(n).s.Weakness>=60){ v*=.5; note="halved, weakness "+byName(n).s.Weakness; }
+      return {raw:Math.round(raw),hit:Math.round(v),note};
     });
-    if(p.rule==="weak"&&team.length===5) out[out.indexOf(Math.min(...out))]=0;
+    if(p.rule==="weak"&&team.length===5){ const low=out.reduce((a,b)=>b.hit<a.hit?b:a); low.hit=0; low.note="lowest, doesn't count"; }
     return out;
   }
+  const hits=(p,team)=>strikes(p,team).map(x=>x.hit);
   const sumOf=a=>a.reduce((x,y)=>x+y,0);
   /* health is set by the day's own teams: about one team in seven can win */
   function bossOdds(p){
     const all=[]; let top=null;
-    for(let k=0;k<243;k++){ let x=k; const t=p.offers.map(o=>{ const n=o[x%3]; x=Math.floor(x/3); return n; }); const d=sumOf(hits(p,t)); all.push(d); if(!top||d>top.dmg) top={dmg:d,team:t}; }
+    for(let k=0;k<243;k++){ let x=k; const t=p.offers.map(o=>{ const n=o[x%3]; x=Math.floor(x/3); return n; }); const f=strikes(p,t), d=sumOf(f.map(s=>s.hit)), own=sumOf(f.map(s=>s.raw)); all.push(d);
+      if(!top||d>top.dmg||d===top.dmg&&own>top.own) top={dmg:d,own,team:t}; } // when teams tie, show the one with the better heroes
     all.sort((a,b)=>b-a);
     return {hp:all[34],best:top,all};
   }
@@ -9881,20 +9892,26 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const tray=`<ol class="dl-team">${[0,1,2,3,4].map(i=>`<li>${g.team[i]?face(g.team[i])+`<span>${esc(g.team[i])}</span>`:`<span class="empty">${i+1}</span>`}</li>`).join("")}</ol>`;
     if(at.fight) return bossCard(p,100)+`<p class="dl-say" aria-live="polite">Here they go.</p>`+tray;
     (p.offers[k+1]||[]).forEach(n=>{ new Image().src=pic(n); });
-    return bossCard(p,100)+`<p class="dl-say" aria-live="polite">${note||"Build a team of five. You see three heroes at a time and take one."}</p>
+    return bossCard(p,100)+`<p class="dl-say" aria-live="polite">${note||`Take one hero from each group of three. Your five need ${bossOdds(p).hp} damage to win.`}</p>
       <h4>Pick ${k+1} of 5</h4><div class="dl-trio">${p.offers[k].map(n=>`<button type="button" data-act="pick" data-name="${esc(n)}">${face(n)}<b>${esc(n)}</b><small>${esc(byName(n).u)}</small></button>`).join("")}</div>${tray}`;
   }
   function bossResult(g){
     const p=g.p, h=hits(p,g.team), d=sumOf(h), o=bossOdds(p);
-    const q=g.team.map((n,i)=>{ const v=punch(p,n), better=p.offers[i].filter(x=>punch(p,x)>v).length; return better===0?"g":better===1?"y":"r"; }).join("");
+    /* a square says how good that pick was for this team: could either of the other two have done more damage? */
+    const q=g.team.map((n,i)=>{ if(n===o.best.team[i]) return "g"; const better=p.offers[i].filter(x=>sumOf(hits(p,g.team.map((t,k)=>k===i?x:t)))>d).length; return better===0?"g":better===1?"y":"r"; }).join("");
     return {h,d,o,q,w:d>=o.hp?1:0,s:share10(d,o.best.dmg),left:d>=o.hp?0:Math.max(1,Math.round(100*(1-d/o.hp)))};
   }
   function bossEnd(st,g,r){
     const p=g.p; if(g.team.length<5) return `<div class="dl-big small"><strong>${r.w?esc(p.boss)+" is beaten":esc(p.boss)+" survives"}</strong></div>${sqRow(r.q)}${endBar(st,"boss")}`;
-    const x=bossResult(g), good=x.o.best.team;
-    return bossCard(p,x.left)+`<div class="dl-big small"><strong>${r.w?esc(p.boss)+" is beaten":esc(p.boss)+" survives"}</strong><span>${r.w?`Your team did ${x.d} damage and needed ${x.o.hp}.`:`Down to ${x.left}% health. Your team did ${x.d} damage and needed ${x.o.hp}.`}</span></div>${sqRow(r.q)}
+    const x=bossResult(g), good=x.o.best.team, mine=strikes(p,g.team), top=strikes(p,good);
+    if(x.q!==r.q){ r.q=x.q; write(st); }
+    const cell=(n,s)=>`${esc(n)} <b>${s.hit?s.hit:`<s>${s.raw}</s>`}</b><small>${p.weak.map(w=>w+" "+byName(n).s[w]).join(", ")}</small>${s.note?`<small><em>${esc(s.note)}</em></small>`:""}`;
+    return bossCard(p,x.left)+`<div class="dl-big small"><strong>${r.w?esc(p.boss)+" is beaten":esc(p.boss)+" survives"}</strong><span>${r.w?`Your team did ${x.d} damage. ${esc(p.boss)} had ${x.o.hp} health.`:`Your team did ${x.d} damage. ${esc(p.boss)} had ${x.o.hp} health, so ${x.left}% is left.`}</span></div>${sqRow(r.q)}
       ${endBar(st,"boss")}
-      <table class="dl-table"><caption>The strongest team today does ${x.o.best.dmg} damage.</caption><thead><tr><th>Pick</th><th>Your team</th><th>Strongest team</th></tr></thead><tbody>${(b=>g.team.map((n,i)=>`<tr><th scope="row"><i class="${r.q[i]}"></i>${i+1}</th><td>${esc(n)} <b>${x.h[i]}</b></td><td>${esc(good[i])} <b>${b[i]}</b></td></tr>`).join(""))(hits(p,good))}</tbody></table>`;
+      <h4>How the damage adds up</h4>
+      <p class="dl-key">A hero's hit is the average of their ratings in ${esc(HIT.filter(s=>s!==p.block).join(", ").replace(/, ([^,]*)$/," and $1"))}. ${esc(and(p.weak))} count three times, so they matter most. ${esc(p.block)} is left out. Green means the best of your three choices, yellow the second best and red the worst.</p>
+      <table class="dl-table"><thead><tr><th>Pick</th><th>Your team</th><th>Best team today</th></tr></thead><tbody>${g.team.map((n,i)=>`<tr><th scope="row"><i class="${r.q[i]}"></i>${i+1}</th><td>${cell(n,mine[i])}</td><td>${cell(good[i],top[i])}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><th scope="row">Total</th><td><b>${x.d}</b></td><td><b>${x.o.best.dmg}</b></td></tr></tfoot></table>`;
   }
   function pick(n){
     const st=read(); if(played(st,at.day,"boss")||at.fight) return draw(); const g=game(st,at.day,"boss");
