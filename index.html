@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.5.0</title>
+<title>Build-A-Superhero 12.5.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -988,7 +988,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.5.0</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.5.1</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -1239,6 +1239,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.5.1</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
+<div class="changelog-subtitle">Harder Daily Trivia</div>
+<ul>
+<li><b>Harder questions:</b> the easiest ones are gone, over 100 tougher ones are in, and each question is a clear step up from the last.</li>
+<li><b>One chance:</b> get it wrong and you see the answer. Questions 4 and 5 have a hint if you want it, for half the points.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.5.0</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
 <div class="changelog-subtitle">Daily Trivia</div>
 <ul>
@@ -9473,7 +9481,7 @@ if(typeof document!=="undefined"){
 .dl-cap small{font-size:14px;color:var(--soft)}.dl-cap h3{margin:0;font:400 30px/1.05 "Bangers",cursive;letter-spacing:.02em;overflow-wrap:anywhere}.dl-cap p{margin:2px 0 10px;color:var(--soft)}
 .dl-now .dl-cap{margin-top:8px}
 .dl-btn{min-height:48px;padding:8px 18px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);font:700 16px/1.2 "Outfit",sans-serif;cursor:pointer}
-.dl-btn.main{background:var(--k);color:var(--kt)}.dl-btn:hover:not(:disabled){box-shadow:3px 3px 0 var(--ink)}.dl-btn:disabled{color:var(--soft);border-color:var(--mute);background:transparent;cursor:not-allowed}
+.dl-btn.main{background:var(--k);color:var(--kt)}@media(hover:hover){.dl-btn:hover:not(:disabled){box-shadow:3px 3px 0 var(--ink)}}.dl-btn:disabled{color:var(--soft);border-color:var(--mute);background:transparent;cursor:not-allowed}
 .dl-say{min-height:1.45em;margin:0 0 10px;font-size:17px}
 .dl-slots{display:grid;gap:6px}
 .dl-slot{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:4px 12px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);font:700 17px/1.2 "Outfit",sans-serif;text-align:left}
@@ -9702,288 +9710,344 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   }
 
   /* ---------- Daily Trivia ---------- */
+  /* The last two questions of a day come with a hint. SET goes up when the days are reshuffled, so a half-played game never lands on different questions. */
   /* Five lines a day, easiest first: question | answer | other answers that count, split by ; | why | hint, when a first letter won't do. Add new days at the end. */
-  const BANK=`What is the name of Mario's brother?|Luigi||Same mustache, green hat.|
-Which planet does Superman come from?|Krypton||It exploded when he was a baby.|
-Batman has Alfred. What was the name of Iron Man's computer butler?|Jarvis|j a r v i s;friday|He later became part of Vision.|
-What was Vegeta's title on his home planet?|Prince|the prince;prince of saiyans;saiyan prince;prince of all saiyans|He won't let anyone forget it.|
-What does Bilbo ask Gollum about in his unfair riddle? What is in his what?|Pocket|pockets;his pocket|The answer was the ring Gollum had lost.|
-Which Marvel villain snapped his fingers and wiped out half of all life?|Thanos||He needed all six Infinity Stones to do it.|
-What kind of animal is Splinter, who trains the Ninja Turtles?|Rat|a rat|He lives with them in the sewers of New York.|
-What do Bruce Wayne and the Hulk's human side have in common? Their first what?|Name|first name;names|Bruce Wayne and Bruce Banner.|
-In My Hero Academia, how many powers was Deku born with?|Zero|0;none;no powers;nothing;no|About 80 percent of people in his world have one.|It is less than one.
-Write "Erised" backward and you learn what the mirror in Harry Potter shows. What word is it?|Desire||It shows what you want most.|
-Which company makes the Spider-Man and Iron Man comics?|Marvel|marvel comics;disney|DC makes Superman and Batman.|
-Mario, Link and Pikachu fight each other in which game series?|Smash Bros|super smash bros;super smash brothers;smash brothers;smash;super smash|Nintendo's biggest heroes, all in one place.|
-What was Doctor Strange's job before he learned magic?|Surgeon|doctor;brain surgeon;neurosurgeon;surgery|A car crash ruined his hands.|
-Harry catches his train from platform nine and what?|Three quarters|3 4;three fourths;three quarter;9 3 4;nine and three quarters;34;3 quarters|You have to run at the wall.|
-All Might's power is rare because it can be passed on. What is it called? One For what?|All|one for all|Deku is the ninth person to hold it.|
-What do you call the everyday name a hero hides, like Clark Kent? A secret what?|Identity|secret identity;identities;id|Tony Stark gave his up on live TV.|
-What is the name of Han Solo's ship?|Millennium Falcon|millenium falcon;falcon;milennium falcon;the falcon|It's the fastest hunk of junk in the galaxy.|
-Which Ninja Turtle wears blue and usually leads?|Leonardo|leo|Raphael is red, Donatello purple and Michelangelo orange.|
-Doctor Strange beats Dormammu by repeating the same moment again and again. What is that called?|Time loop|a time loop;loop;time;timeloop;a loop|He keeps losing until Dormammu gives up.|
-A cheat code starts "up, up, down, down." Which direction comes next?|Left||The Konami code gave players 30 lives in Contra.|
-Who protects Gotham City at night?|Batman||He has been doing it since 1939.|
-What is the name of Ash's most famous Pokémon?|Pikachu||He refuses to go inside his ball.|
-Which team does Doctor Doom hate most?|Fantastic Four|the fantastic 4;fantastic 4;f4;ff|He and Reed Richards have been rivals since college.|
-What animal can Harry's godfather, Sirius Black, turn into?|Dog|a dog;black dog|He's named after the Dog Star.|
-Cloud from Final Fantasy VII fights which silver-haired villain?|Sephiroth|sepiroth;sephirot|His sword is longer than he is.|
-What does Mario eat to grow bigger?|Mushroom|mushrooms;super mushroom;red mushroom|Eating strange mushrooms is a good idea there, and only there.|
-Superman, Batman and Wonder Woman lead which team?|Justice League|justice league of america;jla|The Avengers are Marvel's version.|
-Harry can disappear with a special piece of clothing. What is it?|Cloak|invisibility cloak;invisible cloak;cape|It belonged to his father.|
-What could Ichigo from Bleach see even before he got his powers?|Ghosts|spirits;ghost;dead people;souls;the dead;spirit|It made for a strange childhood.|
-In the Avengers movies, who had Vision's body made?|Ultron||He wanted it for himself, and the Avengers stole it.|
-What does Darth Vader breathe through?|Mask|helmet;a mask;his helmet;suit;respirator|The suit is keeping him alive.|
-What must you be to lift Thor's hammer?|Worthy|be worthy;worthiness|Captain America managed it in the movies.|
-What is Ryu shouting when he throws a fireball in Street Fighter?|Hadouken|hadoken;haduken;hadouken;hadooken|Down, forward, punch.|
-Doctor Octopus has two arms and two legs of his own. How many metal arms does he add to match his name?|4|four|Eight in total, just like an octopus.|An octopus has eight. Do the math.
-The first Robin grew up and took a new hero name. What is it?|Nightwing|night wing|That's Dick Grayson. The second Robin became Red Hood.|
-What food do the Ninja Turtles love most?|Pizza|pizzas|It has been their favorite since the 1980s cartoon.|
-What color does Goku's hair turn when he first goes Super Saiyan?|Gold|yellow;blonde;blond;golden|Red and blue come much later.|
-Where do Gotham's strangest criminals get locked up?|Arkham Asylum|arkham|They never seem to stay long.|
-Which bounty hunter in green armor caught Han Solo?|Boba Fett|boba;bobba fett;fett|He delivered Han to Jabba frozen in carbonite.|
-As a boy in a prison camp, Magneto first used his powers to bend a metal what?|Gate|gates;a gate;fence;the gate;gate of a camp|He was being pulled away from his parents.|
-Which anime hero wears a straw hat and wants to be King of the Pirates?|Luffy||The show is One Piece.|
-What do Batman, Spider-Man and Superman all lose as children?|Parents|their parents;mom and dad;family;mother and father|All three were raised by someone else.|
-What do the toys in Toy Story do when a human walks in?|Freeze|stop moving;play dead;stop;stay still;freeze up;pretend;drop;fall down;lie down;go limp|Woody breaks the rule once, to scare Sid.|
-Which everyday object does Solid Snake hide inside?|Box|cardboard box;a box;a cardboard box;boxes|Guards really do walk past it.|
-Han Solo brags about 12 parsecs. A parsec doesn't measure time. What does it measure?|Distance|length|It's one of the most famous mix-ups in Star Wars.|
-Which princess is Mario always trying to save?|Peach|princess peach;princess toadstool;toadstool|Bowser never seems to learn.|
-Scooby-Doo and his friends drive a van. The Mystery what?|Machine|mystery machine|It's hard to miss, with those flowers.|
-Bucky Barnes came back as a frozen assassin. What was he called?|Winter Soldier||He was Captain America's best friend.|
-Which species is Chewbacca?|Wookiee|wookie;wooki;a wookiee;wookies|Always let them win.|
-What is the name of the newspaper where Clark Kent works?|Daily Planet|the planet;planet|Lois Lane is its star reporter.|
-What is the name of Batman's car?|Batmobile|the bat mobile;tumbler|There have been dozens of versions.|
-What does Naruto love to eat?|Ramen|noodles;ramen noodles;ichiraku ramen|He'd live at the ramen shop if he could.|
-How many Infinity Stones are there?|6|six|Space, Mind, Reality, Power, Time and Soul.|It is an even number under 10.
-Which game hero shocked players in 1986 by turning out to be a woman?|Samus|samus aran|Metroid kept it secret until the ending.|
-"Luke, I am your father" is a misquote. Which word does Vader really start with?|No||The real line is "No, I am your father."|It is the shortest way to disagree.
-Which red comic book hero has cut-off horns and a giant stone hand?|Hellboy|hell boy|He fights monsters, even though he looks like one.|
-In Among Us, what do you call the secret killer?|Impostor|imposter;the impostor;traitor|The crew wins by voting them out.|
-What gives Superman his powers?|The Sun|sun;sunlight;yellow sun;solar;our sun;the yellow sun|Krypton's sun was red, so he'd be ordinary at home.|
-Venom hates fire and one other thing. What is it?|Sound|noise;loud noise;loud noises;loud sounds;loud sound;sonic;sounds;sound waves;noises|It's why a church bell matters so much in his story.|
-The Ninja Turtles are named after four famous what?|Artists|painters;artist;renaissance artists;painter;italian artists;renaissance painters|Leonardo, Michelangelo, Raphael and Donatello.|
-Which villain looks like a clown and is Batman's biggest enemy?|Joker||He's the Clown Prince of Crime.|
-Which game hero raids tombs for treasure?|Lara Croft|lara;croft;tomb raider;nathan drake|She's been doing it since 1996.|
-Before movies and cartoons, where did Superman and Batman first appear? In what?|Comics|comic books;comic;comic book;a comic;a comic book|Superman was in 1938 and Batman in 1939.|
-What did Steve Rogers jump on to prove he was brave, before he had powers?|Grenade|a grenade;hand grenade;bomb;a bomb|It was a dummy, but he didn't know that.|
-The Avatar is reborn as fire, air, water, then earth. Aang is air. What was the Avatar before him?|Fire|fire nation;firebender;fire bender;roku;avatar roku|That was Roku. After Aang comes Korra, from the Water Tribe.|
-What is the name of the small, old, green Jedi who taught Luke?|Yoda|master yoda|Talks backward, he does.|
-Which villain flips a coin to make his choices?|Two-Face|harvey dent;twoface|One side of the coin is scarred, just like him.|
-Which type of Pokémon beats fire?|Water|rock;ground|Rock and ground types work too.|
-What is the name of the bad guy Perry the Platypus fights?|Doofenshmirtz|dr doofenshmirtz;doctor doofenshmirtz;heinz doofenshmirtz;doof;doofenschmirtz;doofenshmertz|His inventions all end in "-inator."|
-Captain America and Bucky fought in which war?|World War II|world war 2;ww2;wwii;second world war;world war two;the second world war;w w 2|Cap punched Hitler on the cover of his very first comic.|
-Which orange-suited anime hero turns Super Saiyan?|Goku||He'd rather be training right now.|
-What does Sonic collect?|Rings|ring;gold rings;golden rings;chaos emeralds;emeralds|Mario is the one with the coins.|
-What is the name of the golden, nervous robot in Star Wars?|C-3PO|c3po;c 3 po;see threepio;3po;threepio;c3p0|He speaks over six million languages.|
-Supergirl isn't Superman's sister. What is she?|Cousin|his cousin;cousins|She remembers growing up on Krypton.|
-Fire is the Human Torch and earth is the Thing. Which stretchy hero is water?|Mister Fantastic|mr fantastic;reed richards;reed;mr. fantastic|Invisible Woman gets air, because you can't see it.|
-Which wizard shouts, "You shall not pass"?|Gandalf|gandalf the grey;gandalf the gray|He says it to the Balrog on a bridge.|
-Which X-Man has to wear a visor because his eyes shoot beams?|Cyclops||He'd win any staring contest.|
-Homelander's cape looks like what famous object?|Flag|american flag;us flag;usa flag;united states flag;the us flag;america flag;stars and stripes|He's what a superhero might be like without a conscience.|
-Which villain controls plants and is Harley Quinn's closest friend?|Poison Ivy|ivy;pamela isley|Her kiss can kill.|
-In Fullmetal Alchemist, Edward lost a leg and an arm trying to bring back who?|Mother|his mother;his mom;mom;mum;his mum;their mother;their mom;trisha|The leg was the price for trying, and the arm saved his brother.|
-What is the opposite of a hero?|Villain|villian;bad guy;supervillain|Every good hero needs a good one.|
-Which house are Harry, Ron and Hermione in?|Gryffindor|griffindor;gryfindor|It's the house known for bravery.|
-How is Rick related to Morty?|Grandfather|grandpa;granddad;grandad;his grandfather;his grandpa;grandparent|He's the father of Morty's mom.|
-What color was the sun on Superman's home planet?|Red|a red sun;orange|A yellow sun is what makes him strong.|
-Marvel had a hero from Atlantis before DC had Aquaman. Who?|Namor|sub mariner;the sub mariner;submariner;prince namor|He first appeared in 1939.|
-Which hero has a golden lasso and bracelets that stop bullets?|Wonder Woman||Diana is an Amazon warrior.|
-In The Walking Dead, what are the survivors running from?|Zombies|walkers;zombie;the dead;walker;undead|The characters call them walkers.|
+  const BANK=`Harry can disappear with a special piece of clothing. What is it?|Cloak|invisibility cloak;invisible cloak;cape|It belonged to his father.|
 In Zelda, which musical instrument lets Link travel through time?|Ocarina|the ocarina;ocarina of time;flute|Ocarina of Time is one of his best-known adventures.|
-Who is Black Panther's genius little sister?|Shuri||She builds much of his technology.|
-Which cartoon detective has a hat full of tools and a niece who solves the cases?|Gadget|inspector gadget|Penny did most of the real work.|
-What kind of animal is Sonic?|Hedgehog|hedge hog;blue hedgehog|A very fast blue one.|
-What animal is Rocket from Guardians of the Galaxy?|Raccoon|racoon;trash panda;rocket raccoon|Just don't call him one.|
-Edna Mode hates one piece of superhero clothing. What is it?|Capes|cape|They get caught on things. "No capes!"|
-What is the name of Wonder Woman's island home?|Themyscira|paradise island;themiscyra;themyscera;themascira;temyscira|It's also been called Paradise Island.|
-Goku has a tail, a staff and a flying cloud. Which legendary king of animals inspired him?|Monkey King|sun wukong;wukong;the monkey king;monkey;son goku|He's the hero of the Chinese story Journey to the West.|
-What can Superman, Thor and Iron Man all do that Batman can't?|Fly|flying;flight|Batman glides, and only on the way down.|
-Which X-Men villain controls metal?|Magneto||Wolverine's skeleton is a real problem in that fight.|
-Which angry Spartan fights the Greek gods with blades on chains?|Kratos||Later he moves on to the Norse gods.|
-What is Superman's birth name on Krypton?|Kal-El|kal el;kalel;kal|His father is Jor-El.|
-How old was Yoda when he died, to the nearest hundred?|900|nine hundred;900 years;900 years old|"When 900 years old you reach, look as good you will not."|It is under 1,000, but not by much.
-What is Mario's job?|Plumber|plumbing;carpenter|He was a carpenter in his very first game.|
-Which older man popped up for a few seconds in most Marvel movies?|Stan Lee|stanley|He helped create many of the heroes.|
-Which villain uses gas to make people see their fears?|Scarecrow|jonathan crane|He was a professor who studied fear.|
-In the Teenage Mutant Ninja Turtles, who is the main villain with blades on his armor?|Shredder|the shredder;oroku saki|He leads the Foot Clan.|
-Which blue hero is the only one in Watchmen with real powers? Doctor who?|Manhattan|doctor manhattan;dr manhattan;jon osterman|The rest are just people in costumes, and that's the point.|
-Who is Batman's best-known young partner?|Robin||Several different kids have worn the costume.|
-What does Luffy's body stretch like?|Rubber|a rubber band;rubber band;gum;elastic|He ate the Gum-Gum Fruit.|
-What does S.H.I.E.L.D. boss Nick Fury wear on his face?|Eye patch|patch|In the movies, an alien that looks like a cat scratched him.|
-Which horse-riding ranger turns out to be the king in The Lord of the Rings?|Aragorn|strider;elessar|The third movie is named after his return.|
-Metal is made from earth. Which hero in Avatar used that to invent metalbending?|Toph|toph beifong|She found the bits of earth inside a metal cage.|
-Which jewel thief can't decide whether to rob Batman or kiss him?|Catwoman|cat woman;selina kyle;selina|She's quick, quiet and loves cats.|
-Which team does Professor X lead?|X-Men|xmen;the x-men;x man|They train at his school for mutants.|
-The walls in Attack on Titan keep out man-eating what?|Giants|titans;titan;giant|What the Titans really are is the show's big mystery.|
-Fill in the last ghost from Pac-Man: Blinky, Pinky, Inky and who?|Clyde||He's the one who doesn't rhyme.|
-Who did Spawn make a deal with to come back from the dead?|The Devil|devil;a devil;satan;malebolgia;a demon;demon;lucifer|He wanted to see his wife again, and the deal was a trick.|
-What kind of animal is Scooby-Doo?|Dog|great dane|He's a Great Dane, and not a brave one.|
-Kirby copies powers from his enemies. What does he do to them first?|Eats them|eat;eat them;swallow;swallow them;swallows;swallows them;inhale;inhales;inhale them;inhales them;eats;eating;eating them;swallowing;inhaling;suck them;sucks them|He gets whatever power they had.|
-What do Luke Skywalker and his father both lose in a fight?|Hand|a hand;their hand;hands;right hand;arm;an arm|Luke gets a mechanical one, just like his father.|
-Which hero is a lawyer by day and fights in Hell's Kitchen by night?|Daredevil||Matt Murdock can hear your heartbeat when you lie.|
-Green Lantern's ring uses willpower. What do his yellow-ringed enemies use?|Fear||Sinestro picks people who can scare others.|
-Clark Kent takes off his glasses. Who is he now?|Superman||Somehow the glasses have worked since 1938.|
-What bit Peter Parker?|Spider|a spider;radioactive spider|Miles Morales was bitten by one too.|
-What can Violet from The Incredibles make herself?|Invisible|invisibility;disappear;vanish;unseen|Her powers grow along with her confidence.|
-What is Voldemort most afraid of?|Death|dying;his death;dieing|It's why he split up his soul.|
-What kind of infection turns people into monsters in The Last of Us?|Fungus|fungal;cordyceps;mushroom;mushrooms;a fungus;fungi;fungal infection|It's based on a real one that infects ants.|
-What kind of animal is Donkey Kong?|Gorilla|ape;monkey|There's no donkey involved.|
-Hawkeye, Green Arrow and Katniss Everdeen all use which weapon?|Bow|bow and arrow;bow and arrows;bows;arrows;bow arrow;archery|Robin Hood would be proud.|
-What do Batman, Catwoman and Hawkgirl have in their names?|Animals|animal;an animal;animal names|Bat, cat and hawk.|
-The Deep from The Boys is a joke about which hero?|Aquaman||He talks to sea creatures, and it never ends well for them.|
-Which girlfriend of Spider-Man fell from a bridge?|Gwen Stacy|gwen|In another universe, she got the spider bite instead.|
-"With great power comes great" what?|Responsibility||It's the lesson Spider-Man learns from Uncle Ben.|
-Which hero in green saves Princess Zelda?|Link||Many people think he's called Zelda.|
-What does the Mandalorian almost never take off?|Helmet|his helmet;mask;armor|Breaking that rule is a serious matter for his people.|
-Which prince hunts Aang, then teaches him to firebend?|Zuko|prince zuko|His scar came from his own father.|
-Why did Ash end up with Pikachu? He was too what?|Late|slow;tardy;sleepy;asleep;tired;lazy;overslept|He overslept, and the normal starters were gone.|
-What do Batman, Spider-Man and Deadpool wear on their faces?|Mask|masks;cowl|It keeps the people they love safe.|
-What kind of creature guards the gold in The Hobbit?|Dragon|a dragon;smaug|His name is Smaug.|
-What kind of animal is Superman's pet, Krypto?|Dog|a dog;superdog|He has all the same powers.|
-Kratos fought the Greek gods. Which people's gods does he meet next?|Norse|viking;vikings;the norse;scandinavian;nordic;norse gods|That's where Thor comes in, and he isn't friendly.|
-Which Infinity Stone was hidden in Loki's scepter?|Mind|mind stone;the mind stone|It let him control people, which was the clue.|
-Which talking tree only ever says his own name?|Groot|i am groot;baby groot|"I am Groot" can mean almost anything.|
+What does the X-Man Gambit charge up and throw?|Cards|playing cards;card;a card;playing card;deck of cards|He can do it to almost any object, but cards look better.|
+Batman's enemy is called E. Nygma. Which word does that sound like?|Enigma|an enigma;enignma|It means a puzzle, which is right for the Riddler.|
+What is Killua's family business in Hunter x Hunter?|Killing|assassins;assassination;assassin;murder;assasins;assasin;hitmen;hired killers;killers;assassinations;assasination;killing people|Tourists take buses to look at their front gate.|
 What is the name of Harry Potter's owl?|Hedwig||She's a snowy owl.|
-What was Baymax from Big Hero 6 built to be? A what?|Nurse|healthcare companion;doctor;healthcare robot;medic;caregiver;health care;healthcare;medical robot|Hiro is the one who adds the armor.|
-Which Mortal Kombat fighter yells, "Get over here!"?|Scorpion||Then he pulls you in with a spear on a rope.|
-What does Reverse-Flash travel through to ruin Barry Allen's childhood?|Time||He went back and killed Barry's mother.|
-What do trainers throw to catch a Pokémon?|Poké Ball|pokeball;pokeballs;poke balls;ball|It works best when the Pokémon is tired.|
-How is Darth Vader related to Luke Skywalker?|Father|dad;he is his father;his father;his dad;parent;he's his father|Leia's too.|
-Which X-Men villain can look like anyone?|Mystique||Even her clothes are part of it.|
-Which bald billionaire is Superman's smartest enemy?|Lex Luthor|lex;luthor;luther;lex luther|He thinks Superman makes humans look small.|
-What are the Crystal Gems' bodies in Steven Universe made of?|Light|hard light;hologram;holograms;projected light|The gem itself is the only solid part.|
-What do people ride when they play Quidditch in Harry Potter?|Broom|broomstick;brooms;broomsticks|Harry got onto the team in his first year.|
-What is the first name of Batman's butler?|Alfred|alfred pennyworth;pennyworth|He raised Bruce when his parents died.|
-Tony Stark built his first suit in what kind of place?|Cave|a cave;prison;cavern|He was held captive and used scraps.|
-Which Teen Titan is Robin's alien girlfriend with orange skin?|Starfire|kory;koriandr|She learned English by kissing him.|
-Rorschach's mask in Watchmen looks like a test used by psychologists. What is on it?|Ink|inkblots;ink blots;inkblot;ink blot;blots;ink stains;blot;ink spots|The real test asks what you see in the shapes.|
-What do Superman, Batman and Thor all wear on their backs?|Cape|capes;a cape|Edna Mode would not approve.|
-In Death Note, what do you write in the notebook to kill someone?|Name|their name;a name;names;the name;persons name;someones name|You also have to picture their face.|
-In The Last of Us, what is special about Ellie? She is what?|Immune|immunity;shes immune;she is immune|Joel is hired to take her across the country.|
-Which board game do Professor X and Magneto play together?|Chess||They're old friends who disagree about humans.|
-Which small farm town did Superman grow up in?|Smallville||It's in Kansas.|
-What kind of creature is Shrek?|Ogre|ogres|Ogres are like onions.|
-Which creature calls the One Ring "my precious"?|Gollum|smeagol;smeagul;golum|He was called Sméagol before the ring ruined him.|
-Which word turns a boy named Billy into a grown-up superhero?|Shazam|captain marvel|He still thinks like a kid afterward.|
-What does Hellboy break off his own head?|Horns|his horns;horn|He'd rather choose who he is.|
-Superman, Captain America, Spider-Man, Deadpool. Who was created second?|Captain America|cap|1938, 1941, 1962 and 1991.|
-What green rock makes Superman weak?|Kryptonite|green kryptonite|It comes from his destroyed home planet.|
-What is Loki the god of?|Mischief|trickery;tricks;lies;chaos|Tricks are his specialty.|
-What color is Hellboy?|Red||He's a demon who was raised by humans.|
-Where in time was Samurai Jack sent?|Future|the future;the far future;forward;far future|The villain Aku sent him there.|
-Superman was created in 1938. Which sailor hero with big arms beat him by nine years?|Popeye|popeye the sailor;popeye the sailor man|He arrived in 1929.|
-Thor carries a hammer. What does Captain America carry?|Shield||He throws it almost as often as he hides behind it.|
-Shrek says ogres have layers. Which vegetable does he compare them to?|Onion|onions;an onion|Donkey would have preferred cake.|
-Which spiky-shelled king keeps kidnapping Princess Peach?|Bowser|king koopa;koopa;king bowser;bowser koopa|He's still trying to marry her.|
-Quicksilver is to Marvel as who is to DC?|Flash||Both are known for running.|
-The S in Shazam stands for Solomon. Which gift does that wise king give?|Wisdom|knowledge;intelligence;being wise|Hercules covers the strength.|
-Which Avenger fights with a bow and arrow?|Hawkeye||DC's best-known archer is Green Arrow.|
-Which element does Aang bend first in Avatar: The Last Airbender?|Air|wind|It's right there in the title.|
-What does Clark Kent do for a living?|Reporter|journalist;journalism;news reporter;writer;reporting|He writes for the Daily Planet.|
-When Mega Man beats a boss, what does he take?|Weapon|weapons;his weapon;their weapon;power;powers;their power;the weapon;ability;abilities;their weapons;his power|Picking the right order is half the game.|
-What does Gojo from Jujutsu Kaisen keep covered?|Eyes|his eyes;eye;the eyes|They see so much that it tires him.|
-Which anime hero wins every fight with one punch?|Saitama|one punch man;one-punch man|He's a hero for fun.|
-What color does Beast Boy stay, whatever animal he becomes?|Green||He's the shapeshifter in Teen Titans.|
-What metal is Captain America's shield made from?|Vibranium||It comes from Wakanda.|
-Which villain turned to crime to save his frozen wife?|Mr. Freeze|mister freeze;freeze;victor fries;mr freeze|Nora is waiting for a cure.|
-What does "Game Over" in Dark Souls say instead? "You" what?|Died|you died;dead;you dead|Players see it a lot.|
-Which yellow game character eats dots and runs from ghosts?|Pac-Man|ms pac man;ms pacman|He first showed up in 1980.|
-Which Batman villain carries a trick umbrella?|Penguin|oswald cobblepot|It hides guns, blades and more.|
-Where does Frodo have to take the ring to destroy it?|Mount Doom|mt doom;mordor;volcano;a volcano;the volcano|Only the fire that made it can melt it.|
-Wanda Maximoff's twin brother is a super-fast hero. What is he called?|Quicksilver|pietro;pietro maximoff|DC's version of that power is the Flash.|
-In Adventure Time, Finn may be the last what?|Human|human being;person;humans|Everyone else is candy, fire, ice or something stranger.|
-What piece of jewelry does Frodo have to destroy?|Ring|the one ring;one ring|It was made by the dark lord Sauron.|
-Which country does Black Panther rule?|Wakanda||It hides its technology from the world.|
-How does One Punch Man feel after his fights?|Bored|disappointed;empty;boredom;sad;unsatisfied;unfulfilled|He wants an opponent who can make him try.|
-Which monster hunter is also known as the Witcher?|Geralt|geralt of rivia|He'd rather be playing cards.|
-Lois Lane, Lex Luthor, Lana Lang, Jimmy Olsen. Who breaks the pattern?|Jimmy Olsen|jimmy;olsen;jimmy olson|L.L. shows up again and again in Superman's life.|
-Which toy says, "To infinity and beyond"?|Buzz Lightyear|buzz|At first he believes he's a real space ranger.|
-What lights up the sky when Gotham needs Batman?|Bat-Signal|bat signal;signal;the signal;bat light;bat symbol;bat sign;bat logo;searchlight;spotlight|Commissioner Gordon keeps it on the police station roof.|
-What is the name of the AI who helps Master Chief in Halo?|Cortana||Microsoft later gave its voice assistant the same name.|
-In Demon Slayer, what does Tanjiro carry his sister in?|Box|a box;wooden box;a wooden box;backpack|Nezuko became a demon, and sunlight kills them.|
-The nine Ringwraiths used to be what?|Kings|king;men;humans;human;human kings;kings of men;human rulers;rulers|Nine rings were given to Men, and look what happened.|
-What is the Marvel hero with the claws and the big sideburns called?|Wolverine||His claws come out from between his knuckles.|
-Which fighter in Mortal Kombat freezes people?|Sub-Zero|subzero;frost|The name gives it away.|
-What kind of animal is Perry, the secret agent in Phineas and Ferb?|Platypus|a platypus|He's a pet by day.|
-In Solo Leveling, Jinwoo raises an army of what?|Shadows|shadow;shadow soldiers;the dead;undead;shadow army|He started out as the weakest hunter of all mankind.|
-In her classic origin, what was Wonder Woman shaped from?|Clay|mud|Her mother made her, and the gods gave her life.|
-What kind of animal is Pikachu based on?|Mouse|mice;squirrel|It's officially the Mouse Pokémon.|
-What kind of animal is Sonic's best friend, Tails?|Fox|a fox|He has two tails and spins them to fly.|
-What was the Death Star built to blow up?|Planets|planet;a planet;entire planets;whole planets|It proves it on Leia's home world.|
-What did Thanos have to give up to get the Soul Stone? Give her name.|Gamora|his daughter;daughter|You must lose someone you love.|
-Harley Quinn didn't start in comics. Where did she first appear?|Cartoon|tv;television;tv show;batman the animated series;a cartoon;animated series;the cartoon;animation;cartoons;tv series;show;a tv show;animated show|She was made up for the 1992 Batman cartoon.|
-Which hero can shrink to the size of an insect and talk to ants?|Ant-Man|the wasp;wasp|He keeps his full strength when he's small.|
-What color are the bad guys' lightsabers in Star Wars?|Red|crimson|Purple belongs to Mace Windu, a Jedi.|
-Naruto wants to lead his village. What is that job called?|Hokage|the hokage|He never stops telling people about it.|
-Which green dinosaur does Mario ride?|Yoshi||He'll eat almost anything.|
-Rufus from Kim Possible is a pink, hairless animal. A naked what?|Mole rat|mole;molerat;naked mole rat|He lives in Ron's pocket.|
-In which game do you mine blocks and build anything you like?|Minecraft||It's one of the best-selling games ever.|
-What does Wonder Woman's lasso make people tell?|Truth|the truth;tell the truth|It's called the Lasso of Truth.|
-What was "over 9,000" about Goku?|Power level|his power level;power;powerlevel;strength;his power|Vegeta's shout became one of the internet's oldest jokes.|
-Toph from Avatar can bend earth. What can't she do?|See|seeing;she cant see;sight;look|She feels the world through her feet.|
-Peter Parker, Bruce Banner, Reed Richards, Tony Stark. Whose name breaks the pattern?|Tony Stark|tony;iron man;stark|Stan Lee loved matching initials.|
-What do wizards in Harry Potter use to cast spells?|Wand|wands;magic wand|The wand chooses the wizard.|
-Batman and Iron Man have no powers. What do they both have a lot of?|Money|cash;wealth;gadgets;tech;technology;riches;brains;intelligence|It's how they can afford the gadgets.|
-What can't Luffy do, even though he's a pirate?|Swim|swimming;he cant swim|Anyone who eats a Devil Fruit sinks like a stone.|
-Spider-Man works for a newspaper boss who hates him. What is the boss's last name?|Jameson|j jonah jameson;jonah jameson;jonah;j j jameson|J. Jonah Jameson wants pictures of Spider-Man.|
-In Batman Beyond, someone new wears the suit because Bruce Wayne is too what?|Old|aged;elderly|He guides Terry McGinnis from the cave.|
-Who lives in a pineapple under the sea?|SpongeBob|spongebob squarepants;sponge bob;gary|His snail Gary lives there too.|
-Which city does Superman protect?|Metropolis||Batman has Gotham.|
-Which X-Man can't touch anyone without hurting them?|Rogue|anna marie|Her touch takes your energy, memories and powers.|
-Who is Gon looking for in Hunter x Hunter?|Father|his father;his dad;dad;ging;ging freecss|He becomes a Hunter to find him.|
-Who trained Obi-Wan Kenobi in the movies?|Qui-Gon Jinn|qui gon;quigon;quigon jinn;qui gon gin;yoda;quai gon jinn|Yoda taught him as a child too.|
-Which hero is really Tony Stark?|Iron Man|ironman|He told the whole world at a press conference.|
-Which green Minecraft monster sneaks up and explodes?|Creeper|creepers|Listen for the hiss.|
-What animal is on the Gryffindor crest?|Lion|a lion|Slytherin has a snake.|
-What did Bane famously break?|Batman's back|back;his back;batmans spine;spine;batman;the bat|He tired Batman out first by freeing everyone in Arkham.|
-Goku and Vegeta join into one fighter with a mix of their names. Give one of his names.|Gogeta|vegito;vegetto;vegeto|Gogeta comes from a dance, Vegito from earrings.|
-Which DC hero is known as the fastest man alive?|Flash||His lightning bolt gives him away.|
-How many Dragon Balls do you need to make a wish?|7|seven|Then the dragon Shenron appears.|It is an odd number under 10.
-Mario first appeared in a game named after another character. Which one?|Donkey Kong|dk;donky kong|In 1981 Mario was just called Jumpman.|
-Gandalf the Grey comes back from the dead as Gandalf the what?|White|gandalf the white|He takes the place that Saruman lost.|
-Which X-Man could catch Mystique in disguise just by using his nose?|Wolverine||She copies looks, not smells.|
-What color is the Hulk?|Green||He was gray in his very first comic, though.|
-What is the last name of the superhero family in The Incredibles?|Parr|the parrs;incredible;parrs|Bob, Helen, Violet, Dash and Jack-Jack.|
-Invincible's powers come from his father. What is his father's hero name?|Omni-Man|omniman;nolan;nolan grayson|He comes from another planet.|
-Which hero has beaten Superman with planning, money and kryptonite?|Batman||He keeps a piece of it just in case.|
-The Witcher has a steel sword for people. What metal is the one for monsters?|Silver||Silver is what really hurts the monsters he hunts.|
-What does Pikachu attack with?|Electricity|lightning;thunder;thunderbolt;electric;shock;electric shock;thunder shock;thundershock;bolts;volt tackle|It's stored in those red cheeks.|
-Mark Grayson is the teenage son of Omni-Man. What is his own hero name?|Invincible|the invincible|He takes some terrible beatings for someone with that name.|
-What was Harley Quinn's job when she met the Joker?|Psychiatrist|doctor;therapist;psychologist;psychiatry;shrink|She was supposed to be treating him.|
-The Tesseract is a blue cube with an Infinity Stone inside. Which stone?|Space|space stone;the space stone|That's why it can open doors across the universe.|
-What is the name of the computer who runs the tests in Portal?|GLaDOS|glados;gladdos;gladys|She holds a grudge.|
-Which DC hero can talk to fish?|Aquaman||He's the king of Atlantis.|
-Which X-Man controls the weather?|Storm||Lightning included.|
-Legolas is an elf. What is his friend Gimli?|Dwarf|a dwarf;dwarves|Their friendship surprised both peoples.|
-In Horizon Zero Dawn, the animals Aloy hunts are really what?|Machines|robots;machine;robot;mechanical;metal|She lives long after our world has ended.|
-Who does Sasuke from Naruto want revenge on?|Itachi|his brother;brother;itachi uchiha;big brother;older brother|He wiped out their family. The full reason comes out much later.|
-What vegetable makes Popeye strong?|Spinach||Straight from the can.|
-Which Marvel hero never stops talking and knows he's in a movie?|Deadpool||He talks straight to the audience.|
-What color is Link's best-known outfit in Zelda?|Green|green tunic|He's worn plenty of blue lately, though.|
-What is the real name of "Baby Yoda"?|Grogu||He was already about 50 when we met him.|
-Martian Manhunter is one of the strongest heroes. What ordinary thing hurts him?|Fire|flames;flame;heat|A match can worry him.|
-What is the name of Harry Potter's school?|Hogwarts|hogwarts school|He gets his letter on his eleventh birthday.|
-Which villain leaves riddles at his crimes?|Riddler|edward nygma;edward nigma|Question marks are his calling card.|
-Danny Phantom is half human and half what?|Ghost|phantom;a ghost;ghosts|An accident in his parents' lab did it.|
-What does Kakashi from Naruto always keep covered?|Mouth|face;his face;his mouth;lower face;eye;his eye;an eye;left eye;nose|Even his students try to find out what's under the mask.|
 The Triforce stands for Power, Wisdom and what?|Courage|bravery|Courage goes with Link.|
-What weapon does a Jedi use?|Lightsaber|light saber;lightsabre;light sabre;laser sword|Jedi build their own.|
-What does Ben 10 use to turn into aliens?|Watch|omnitrix;the omnitrix;a watch;wristwatch|It's called the Omnitrix.|
+In the Avengers movies, who had Vision's body made?|Ultron||He wanted it for himself, and the Avengers stole it.|
+Superman, Captain America, Spider-Man, Deadpool. Who was created second?|Captain America|cap|1938, 1941, 1962 and 1991.|
+What is the name of the curse inside Yuji in Jujutsu Kaisen?|Sukuna|ryomen sukuna;sakuna;sukana|He's called the King of Curses.|
+What animal spirit is sealed inside Naruto?|Fox|nine tailed fox;9 tailed fox;nine tails;kurama;a fox;kyuubi|It has nine tails.|
+What does Hellboy break off his own head?|Horns|his horns;horn|He'd rather choose who he is.|
+Doctor Strange beats Dormammu by repeating the same moment again and again. What is that called?|Time loop|a time loop;loop;time;timeloop;a loop|He keeps losing until Dormammu gives up.|
+Metal is made from earth. Which hero in Avatar used that to invent metalbending?|Toph|toph beifong|She found the bits of earth inside a metal cage.|
+Which real fungus is behind the infection in The Last of Us?|Cordyceps|cordecyps;cordiceps;cordyseps;cordycep;chordyceps;ophiocordyceps|In nature, it takes over ants.|
 Which Marvel hero is blind but fights better than most people who can see?|Daredevil||His other senses do the work.|
-What was Barry Allen hit by to become the Flash?|Lightning|lightning bolt;a lightning bolt;lightening;bolt of lightning;chemicals|It hit him in his lab, along with a lot of chemicals.|
-What big green gem does Knuckles guard?|Master Emerald|emerald;an emerald;chaos emerald;the master emerald;the emerald|It keeps his island floating in the sky.|
-What does Spider-Man shoot from his wrists?|Webs|web;webbing;spider webs;spiderwebs;web fluid|He invented the web shooters himself in the comics.|
-What piece of jewelry gives Green Lantern his powers?|Ring|power ring;green ring;a ring|Without it, he's an ordinary person.|
-What kills demons in Demon Slayer besides a special sword?|Sunlight|sun;the sun;light;daylight;wisteria|They only come out at night.|
-What did the Professor add by accident to make the Powerpuff Girls? Chemical what?|Chemical X|x|He only wanted sugar, spice and everything nice.|
-Snape's Patronus matches Harry's mother's. Which animal is it?|Doe|deer;a doe;a deer;female deer|It shows he never stopped loving her.|
-Which cartoon rabbit asks, "What's up, Doc?"|Bugs Bunny|bugs|He's usually chewing a carrot when he says it.|
-What is the name of Han Solo's big, hairy co-pilot?|Chewbacca|chewy;chewie;chewbaca|Han understands every growl.|
-What does Green Lantern's ring run on?|Willpower|will;will power;his will|If his focus slips, so does the ring.|
+Which small farm town did Superman grow up in?|Smallville||It's in Kansas.|
+Which comic about Spartan soldiers has a number for its title?|300|three hundred|It's how many of them stood against a huge army.|
+What was Kylo Ren's birth name?|Ben Solo|ben;benjamin solo|He's the son of Han and Leia.|
+Which one-eyed villain is Robin obsessed with in Teen Titans?|Slade|deathstroke;slade wilson;death stroke|In the comics he's called Deathstroke.|
+What does the Mandalorian almost never take off?|Helmet|his helmet;mask;armor|Breaking that rule is a serious matter for his people.|
+What was Baymax from Big Hero 6 built to be? A what?|Nurse|healthcare companion;doctor;healthcare robot;medic;caregiver;health care;healthcare;medical robot|Hiro is the one who adds the armor.|
+What is the kingdom in The Legend of Zelda called?|Hyrule|high rule|Zelda is its princess.|
+Which Robin was killed by the Joker, then came back as Red Hood?|Jason Todd|jason|Readers voted by phone on whether he would live.|
+What color was the Hulk in his very first comic?|Gray|grey|The ink kept printing in uneven shades, so they changed it.|
+What can't Luffy do, even though he's a pirate?|Swim|swimming;he cant swim|Anyone who eats a Devil Fruit sinks like a stone.|
+When Mega Man beats a boss, what does he take?|Weapon|weapons;his weapon;their weapon;power;powers;their power;the weapon;ability;abilities;their weapons;his power|Picking the right order is half the game.|
+What does Reverse-Flash travel through to ruin Barry Allen's childhood?|Time||He went back and killed Barry's mother.|
+What did the Avengers eat after the Battle of New York?|Shawarma|schwarma;shwarma;shawerma;chawarma;swarma|It was Tony's idea, and nobody says a word.|
+Hellboy's big stone hand is called the Right Hand of what?|Doom|right hand of doom;the right hand of doom|It could be the key to ending the world.|
+What is the name of Han Solo's ship?|Millennium Falcon|millenium falcon;falcon;milennium falcon;the falcon|It's the fastest hunk of junk in the galaxy.|
+What is the name of the newspaper where Clark Kent works?|Daily Planet|the planet;planet|Lois Lane is its star reporter.|
+What did Steve Rogers jump on to prove he was brave, before he had powers?|Grenade|a grenade;hand grenade;bomb;a bomb|It was a dummy, but he didn't know that.|
+What does the death god Ryuk love to eat?|Apples|apple;an apple|He goes a bit crazy without them.|
+What number is Master Chief?|117|john 117;spartan 117;one seventeen;one one seven;john one one seven|His first name is John.|Three digits. The first two are the same.
+What is the first name of Batman's butler?|Alfred|alfred pennyworth;pennyworth|He raised Bruce when his parents died.|
+Which bounty hunter in green armor caught Han Solo?|Boba Fett|boba;bobba fett;fett|He delivered Han to Jabba frozen in carbonite.|
+Which thunder god defends Earth in Mortal Kombat?|Raiden|rayden;lord raiden;ryden|He's the one in the wide straw hat.|
+Asterix is small and clever. Who is his huge best friend?|Obelix|obelisk;obalix|He fell into the magic potion as a baby.|
+In WandaVision, what is the name of the town Wanda takes over?|Westview|west view|She turns it into one TV show after another.|
+Which country does Black Panther rule?|Wakanda||It hides its technology from the world.|
+Green Lantern's ring uses willpower. What do his yellow-ringed enemies use?|Fear||Sinestro picks people who can scare others.|
+What is the name of the bad guy Perry the Platypus fights?|Doofenshmirtz|dr doofenshmirtz;doctor doofenshmirtz;heinz doofenshmirtz;doof;doofenschmirtz;doofenshmertz|His inventions all end in "-inator."|
+Which scientist fights aliens with a crowbar in Half-Life?|Gordon Freeman|freeman;gordon;dr freeman|He never says a word.|
+What is the metal in the Mandalorian's armor called?|Beskar|beskar steel;bescar;beskard|It can stop a lightsaber.|
+Which spy joined the Avengers and shares her name with a deadly spider?|Black Widow|natasha romanoff;natasha;natasha romanov|Natasha Romanoff was trained in Russia.|
+Which Teen Titan is Robin's alien girlfriend with orange skin?|Starfire|kory;koriandr|She learned English by kissing him.|
+Which monster hunter is also known as the Witcher?|Geralt|geralt of rivia|He'd rather be playing cards.|
+Batman's and Superman's mothers have the same first name. What is it?|Martha||It stopped a fight between them in one movie.|
+What are the two words of the killing curse in Harry Potter?|Avada Kedavra|avadakedavra;abra kadabra;avada kadavra;avada;kedavra;avada kedabra;avra kedavra;ava kedavra|Harry is the only known person to survive it.|
+Which Marvel hero never stops talking and knows he's in a movie?|Deadpool||He talks straight to the audience.|
+How many swords does Zoro from One Piece fight with?|3|three|The third one goes in his mouth.|
+Which TV reporter is the Ninja Turtles' best human friend?|April O'Neil|april;april oneal;april o neal|In the first comics, she worked in a lab.|
+What does DC stand for?|Detective Comics|detective;detective comic|So "DC Comics" really says "comics" twice.|
+What is the name of the city where Lando is in charge?|Cloud City|bespin;cloud|It floats above a gas planet.|
+Which type of Pokémon beats fire?|Water|rock;ground|Rock and ground types work too.|
+Harry catches his train from platform nine and what?|Three quarters|3 4;three fourths;three quarter;9 3 4;nine and three quarters;34;3 quarters|You have to run at the wall.|
+Peter Parker, Bruce Banner, Reed Richards, Tony Stark. Whose name breaks the pattern?|Tony Stark|tony;iron man;stark|Stan Lee loved matching initials.|
+What scatters across the street when Bruce Wayne's mother is shot?|Pearls|pearl necklace;necklace;her pearls;her necklace;pearl;beads;jewelry;her pearl necklace|Nearly every movie shows it.|
+Which Demon Slayer fighter wears a boar's head?|Inosuke|inosuke hashibira;hashibira inosuke;inoske;inosukay|He was raised by boars.|
+What does Luffy's body stretch like?|Rubber|a rubber band;rubber band;gum;elastic|He ate the Gum-Gum Fruit.|
 What does the computer in Portal promise you at the end of the tests?|Cake|a cake;the cake|"The cake is a lie."|
-What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only his healing let him survive it.|`.split("\n"), ASKS=5, QUIZZES=Math.floor(BANK.length/ASKS);
-  const triviaPuzzle=day=>({d:(day-1)%QUIZZES});
+Spider-Man works for a newspaper boss who hates him. What is the boss's last name?|Jameson|j jonah jameson;jonah jameson;jonah;j j jameson|J. Jonah Jameson wants pictures of Spider-Man.|
+What is the name of the monkey villain in The Powerpuff Girls?|Mojo Jojo|mojo;mojojojo;mojo jo jo|He was the Professor's lab chimp.|
+Wonder Woman's creator also helped invent a machine. Her lasso is a clue. Which?|Lie detector|polygraph;a lie detector;polygraph machine;lie detector test;truth machine;lie detecter;lie detector machine;truth detector|His blood pressure test became part of the modern one.|
+Hawkeye, Green Arrow and Katniss Everdeen all use which weapon?|Bow|bow and arrow;bow and arrows;bows;arrows;bow arrow;archery|Robin Hood would be proud.|
+Who is Gon looking for in Hunter x Hunter?|Father|his father;his dad;dad;ging;ging freecss|He becomes a Hunter to find him.|
+What does Luigi use to catch ghosts?|Vacuum|vacuum cleaner;a vacuum;poltergust;hoover;vaccum;vaccuum;vacume;vacuum gun|It's called the Poltergust.|
+What is Frodo's glowing blue sword called?|Sting|the sting|It glows when orcs are near.|
+Tony Stark built Ultron in the movies. Which hero built him in the comics?|Hank Pym|ant man;pym;henry pym;dr pym;hank;giant man;dr hank pym;yellowjacket|He was the first Ant-Man.|
+Danny Phantom is half human and half what?|Ghost|phantom;a ghost;ghosts|An accident in his parents' lab did it.|
+In Demon Slayer, what does Tanjiro carry his sister in?|Box|a box;wooden box;a wooden box;backpack|Nezuko became a demon, and sunlight kills them.|
+What is Black Panther's real name?|T'Challa|tchalla;t challa;chala|He became king after his father was killed.|
+What kind of bird is Dumbledore's pet, Fawkes?|Phoenix|a phoenix;pheonix;phenix;pheonex|Its tears can heal wounds.|
+What is the name of Tintin's little white dog?|Snowy|milou;snowie|He's called Milou in French.|
+Batman and Iron Man have no powers. What do they both have a lot of?|Money|cash;wealth;gadgets;tech;technology;riches;brains;intelligence|It's how they can afford the gadgets.|
+What does Goku shout when he fires his most famous blast?|Kamehameha|kame hame ha;kamehamaha;kamahamaha|He learned it from Master Roshi.|
+Kratos fought the Greek gods. Which people's gods does he meet next?|Norse|viking;vikings;the norse;scandinavian;nordic;norse gods|That's where Thor comes in, and he isn't friendly.|
+Han Solo brags about 12 parsecs. A parsec doesn't measure time. What does it measure?|Distance|length|It's one of the most famous mix-ups in Star Wars.|
+What is Harley Quinn's full real first name?|Harleen|harleen quinzel;harleen francis quinzel;harlene;harlene quinzel|Say Harleen Quinzel fast and you'll hear it.|
+What was the Death Star built to blow up?|Planets|planet;a planet;entire planets;whole planets|It proves it on Leia's home world.|
+In the Teenage Mutant Ninja Turtles, who is the main villain with blades on his armor?|Shredder|the shredder;oroku saki|He leads the Foot Clan.|
+The detective hunting Light in Death Note goes by a single letter. Which?|L|el;l lawliet|He sits in a crouch and eats cake all day.|
+Which company causes the zombie outbreaks in Resident Evil?|Umbrella|umbrella corporation;umbrella corp;the umbrella corporation|Its logo looks just like its name.|
+What villain name does Miles Morales's uncle use?|Prowler|the prowler|Uncle Aaron didn't know who he was chasing.|
+What is the real name of "Baby Yoda"?|Grogu||He was already about 50 when we met him.|
+Tony Stark built his first suit in what kind of place?|Cave|a cave;prison;cavern|He was held captive and used scraps.|
+In Fullmetal Alchemist, Alphonse's soul lives inside a suit of what?|Armor|armour;suit of armor;metal;metal armor|He can't eat, sleep or feel.|
+A poor merchant in Avatar keeps losing his cart. What is he selling?|Cabbages|cabbage;his cabbages|"My cabbages!"|
+A tiny trickster bothers Superman until he says his own name how?|Backward|backwards;in reverse;reverse;reversed;wrong|Try saying Mr. Mxyzptlk the other way around.|
+Which X-Man controls the weather?|Storm||Lightning included.|
+Which prince hunts Aang, then teaches him to firebend?|Zuko|prince zuko|His scar came from his own father.|
+Turn the M on Mario's hat upside down. Which rival do you get?|Wario|w|His name plays on the Japanese word for bad.|
+Judge Dredd's famous line is "I am the" what?|Law|the law;i am the law|In his city, police are also judge and jury.|
+What is the name of Wonder Woman's mother?|Hippolyta|hipolyta;hippolita;hypolita;queen hippolyta;hippolytta;hypolyta;hipolita|She's queen of the Amazons.|
+What animal is on the Gryffindor crest?|Lion|a lion|Slytherin has a snake.|
+What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only his healing let him survive it.|
+Which Attack on Titan hero can turn into a Titan himself?|Eren|eren yeager;eren jaeger;aaron;eran;erin|It's a shock to him too.|
+The mask in V for Vendetta shows a real man from history. Who?|Guy Fawkes|fawkes;guy fawks;guy faux;guy fox;guy fawke|He tried to blow up the British Parliament in 1605.|
+What is the name of Link's horse?|Epona|eppona;apona;ipona|You call her by playing a song.|
+Mark Grayson is the teenage son of Omni-Man. What is his own hero name?|Invincible|the invincible|He takes some terrible beatings for someone with that name.|
+Venom hates fire and one other thing. What is it?|Sound|noise;loud noise;loud noises;loud sounds;loud sound;sonic;sounds;sound waves;noises|It's why a church bell matters so much in his story.|
+Why did Ash end up with Pikachu? He was too what?|Late|slow;tardy;sleepy;asleep;tired;lazy;overslept|He overslept, and the normal starters were gone.|
+Which order made the clones turn on the Jedi? Order what?|66|order 66;sixty six;order sixty six|Only a few Jedi survived it.|Two digits, both the same.
+What is the Penguin's last name?|Cobblepot|oswald cobblepot;cobble pot;cobb;oz cobb;cobblepott;cobbelpot|His family was once among the richest in Gotham.|
+Which villain uses gas to make people see their fears?|Scarecrow|jonathan crane|He was a professor who studied fear.|
+What was Vegeta's title on his home planet?|Prince|the prince;prince of saiyans;saiyan prince;prince of all saiyans|He won't let anyone forget it.|
+Who did Spawn make a deal with to come back from the dead?|The Devil|devil;a devil;satan;malebolgia;a demon;demon;lucifer|He wanted to see his wife again, and the deal was a trick.|
+What is the name of Thor's hammer?|Mjolnir|mjolner;mjollnir;mjolnr;mjornir;mjonir;myolnir;mjolinir;miolnir;meow meow;mewmew;mew mew|Darcy calls it "Mew-mew."|
+Which legendary Pokémon was Mewtwo cloned from?|Mew|mew 1;mew one|Fans once believed one was hidden under a truck.|
+Which game hero raids tombs for treasure?|Lara Croft|lara;croft;tomb raider;nathan drake|She's been doing it since 1996.|
+Which Ninja Turtle wears blue and usually leads?|Leonardo|leo|Raphael is red, Donatello purple and Michelangelo orange.|
+What does the S on Superman's chest stand for on his home planet?|Hope||It's really his family crest.|
+What is Magneto's first name when his friend Charles talks to him?|Erik|eric;erik lehnsherr;magnus;max|Erik Lehnsherr, in the movies.|
+Which planet was blown up in front of Princess Leia?|Alderaan|alderan;aldaraan;alderon;alderann;alduran;aldoran|It was her home.|
+The walls in Attack on Titan keep out man-eating what?|Giants|titans;titan;giant|What the Titans really are is the show's big mystery.|
+What does Green Lantern's ring run on?|Willpower|will;will power;his will|If his focus slips, so does the ring.|
+A Skyrim guard used to be an adventurer until he took an arrow where?|Knee|the knee;in the knee;to the knee;in his knee|It became one of gaming's most repeated lines.|
+What is the name of Captain Marvel's cat in the movies?|Goose|chewie|It's named after a character in Top Gun, and it isn't really a cat.|
+What is the name of Raven's demon father in Teen Titans?|Trigon|trygon;tregon;trigun|He wants to use her to reach Earth.|
+Which house are Harry, Ron and Hermione in?|Gryffindor|griffindor;gryfindor|It's the house known for bravery.|
+What did Bane famously break?|Batman's back|back;his back;batmans spine;spine;batman;the bat|He tired Batman out first by freeing everyone in Arkham.|
+The Tesseract is a blue cube with an Infinity Stone inside. Which stone?|Space|space stone;the space stone|That's why it can open doors across the universe.|
+What are the Crystal Gems' bodies in Steven Universe made of?|Light|hard light;hologram;holograms;projected light|The gem itself is the only solid part.|
+What is the underwater city in BioShock called?|Rapture|the rapture|It was built for people who hated being told what to do.|
+Homelander's cape looks like what famous object?|Flag|american flag;us flag;usa flag;united states flag;the us flag;america flag;stars and stripes|He's what a superhero might be like without a conscience.|
+Bucky Barnes came back as a frozen assassin. What was he called?|Winter Soldier||He was Captain America's best friend.|
+Which game hero shocked players in 1986 by turning out to be a woman?|Samus|samus aran|Metroid kept it secret until the ending.|
+Which monster killed Superman in the 1990s comics?|Doomsday|dooms day|They killed each other at the same moment, and it made the news.|
+Which friend of the Ninja Turtles fights in a hockey mask?|Casey Jones|casey;kasey jones;casey jone|He carries a golf bag full of sports gear.|
+What does Naruto love to eat?|Ramen|noodles;ramen noodles;ichiraku ramen|He'd live at the ramen shop if he could.|
+Which board game do Professor X and Magneto play together?|Chess||They're old friends who disagree about humans.|
+What was Han Solo frozen in?|Carbonite|carbon;carbonate;karbonite|Jabba hung him on the wall.|
+What is Green Arrow's real name?|Oliver Queen|oliver;ollie queen;ollie|He learned to shoot while stranded on an island.|
+What is the alien alliance Master Chief fights in Halo?|Covenant|the covenant;convenant;covenent|They think humans insult their gods.|
+Which element does Aang bend first in Avatar: The Last Airbender?|Air|wind|It's right there in the title.|
+Which species is Chewbacca?|Wookiee|wookie;wooki;a wookiee;wookies|Always let them win.|
+What is Nightcrawler's main power?|Teleporting|teleportation;teleport;teleports;teleporter;bamf|He leaves a puff of smoke behind.|
+Which blue hero is the only one in Watchmen with real powers? Doctor who?|Manhattan|doctor manhattan;dr manhattan;jon osterman|The rest are just people in costumes, and that's the point.|
+Which city does Nightwing protect?|Bludhaven|blood haven;bloodhaven;bludhavn;blud haven;bluehaven|It's right next to Gotham, and even worse.|
+Invincible's powers come from his father. What is his father's hero name?|Omni-Man|omniman;nolan;nolan grayson|He comes from another planet.|
+What is Aang's flying bison called?|Appa|apa;oppa|He sheds a lot in spring.|
+What is the name of the computer who runs the tests in Portal?|GLaDOS|glados;gladdos;gladys|She holds a grudge.|
+Which woman runs the Suicide Squad?|Amanda Waller|waller;amanda;walker|She puts bombs in their heads to keep them in line.|
+Marvel's main comic universe has a number. Earth-what?|616|earth 616;six one six;six sixteen|The movies use a different number, whatever Mysterio says.|Three digits. The first and last are the same.
+What kind of animal is Superman's pet, Krypto?|Dog|a dog;superdog|He has all the same powers.|
+Which X-Man can't touch anyone without hurting them?|Rogue|anna marie|Her touch takes your energy, memories and powers.|
+What is the wizard prison in Harry Potter called?|Azkaban|askaban;azcaban|Sirius Black was the first known to break out alone.|
+Which team came first, the Avengers or the Justice League?|Justice League|the justice league;justice league of america;jla|1960, three years before the Avengers.|
+What is the name of the yellow triangle villain in Gravity Falls?|Bill Cipher|bill;bill cypher;cipher;bill sypher|He's been watching from the very first episode.|
+Which bald billionaire is Superman's smartest enemy?|Lex Luthor|lex;luthor;luther;lex luther|He thinks Superman makes humans look small.|
+Batman has Alfred. What was the name of Iron Man's computer butler?|Jarvis|j a r v i s;friday|He later became part of Vision.|
+Who leads the fight against the heroes in The Boys? Billy who?|Butcher|billy butcher;william butcher|It's personal for him.|
+Who becomes the Avatar after Aang?|Korra|kora;avatar korra;cora|She grew up in the Southern Water Tribe.|
+What is the name of Boba Fett's father?|Jango|jango fett;django;django fett;jengo fett|The whole clone army was copied from him.|
+Where does Frodo have to take the ring to destroy it?|Mount Doom|mt doom;mordor;volcano;a volcano;the volcano|Only the fire that made it can melt it.|
+In Horizon Zero Dawn, the animals Aloy hunts are really what?|Machines|robots;machine;robot;mechanical;metal|She lives long after our world has ended.|
+Harley Quinn didn't start in comics. Where did she first appear?|Cartoon|tv;television;tv show;batman the animated series;a cartoon;animated series;the cartoon;animation;cartoons;tv series;show;a tv show;animated show|She was made up for the 1992 Batman cartoon.|
+Goku and Vegeta join into one fighter with a mix of their names. Give one of his names.|Gogeta|vegito;vegetto;vegeto|Gogeta comes from a dance, Vegito from earrings.|
+The Punisher started out as an enemy of which hero?|Spider-Man|spiderman;spidey;peter parker|He was tricked into hunting him.|
+Which hero in green saves Princess Zelda?|Link||Many people think he's called Zelda.|
+Rick Grimes leads the survivors in The Walking Dead. What was his job before?|Police|policeman;cop;police officer;sheriff;deputy;sheriffs deputy;officer;sheriff deputy;law enforcement|He woke up from a coma to find the world had ended.|
+Which small, furry creatures help beat the Empire on Endor?|Ewoks|ewok;eewoks;ewoks|They do it with logs, rocks and rope.|
+Marvel had a hero from Atlantis before DC had Aquaman. Who?|Namor|sub mariner;the sub mariner;submariner;prince namor|He first appeared in 1939.|
+What drug makes Bane so strong? A Spider-Man villain has the same name.|Venom|the venom|Tubes pump it straight into his head.|
+What does Clark Kent do for a living?|Reporter|journalist;journalism;news reporter;writer;reporting|He writes for the Daily Planet.|
+What kills demons in Demon Slayer besides a special sword?|Sunlight|sun;the sun;light;daylight;wisteria|They only come out at night.|
+What is the name of Kratos's son?|Atreus|loki;boy;atrius|Kratos mostly just calls him "Boy."|
+What does the villain in The Incredibles call himself?|Syndrome|buddy;buddy pine;incrediboy;sindrome|He was once Mr. Incredible's biggest fan.|
+Which Egyptian moon god gives Moon Knight his powers?|Khonshu|konshu;khonsu;khonchu;konshoo;conshu;khonshoo|He's also the voice that won't leave him alone.|
+Which fighter in Mortal Kombat freezes people?|Sub-Zero|subzero;frost|The name gives it away.|
+The first Robin grew up and took a new hero name. What is it?|Nightwing|night wing|That's Dick Grayson. The second Robin became Red Hood.|
+The nine Ringwraiths used to be what?|Kings|king;men;humans;human;human kings;kings of men;human rulers;rulers|Nine rings were given to Men, and look what happened.|
+Goku has a tail, a staff and a flying cloud. Which legendary king of animals inspired him?|Monkey King|sun wukong;wukong;the monkey king;monkey;son goku|He's the hero of the Chinese story Journey to the West.|
+Logan isn't Wolverine's birth name. What is his real first name?|James|james howlett;james hudson;jim;jimmy;james logan howlett|He was born James Howlett, back in the 1800s.|
+What kind of animal is Splinter, who trains the Ninja Turtles?|Rat|a rat|He lives with them in the sewers of New York.|
+In Fullmetal Alchemist, Edward lost a leg and an arm trying to bring back who?|Mother|his mother;his mom;mom;mum;his mum;their mother;their mom;trisha|The leg was the price for trying, and the arm saved his brother.|
+The Witcher has a steel sword for people. What metal is the one for monsters?|Silver||Silver is what really hurts the monsters he hunts.|
+Thor's hammer was destroyed. What is his axe called?|Stormbreaker|storm breaker|Its handle is made from Groot's arm.|
+What was Cyborg's favorite sport before his accident?|Football|american football|Victor Stone was a star player.|
+What lights up the sky when Gotham needs Batman?|Bat-Signal|bat signal;signal;the signal;bat light;bat symbol;bat sign;bat logo;searchlight;spotlight|Commissioner Gordon keeps it on the police station roof.|
+What was Doctor Strange's job before he learned magic?|Surgeon|doctor;brain surgeon;neurosurgeon;surgery|A car crash ruined his hands.|
+In Adventure Time, Finn may be the last what?|Human|human being;person;humans|Everyone else is candy, fire, ice or something stranger.|
+What planet did Luke Skywalker grow up on?|Tatooine|tatooin;tattooine;tatoine;tatuine;tatooween;tattoine|It has two suns.|
+Which flower seller's death in Final Fantasy VII shocked players?|Aerith|aeris;aerith gainsborough;aeris gainsborough;aireth;earith|Many players tried for years to bring her back.|
+What kind of animal is Sonic's best friend, Tails?|Fox|a fox|He has two tails and spins them to fly.|
+Superman has a hideout called the Fortress of what?|Solitude|fortress of solitude|It's usually hidden in the Arctic.|
+Who leads the evil robots against Optimus Prime?|Megatron||His side is called the Decepticons.|
+Which X-Man could catch Mystique in disguise just by using his nose?|Wolverine||She copies looks, not smells.|
+What light, strong metal is Frodo's shirt of armor made of?|Mithril|mythril;mithrill;mithral;mythrill|It was worth more than the whole Shire.|
+What metal is Captain America's shield made from?|Vibranium||It comes from Wakanda.|
+What was Harley Quinn's job when she met the Joker?|Psychiatrist|doctor;therapist;psychologist;psychiatry;shrink|She was supposed to be treating him.|
+In Solo Leveling, Jinwoo raises an army of what?|Shadows|shadow;shadow soldiers;the dead;undead;shadow army|He started out as the weakest hunter of all mankind.|
+Cloud from Final Fantasy VII fights which silver-haired villain?|Sephiroth|sepiroth;sephirot|His sword is longer than he is.|
+Which wizard was hiding as Ron's pet rat?|Peter Pettigrew|wormtail;pettigrew;peter;worm tail;petigrew;peter petigrew|He was missing a toe, and so was the rat.|
+Which team does Doctor Doom hate most?|Fantastic Four|the fantastic 4;fantastic 4;f4;ff|He and Reed Richards have been rivals since college.|
+Fill in the last ghost from Pac-Man: Blinky, Pinky, Inky and who?|Clyde||He's the one who doesn't rhyme.|
+What is the last name of the superhero family in The Incredibles?|Parr|the parrs;incredible;parrs|Bob, Helen, Violet, Dash and Jack-Jack.|
+What is the reindeer doctor in One Piece called?|Chopper|tony tony chopper;tony chopper;tony|He ate a fruit that made him part human.|
+What is the name of the giant spider Frodo meets near Mordor?|Shelob|shelab;shelobb;she lob;schelob|Sam drives her off with a sword and a light.|
+What does Ben 10 use to turn into aliens?|Watch|omnitrix;the omnitrix;a watch;wristwatch|It's called the Omnitrix.|
+What is the name of Sonic's egg-shaped enemy?|Eggman|robotnik;dr robotnik;doctor robotnik;dr eggman;doctor eggman;ivo robotnik|He's also called Dr. Robotnik.|
+What is Superman's birth name on Krypton?|Kal-El|kal el;kalel;kal|His father is Jor-El.|
+Tony Stark's daughter loves him how many times over?|3000|three thousand;3 thousand;3000 times;3 000|"I love you 3000" was something the actor's own kids said.|A round number, over 1,000.
+What are Naruto's rival Sasuke's red eyes called?|Sharingan|sharigan;sharringan;sharingun;the sharingan;sharinan;mangekyo sharingan|They can copy almost any move.|
+In Death Note, what do you write in the notebook to kill someone?|Name|their name;a name;names;the name;persons name;someones name|You also have to picture their face.|
+Blade hunts vampires. What is he half of?|Vampire|vampires;half vampire;dhampir|His mother was bitten just before he was born.|
+Which very short lord wants to marry Fiona in Shrek?|Farquaad|lord farquaad;farquad;lord farquad;farquard;lord farquard|He needed a princess to become king.|
+Which Jedi carries a purple lightsaber?|Mace Windu|windu;mace;mase windu|Samuel L. Jackson asked for the color so he could find himself in battle.|
+Superman first appeared on a comic cover in 1938. What was he lifting over his head?|Car|a car;automobile;a green car;green car|A good copy has sold for millions.|
+In The Last of Us, what is special about Ellie? She is what?|Immune|immunity;shes immune;she is immune|Joel is hired to take her across the country.|
+What is Voldemort most afraid of?|Death|dying;his death;dieing|It's why he split up his soul.|
+Which green fighter raised Goku's son Gohan like his own?|Piccolo|picolo;piccollo;pickolo;ma junior|He started out as Goku's enemy.|
+What color is Azula's fire in Avatar?|Blue||It burns hotter than anyone else's.|
+Which gorilla is one of the Flash's enemies?|Grodd|gorilla grodd;grod;gorilla grod|He can control minds.|
+Naruto wants to lead his village. What is that job called?|Hokage|the hokage|He never stops telling people about it.|
+What does SpongeBob cook for a living?|Krabby Patties|krabby patty;crabby patties;crabby patty;burgers;burger;patties;hamburgers;patty;hamburger|The recipe is a secret worth stealing.|
+Lois Lane, Lex Luthor, Lana Lang, Jimmy Olsen. Who breaks the pattern?|Jimmy Olsen|jimmy;olsen;jimmy olson|L.L. shows up again and again in Superman's life.|
+Which giant eats whole planets?|Galactus|galacticus|The Silver Surfer finds them for him.|
+What is the name of Gandalf's great white horse?|Shadowfax|shadow fax;shadowfacts;shadofax|No other horse can keep up with him.|
+How many Infinity Stones are there?|6|six|Space, Mind, Reality, Power, Time and Soul.|
+What is the name of Wonder Woman's island home?|Themyscira|paradise island;themiscyra;themyscera;themascira;temyscira|It's also been called Paradise Island.|
+Who is He-Man's skull-faced enemy?|Skeletor|skelator|He wants the power of Castle Grayskull.|
+Which girl does the Witcher raise as his own daughter?|Ciri|cirilla;siri;cirri|She can jump between worlds.|
+What is the name of the strongest soldier in Attack on Titan?|Levi|levi ackerman;captain levi;livai;leevi;ackerman|He's also obsessed with cleaning.|
+What do Luke Skywalker and his father both lose in a fight?|Hand|a hand;their hand;hands;right hand;arm;an arm|Luke gets a mechanical one, just like his father.|
+Who is Black Panther's genius little sister?|Shuri||She builds much of his technology.|
+Who does Sasuke from Naruto want revenge on?|Itachi|his brother;brother;itachi uchiha;big brother;older brother|He wiped out their family. The full reason comes out much later.|
+Rorschach's mask in Watchmen looks like a test used by psychologists. What is on it?|Ink|inkblots;ink blots;inkblot;ink blot;blots;ink stains;blot;ink spots|The real test asks what you see in the shapes.|
+Which villain has lived for centuries by bathing in the Lazarus Pits?|Ra's al Ghul|ras al ghul;raz al ghul;ras al gul;raish al ghul;ras;ra s al ghul;ras al goul;raas al ghul;rhas al ghul;raz al gul|Batman has a son with his daughter.|
+Before movies and cartoons, where did Superman and Batman first appear? In what?|Comics|comic books;comic;comic book;a comic;a comic book|Superman was in 1938 and Batman in 1939.|
+Which hero is a lawyer by day and fights in Hell's Kitchen by night?|Daredevil||Matt Murdock can hear your heartbeat when you lie.|
+Martian Manhunter is one of the strongest heroes. What ordinary thing hurts him?|Fire|flames;flame;heat|A match can worry him.|
+Which useless Pokémon turns into Gyarados?|Magikarp|magicarp;majikarp;magic carp|It can only splash around until then.|
+Goku's Saiyan name, Kakarot, is a joke about which vegetable?|Carrot|carrots;a carrot|Most Saiyan names hide a vegetable.|
+Which angry Spartan fights the Greek gods with blades on chains?|Kratos||Later he moves on to the Norse gods.|
+What animal can Harry's godfather, Sirius Black, turn into?|Dog|a dog;black dog|He's named after the Dog Star.|
+Which girlfriend of Spider-Man fell from a bridge?|Gwen Stacy|gwen|In another universe, she got the spider bite instead.|
+What do Bakugo's hands do in My Hero Academia?|Explode|explosions;explosion;blow up;explodes;blast;make explosions;create explosions;they explode;blasts;exploding;sweat|His sweat works like a chemical explosive.|
+After the Joker shot her, what name did Barbara Gordon use as a computer expert?|Oracle|the oracle|She helped every hero in the city from her chair.|
+Edna Mode hates one piece of superhero clothing. What is it?|Capes|cape|They get caught on things. "No capes!"|
+Which everyday object does Solid Snake hide inside?|Box|cardboard box;a box;a cardboard box;boxes|Guards really do walk past it.|
+Which wizard betrays Gandalf and works for Sauron?|Saruman|saruman the white;sarumon;saruman white|He started out as the leader of the wizards.|
+Which unstoppable X-Men villain is Professor X's stepbrother?|Juggernaut|cain marko;the juggernaut;jugernaut;juggernaught|Nothing stops him once he starts running.|
+Which masked hero's movie did the Waynes see the night they were killed?|Zorro|the mark of zorro;mark of zorro;zoro|He's rich, wears black and has a cave.|
+What color is Hellboy?|Red||He's a demon who was raised by humans.|
+What is the name of the AI who helps Master Chief in Halo?|Cortana||Microsoft later gave its voice assistant the same name.|
+Which Infinity Stone was hidden in Loki's scepter?|Mind|mind stone;the mind stone|It let him control people, which was the clue.|
+Which creature of fire drags Gandalf down into the dark?|Balrog|a balrog;the balrog;balrogg;ballrog|The dwarves woke it by digging too deep.|
+What was the first ship of Luffy's crew called? The Going what?|Merry|going merry;mary;going mary;the going merry|The crew gave it a funeral.|
+What kind of animal is Perry, the secret agent in Phineas and Ferb?|Platypus|a platypus|He's a pet by day.|
+Which word turns a boy named Billy into a grown-up superhero?|Shazam|captain marvel|He still thinks like a kid afterward.|
+All Might's power is rare because it can be passed on. What is it called? One For what?|All|one for all|Deku is the ninth person to hold it.|
+Fire is the Human Torch and earth is the Thing. Which stretchy hero is water?|Mister Fantastic|mr fantastic;reed richards;reed;mr. fantastic|Invisible Woman gets air, because you can't see it.|
+What is the Emperor's Sith name in Star Wars? Darth who?|Sidious|darth sidious;siddious;sideous;cidious;insidious|He hid in plain sight as Palpatine.|
+Which city does Superman protect?|Metropolis||Batman has Gotham.|
+What can Frozone from The Incredibles make?|Ice|snow;cold|He needs some water in the air to do it.|
+What could Ichigo from Bleach see even before he got his powers?|Ghosts|spirits;ghost;dead people;souls;the dead;spirit|It made for a strange childhood.|
+Superman was created in 1938. Which sailor hero with big arms beat him by nine years?|Popeye|popeye the sailor;popeye the sailor man|He arrived in 1929.|
+Which serial killer becomes Carnage?|Cletus Kasady|cletus;kasady;cletus cassidy;cletus kassidy;cassidy;kletus kasady;cletus cassady|He shared a cell with Venom's host.|
+Which X-Men villain controls metal?|Magneto||Wolverine's skeleton is a real problem in that fight.|
+The Ninja Turtles are named after four famous what?|Artists|painters;artist;renaissance artists;painter;italian artists;renaissance painters|Leonardo, Michelangelo, Raphael and Donatello.|
+Snape's Patronus matches Harry's mother's. Which animal is it?|Doe|deer;a doe;a deer;female deer|It shows he never stopped loving her.|
+Which monster is number 1 in the Pokédex?|Bulbasaur|bulbasor;bulbosaur;balbasaur;bulbasour|Pikachu is number 25.|
+What is the name of the planet Invincible's father comes from?|Viltrum|viltrim;veltrum;viltrumite;vultrum|His people are called Viltrumites.|
+Which villain leaves riddles at his crimes?|Riddler|edward nygma;edward nigma|Question marks are his calling card.|
+Which Mortal Kombat fighter yells, "Get over here!"?|Scorpion||Then he pulls you in with a spear on a rope.|
+Which X-Man becomes the Phoenix?|Jean Grey|jean;jean gray|The power is almost impossible to control.|
+What is the name of Voldemort's snake?|Nagini|naginni;nagani;nagina|She carries a piece of his soul.|
+Who is the first and most powerful demon in Demon Slayer?|Muzan|kibutsuji muzan;muzan kibutsuji;kibutsuji;musan|He's looking for a way to survive the sun.|
+Mario first appeared in a game named after another character. Which one?|Donkey Kong|dk;donky kong|In 1981 Mario was just called Jumpman.|
+What did the Joker fall into that changed how he looks?|Chemicals|acid;chemical;chemical waste;a vat of acid;vat of acid;toxic waste;vat of chemicals;a vat of chemicals;chemical vat;vat|It's his best-known origin, though he tells many different stories.|
+Who gave her life for the Soul Stone in Avengers: Endgame?|Black Widow|natasha;natasha romanoff;natasha romanov|She fought Hawkeye for the right to do it.|
+What does Yuji eat at the start of Jujutsu Kaisen?|Finger|a finger;fingers;sukunas finger;a cursed finger;cursed finger|It belonged to a king of curses.|
+What does Spawn's demon enemy, the Violator, disguise himself as?|Clown|a clown;the clown|He's about as funny as you'd expect.|
+What is the name of the golden, nervous robot in Star Wars?|C-3PO|c3po;c 3 po;see threepio;3po;threepio;c3p0|He speaks over six million languages.|
+What did Thanos have to give up to get the Soul Stone? Give her name.|Gamora|his daughter;daughter|You must lose someone you love.|
+What kind of infection turns people into monsters in The Last of Us?|Fungus|fungal;cordyceps;mushroom;mushrooms;a fungus;fungi;fungal infection|It's based on a real one that infects ants.|
+What does Negan from The Walking Dead call his bat?|Lucille|lucile;lucil;lucy|It was his wife's name.|
+Which giant-brained alien sits in a robot's belly and fights the Ninja Turtles?|Krang|kraang;crang|He's from Dimension X.|
+Where do Gotham's strangest criminals get locked up?|Arkham Asylum|arkham|They never seem to stay long.|
+Where in time was Samurai Jack sent?|Future|the future;the far future;forward;far future|The villain Aku sent him there.|
+What does Gojo from Jujutsu Kaisen keep covered?|Eyes|his eyes;eye;the eyes|They see so much that it tires him.|
+Who trained Obi-Wan Kenobi in the movies?|Qui-Gon Jinn|qui gon;quigon;quigon jinn;qui gon gin;yoda;quai gon jinn|Yoda taught him as a child too.|
+Spider-Man first appeared in a comic called Amazing what?|Fantasy|amazing fantasy|It was issue 15, and the series was being canceled.|
+Which creature calls the One Ring "my precious"?|Gollum|smeagol;smeagul;golum|He was called Sméagol before the ring ruined him.|
+What was "over 9,000" about Goku?|Power level|his power level;power;powerlevel;strength;his power|Vegeta's shout became one of the internet's oldest jokes.|
+The Deep from The Boys is a joke about which hero?|Aquaman||He talks to sea creatures, and it never ends well for them.|
+Loki isn't really Odin's son. What kind of giant was he born as?|Frost|frost giant;ice giant;ice;jotun;frost giants;a frost giant|Odin found him as a baby after a battle.|
+What was the Ice King's real first name in Adventure Time?|Simon|simon petrikov|A crown gave him power and took his mind.|
+Legolas is an elf. What is his friend Gimli?|Dwarf|a dwarf;dwarves|Their friendship surprised both peoples.|
+What is on fire in place of Ghost Rider's head?|Skull|a skull;his skull;flaming skull|He made a deal with the devil.|
+What was Barry Allen hit by to become the Flash?|Lightning|lightning bolt;a lightning bolt;lightening;bolt of lightning;chemicals|It hit him in his lab, along with a lot of chemicals.|
+What animal is Sailor Moon's guide, Luna?|Cat|a cat;black cat|She has a crescent moon on her forehead.|
+What is the name of the lady Mario saved in the first Donkey Kong?|Pauline|paulina;lady|She's now the mayor of New Donk City.|
+Which X-Men villain can look like anyone?|Mystique||Even her clothes are part of it.|
+What does Kakashi from Naruto always keep covered?|Mouth|face;his face;his mouth;lower face;eye;his eye;an eye;left eye;nose|Even his students try to find out what's under the mask.|
+What was Voldemort's name when he was a student?|Tom Riddle|tom marvolo riddle;tom;riddle;tom riddel|Rearrange the letters of his full name and you get his new one.|
+The S in Shazam stands for Solomon. Which gift does that wise king give?|Wisdom|knowledge;intelligence;being wise|Hercules covers the strength.|
+Which company runs the tests in Portal? Something Science.|Aperture|aperture science;aperature;apeture;aperture laboratories|An aperture is an opening, much like a portal.|
+Which Batman villain carries a trick umbrella?|Penguin|oswald cobblepot|It hides guns, blades and more.|
+Which horse-riding ranger turns out to be the king in The Lord of the Rings?|Aragorn|strider;elessar|The third movie is named after his return.|
+Mermaid Man in SpongeBob is a joke about which real superhero?|Aquaman||He talks to sea life and wears orange.|
+What big yellow bird do people ride in Final Fantasy?|Chocobo|chocobos;choccobo;chockobo|They come in other colors too.|
+Which country does Doctor Doom rule?|Latveria|lateveria;latvaria;latvia;laterveria|You won't find it on a real map.|
+Which spiky-shelled king keeps kidnapping Princess Peach?|Bowser|king koopa;koopa;king bowser;bowser koopa|He's still trying to marry her.|
+Which villain controls plants and is Harley Quinn's closest friend?|Poison Ivy|ivy;pamela isley|Her kiss can kill.|
+What does Bilbo ask Gollum about in his unfair riddle? What is in his what?|Pocket|pockets;his pocket|The answer was the ring Gollum had lost.|
+How many evil exes must Scott Pilgrim defeat?|7|seven|He only wanted a date with Ramona.|It is an odd number under 10.
+Wolverine's first comic appearance was in a fight with which green hero?|Hulk|the hulk;the incredible hulk;incredible hulk|He was sent by the Canadian government in 1974.|
+Which villain flips a coin to make his choices?|Two-Face|harvey dent;twoface|One side of the coin is scarred, just like him.|
+Who looks after Ellie in The Last of Us?|Joel|joel miller|He only took the job to get paid.|
+What did the Professor add by accident to make the Powerpuff Girls? Chemical what?|Chemical X|x|He only wanted sugar, spice and everything nice.|
+Zenitsu from Demon Slayer fights best when he is what?|Asleep|sleeping;unconscious;sleep;knocked out;sleepy;scared;passed out|Awake, he's scared of everything.|
+Black Panther first appeared in whose comic?|Fantastic Four|the fantastic four;fantastic 4;the fantastic 4|He invited them to his country, then hunted them as a test.|
+Which X-Man has to wear a visor because his eyes shoot beams?|Cyclops||He'd win any staring contest.|
+How does One Punch Man feel after his fights?|Bored|disappointed;empty;boredom;sad;unsatisfied;unfulfilled|He wants an opponent who can make him try.|
+What hot drink does Zuko's Uncle Iroh love?|Tea|jasmine tea;ginseng tea;green tea|He ends up with his own tea shop.|
+What food with a slice missing is said to have inspired Pac-Man's shape?|Pizza|a pizza;cheese;pie;pizza pie|His creator told the story himself.|
+All four Ninja Turtles wore the same mask color in their first comics. Which?|Red||The cartoon gave each a color so kids could tell them apart.|
+In The Walking Dead, what are the survivors running from?|Zombies|walkers;zombie;the dead;walker;undead|The characters call them walkers.|
+What is Ryu shouting when he throws a fireball in Street Fighter?|Hadouken|hadoken;haduken;hadouken;hadooken|Down, forward, punch.|
+What is Peter Porker, the Spider-Ham?|Pig|a pig;hog;swine|He was a spider bitten by a pig.|
+Voldemort wanted his soul in seven parts, with one still in his body. How many objects did he need?|6|six|Seven parts, minus the one in himself.|Seven parts, but one of them never left his body.
+What does He-Man's scared pet tiger turn into? Battle what?|Cat|battle cat;battlecat|His name is Cringer the rest of the time.|
+How is Rick related to Morty?|Grandfather|grandpa;granddad;grandad;his grandfather;his grandpa;grandparent|He's the father of Morty's mom.|
+Wanda Maximoff's twin brother is a super-fast hero. What is he called?|Quicksilver|pietro;pietro maximoff|DC's version of that power is the Flash.|
+Which piece of clothing sets Dobby the house-elf free?|Sock|a sock;socks;clothes;clothing|An elf is free once the owner hands over clothes.|
+In her classic origin, what was Wonder Woman shaped from?|Clay|mud|Her mother made her, and the gods gave her life.|
+A smiley badge with blood on it opens Watchmen. Which hero did it belong to?|The Comedian|comedian;edward blake;eddie blake;comedien|His murder starts the whole story.|
+Mario, Link and Pikachu fight each other in which game series?|Smash Bros|super smash bros;super smash brothers;smash brothers;smash;super smash|Nintendo's biggest heroes, all in one place.|
+What does S.H.I.E.L.D. boss Nick Fury wear on his face?|Eye patch|patch|In the movies, an alien that looks like a cat scratched him.|
+Rufus from Kim Possible is a pink, hairless animal. A naked what?|Mole rat|mole;molerat;naked mole rat|He lives in Ron's pocket.|
+How old was Yoda when he died, to the nearest hundred?|900|nine hundred;900 years;900 years old|"When 900 years old you reach, look as good you will not."|It is under 1,000, but not by much.
+Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;dark seid|He came years before Thanos.|`.split("\n"), ASKS=5, HINT_FROM=3, SET=2, QUIZZES=Math.floor(BANK.length/ASKS);
+  const triviaPuzzle=day=>({d:(day-1)%QUIZZES,v:SET});
   const ask=(p,i)=>{ const [q,a,also,why,tip]=BANK[p.d*ASKS+i].split("|"); return {q,a,also:also?also.split(";"):[],why,tip}; };
   /* "it's the Bat-Mobile!" and "batmobile" are the same answer */
   const squash=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/^((its|it|is|hes|shes|he|she|they|theyre|are|was|a|an|the|his|her|their) )+(?=.)/,"").replace(/ /g,"");
@@ -10000,9 +10064,10 @@ What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only h
     if(names.has(g)||/\d/.test(g)) return false;
     return ok.some(w=>!/\d/.test(w)&&w.length>4&&slips(g,w)<=(w.length>8?2:1));
   }
-  /* each question gets two tries: right away is green, after the hint is yellow */
-  const markOf=(x,tries)=>correct(x,tries[0])?"g":tries.length<2?"":correct(x,tries[1])?"y":"r";
-  const marked=g=>g.a.map((t,i)=>markOf(ask(g.p,i),t));
+  /* one answer each. A question's saved tries: [answer], or ["",answer] when the hint was used first, which makes it yellow. " " is a pass. */
+  const hinted=(t,i)=>i>=HINT_FROM&&!!t&&t[0]==="";
+  const markOf=(x,t,i)=>!t?"":hinted(t,i)?(t.length<2?"":correct(x,t[1])?"y":"r"):correct(x,t[0])?"g":"r";
+  const marked=g=>g.a.map((t,i)=>markOf(ask(g.p,i),t,i));
   function hintFor(x){
     if(x.tip) return x.tip; const w=x.a.replace(/^the /i,"").split(/[ -]/), n=["","One word","Two words","Three words"][w.length], up=t=>t[0].toUpperCase();
     return w.length>1?`${n}, starting with ${w.map(up).join(w.length>2?", ":" and ")}.`:`It starts with ${up(w[0])} and has ${w[0].length} letters.`;
@@ -10018,7 +10083,7 @@ What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only h
     draft:x=>list(x.p.heroes,hero,8)&&x.p.heroes.length===8&&list(x.p.slots,stat,7)&&new Set(x.p.slots).size===7&&(!x.p.dbl||stat(x.p.dbl))&&list(x.order,o=>Array.isArray(o)&&x.p.heroes.includes(o[0])&&x.p.slots.includes(o[1]),7)&&new Set(x.order.map(o=>o[1])).size===x.order.length&&typeof x.skip==="boolean",
     mystery:x=>hero(x.p.hero)&&list(x.g,hero,TRIES),
     boss:x=>{ const b=BOSSES.find(b=>b[0]===x.p.boss); return !!b&&Object.hasOwn(RULES,x.p.rule)&&list(x.p.weak,s=>HIT.includes(s),2)&&HIT.includes(x.p.block)&&list(x.p.offers,o=>list(o,hero,3)&&o.length===3,5)&&x.p.offers.length===5&&list(x.team,(n,i)=>x.p.offers[i].includes(n),5); },
-    trivia:x=>Number.isInteger(x.p.d)&&x.p.d>=0&&x.p.d<QUIZZES&&list(x.a,t=>Array.isArray(t)&&t.length>0&&list(t,v=>typeof v==="string"&&v.length<=60,2),ASKS)
+    trivia:x=>x.p.v===SET&&Number.isInteger(x.p.d)&&x.p.d>=0&&x.p.d<QUIZZES&&list(x.a,t=>Array.isArray(t)&&t.length>0&&list(t,v=>typeof v==="string"&&v.length<=60,2),ASKS)
   };
   function clean(o){
     o=o&&typeof o==="object"?o:{}; const out={code:/^[A-Z2-9]{12}$/.test(o.code)?o.code:"",days:{},play:null,sent:{}};
@@ -10451,27 +10516,28 @@ What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only h
 
   /* ---- Daily Trivia ---- */
   const onNow=(g,q)=>{ const k=q.indexOf(""); return k<0?g.a.length:k; }; // the question still waiting for an answer
-  function triviaView(st,note){
+  function triviaView(st){
     const g=game(st,at.day,"trivia"), r=played(st,at.day,"trivia"), told=at.told!==null; if(r&&!told) return triviaEnd(st,g,r);
-    const q=marked(g), i=told?at.told:onNow(g,q), x=ask(g.p,i), tried=g.a[i], pips=[0,1,2,3,4].map(k=>`<i class="${q[k]||(k===i?"now":"")}"></i>`).join("");
+    const q=marked(g), i=told?at.told:onNow(g,q), x=ask(g.p,i), hint=hinted(g.a[i],i), pips=[0,1,2,3,4].map(k=>`<i class="${q[k]||(k===i?"now":"")}"></i>`).join("");
     const head=`<div class="dl-quiz"><div class="dl-sq" aria-hidden="true">${pips}</div><p class="dl-key">Question ${i+1} of ${ASKS}${i?"":". They get harder as you go."}</p><h3>${esc(x.q)}</h3>`;
-    if(told) return head+`<div class="dl-why ${q[i]}" role="status">${byName(x.a)?face(x.a):""}<p><b>${q[i]==="r"?`The answer is ${esc(x.a)}.`:`Correct: ${esc(x.a)}.`}</b> ${esc(x.why)}</p></div><div class="dl-end"><button type="button" class="dl-btn main" data-act="next">${i<ASKS-1?"Next question":"See my score"}</button></div></div>`;
-    return head+`<p class="dl-hint" role="status"${tried||note?"":" hidden"}>${tried?`${tried[0]?`Not ${esc(tried[0])}. `:""}Hint: ${esc(hintFor(x))}`:esc(note||"")}</p>
-      <form class="dl-ask" id="dlQuiz" autocomplete="off"><label for="dlAnswer">${tried?"Last try. This one counts for half.":"One or two words is enough. Spelling doesn't have to be perfect."}</label><div><input id="dlAnswer" type="text" maxlength="60" placeholder="Type your answer" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" enterkeyhint="go"><button class="dl-btn main" type="submit">Answer</button></div></form>
-      <button type="button" class="dl-btn" data-act="pass">${tried?"Show the answer":"Give me a hint"}</button></div>`;
+    if(told) return head+`<div class="dl-why ${q[i]}" role="status">${byName(x.a)?face(x.a):""}<p><b>${q[i]==="r"?`Wrong. The answer is ${esc(x.a)}.`:`Correct: ${esc(x.a)}.`}</b> ${esc(x.why)}</p></div><div class="dl-end"><button type="button" class="dl-btn main" data-act="next">${i<ASKS-1?"Next question":"See my score"}</button></div></div>`;
+    return head+`${hint?`<p class="dl-hint" role="status">Hint: ${esc(hintFor(x))}</p>`:""}
+      <form class="dl-ask" id="dlQuiz" autocomplete="off"><label for="dlAnswer">${i?"You get one chance.":"You get one chance at each. Small spelling mistakes are fine."}</label><div><input id="dlAnswer" type="text" maxlength="60" placeholder="Type your answer" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" enterkeyhint="go"><button class="dl-btn main" type="submit">Answer</button></div></form>
+      <div class="dl-end">${i>=HINT_FROM&&!hint?'<button type="button" class="dl-btn" data-act="tip">Hint for half the points</button>':""}<button type="button" class="dl-btn" data-act="pass">I don't know</button></div></div>`;
   }
   function triviaEnd(st,g,r){
+    const all=g.a.length===ASKS&&marked(g).join("")===r.q; // scores brought from another device come without the answers
     return `<div class="dl-big"><strong>${marks(r)}/${ASKS}</strong><span>${r.q.includes("y")?`correct, ${r.q.split("y").length-1} of them with a hint`:"correct"}</span></div>${sqRow(r.q)}${endBar(st,"trivia")}
-      <h4>Today's answers</h4><ol class="dl-recap">${[0,1,2,3,4].map(i=>{ const x=ask(g.p,i), t=(g.a[i]||[]).slice(0,r.q[i]==="y"?1:2).filter(Boolean); return `<li class="${r.q[i]||""}"><p>${esc(x.q)}</p><p><b>${esc(x.a)}.</b> ${r.q[i]!=="g"&&t.length?`You said ${esc(t.join(", then "))}. `:""}${esc(x.why)}</p></li>`; }).join("")}</ol>`;
+      ${all?`<h4>Today's answers</h4><ol class="dl-recap">${[0,1,2,3,4].map(i=>{ const x=ask(g.p,i), said=g.a[i][g.a[i].length-1].trim(); return `<li class="${r.q[i]}"><p>${esc(x.q)}</p><p><b>${esc(x.a)}.</b> ${r.q[i]==="r"&&said?`You said ${esc(said)}. `:""}${esc(x.why)}</p></li>`; }).join("")}</ol>`:""}`;
   }
-  /* an empty answer means the player asked for the hint, or gave up */
+  function tip(){
+    const st=read(); if(played(st,at.day,"trivia")||at.told!==null) return draw(); const g=game(st,at.day,"trivia"), i=onNow(g,marked(g)), typed=body.querySelector("#dlAnswer").value;
+    if(i>=HINT_FROM&&!g.a[i]){ g.a[i]=[""]; write(st); } draw(); const b=body.querySelector("#dlAnswer"); b.value=typed; b.focus();
+  }
   function answer(said,pass){
     const st=read(); if(played(st,at.day,"trivia")||at.told!==null) return draw(); const g=game(st,at.day,"trivia"), i=onNow(g,marked(g)), x=ask(g.p,i);
     said=String(said).trim().slice(0,60); if(!pass&&!squash(said)) return body.querySelector("#dlAnswer").focus();
-    if(!pass&&g.a[i]&&g.a[i][0]&&squash(g.a[i][0])===squash(said)){ const b=body.querySelector("#dlAnswer"); b.value=""; return b.focus(); } // the same wrong answer twice doesn't cost a try
-    (g.a[i]=g.a[i]||[]).push(pass?"":said); const m=markOf(x,g.a[i]);
-    if(!m){ write(st); if(!pass) play("miss"); draw(); return body.querySelector("#dlAnswer").focus(); }
-    at.told=i;
+    (g.a[i]=g.a[i]||[]).push(pass?" ":said); const m=markOf(x,g.a[i],i); at.told=i;
     if(i===ASKS-1){ const q=marked(g).join(""); finish(st,at.day,"trivia",{s:[...q].reduce((n,c)=>n+(c==="g"?20:c==="y"?10:0),0),q}); } else write(st);
     play(m==="r"?"miss":"reveal"); draw(); const b=body.querySelector("[data-act=next]"); b.focus({preventScroll:true}); b.scrollIntoView({block:"nearest"});
   }
@@ -10573,7 +10639,7 @@ What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only h
     if(a==="close") close();
     else if(a==="go"){ if(at.fight) return; open(b.dataset.mode); }
     else if(a==="all") open("all"); else if(a==="save") open("save");
-    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a); else if(a==="pass") answer("",true); else if(a==="next") onward();
+    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a); else if(a==="pass") answer("",true); else if(a==="tip") tip(); else if(a==="next") onward();
     else if(a==="share") share(shareText(at.day,b.dataset.mode),b); else if(a==="link") copyLink(b);
     else if(a==="guest"){ guest(true); open(at.next); } else if(a==="google") google(); else if(a==="gout") leave(b); else if(a==="app") addApp();
     if((a==="place"||a==="pick"||a==="skip")&&e.detail===0&&at&&!at.fight){ const f=body.querySelector("button[data-act=place],button[data-act=pick]"); if(f) f.focus(); }
