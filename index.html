@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.4.0</title>
+<title>Build-A-Superhero 12.4.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -932,7 +932,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
   </div>
   <div class="head-tools">
-    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.0</span></button>
+    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.1</span></button>
     <button type="button" class="ok-snd" aria-pressed="true" title="Sound">Sound on</button>
   </div>
 </header>
@@ -1160,6 +1160,13 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.4.1</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
+<div class="changelog-subtitle">Clearer Weakness scores</div>
+<ul>
+<li><b>Daily Draft:</b> Weakness now shows the hero's real rating, where lower is better, with the points it scores next to it. Scores have not changed.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.4.0</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
 <div class="changelog-subtitle">A tougher Mystery Hero</div>
 <ul>
@@ -9404,7 +9411,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-compare b{display:block;font:400 28px/1.1 "Bangers",cursive;letter-spacing:.02em}.dl-compare span{color:var(--soft)}
 .dl-end{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.dl-foot,.dl-key{margin:0 0 14px;color:var(--soft);font-size:15px}
 .dl-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}.dl-table caption{padding:6px 0;text-align:left;font-weight:600}.dl-table th,.dl-table td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid #c9ced6}.dl-table thead th{border:0;color:var(--soft);font-weight:600}.dl-table th i{display:inline-block;width:12px;height:12px;margin-right:7px}
-.dl-table td b{white-space:nowrap}.dl-table td small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small em{font-style:normal;font-weight:700;color:var(--ink)}.dl-table tfoot{font-size:18px}.dl-table tfoot th,.dl-table tfoot td{border-top:3px solid var(--ink)}
+.dl-table td b{white-space:nowrap}.dl-table th small{display:block;font-weight:500;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small em{font-style:normal;font-weight:700;color:var(--ink)}.dl-table tfoot{font-size:18px}.dl-table tfoot th,.dl-table tfoot td{border-top:3px solid var(--ink)}
 .dl-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.dl-facts div{flex:1 1 130px;padding:7px 12px;background:var(--y)}.dl-facts dt{font-size:13px}.dl-facts dd{margin:0;font-weight:700;line-height:1.25}
 .dl-ask{position:relative;margin:0 0 12px}.dl-ask label{display:block;margin-bottom:4px;font-weight:700}.dl-ask>div{display:flex;gap:8px}
 .dl-ask input,.dl-copy{flex:1;min-width:0;width:100%;min-height:48px;padding:8px 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 17px "Outfit",sans-serif}.dl-copy{min-height:110px;margin:0 0 12px}
@@ -9483,6 +9490,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     return {name:"Underdog Sunday",line:"No heavy hitters today. Find what they are good at.",low:1};
   }
   const worth=(p,name,stat)=>pts(name,stat)*(p.dbl===stat?2:1);
+  /* Weakness is the one rating where low is good, so it is shown as the real rating with its points beside it */
+  const rated=(p,name,stat)=>stat==="Weakness"?`<b>${Number(byName(name).s.Weakness)}</b><small>scores ${worth(p,name,stat)}</small>`:`<b>${worth(p,name,stat)}</b>`;
   /* best score for these heroes in these slots, trying every order */
   function bestFit(p,names){
     const n=p.slots.length, best=new Array(1<<n).fill(-1), from=new Array(1<<n); best[0]=0;
@@ -9904,8 +9913,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       <div class="dl-cap"><small>Hero ${g.order.length+1} of 7</small><h3>${esc(n)}</h3><p>${esc(h?h.u:"")}</p>
       <button type="button" class="dl-btn" data-act="skip"${g.skip?" disabled":""}>${g.skip?"Skip used":"Skip this hero"}</button></div></div>
     <div><p class="dl-say" aria-live="polite">${note||"Pick a slot. Heroes can't be moved later."}</p>
-      <div class="dl-slots">${p.slots.map(s=>{ const o=put[s], x2=p.dbl===s?'<em>counts double</em>':s==="Weakness"?"<em>fewer weak spots score more</em>":"";
-        return o?`<div class="dl-slot full">${face(o)}<span>${esc(s)}<small>${esc(o)}</small></span><b>${worth(p,o,s)}</b></div>`:`<button type="button" class="dl-slot" data-act="place" data-slot="${esc(s)}"><span>${esc(s)}${x2}</span></button>`; }).join("")}</div></div></div>`;
+      <div class="dl-slots">${p.slots.map(s=>{ const o=put[s], x2=(s==="Weakness"?"<em>lower is better</em>":"")+(p.dbl===s?"<em>counts double</em>":"");
+        return o?`<div class="dl-slot full">${face(o)}<span>${esc(s)}<small>${esc(o)}${s==="Weakness"?", scores "+worth(p,o,s):""}</small></span><b>${s==="Weakness"?Number(byName(o).s[s]):worth(p,o,s)}</b></div>`:`<button type="button" class="dl-slot" data-act="place" data-slot="${esc(s)}"><span>${esc(s)}${x2}</span></button>`; }).join("")}</div></div></div>`;
   }
   function draftResult(g){
     const p=g.p, top=perfectBuild(p), mine=sumOf(g.order.map(([n,s])=>worth(p,n,s))), put={}; g.order.forEach(([n,s])=>{ put[s]=n; });
@@ -9918,7 +9927,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     return `<div class="dl-big"><strong>${Math.floor(r.s)}%</strong><span>of perfect</span></div>${sqRow(r.q)}
       ${endBar(st,"draft")}
       <table class="dl-table"><caption>You scored ${x.mine}. The best possible build today scores ${x.top.total}.</caption><thead><tr><th>Slot</th><th>Your pick</th><th>Best build</th></tr></thead><tbody>
-      ${p.slots.map((s,i)=>`<tr><th scope="row"><i class="${r.q[i]}"></i>${esc(s)}${p.dbl===s?" x2":""}</th><td>${esc(x.put[s])} <b>${worth(p,x.put[s],s)}</b></td><td>${esc(x.top.at[s])} <b>${worth(p,x.top.at[s],s)}</b></td></tr>`).join("")}</tbody></table>`;
+      ${p.slots.map((s,i)=>`<tr><th scope="row"><i class="${r.q[i]}"></i>${esc(s)}${p.dbl===s?" x2":""}${s==="Weakness"?"<small>lower is better</small>":""}</th><td>${esc(x.put[s])} ${rated(p,x.put[s],s)}</td><td>${esc(x.top.at[s])} ${rated(p,x.top.at[s],s)}</td></tr>`).join("")}</tbody></table>`;
   }
   function place(slot){
     const st=read(), day=at.day; if(played(st,day,"draft")) return draw();
@@ -9926,7 +9935,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const seen=body.querySelector(".dl-cap h3"); if(!seen||seen.textContent!==n||!g.p.slots.includes(slot)||g.order.some(o=>o[1]===slot)) return draw();
     g.order.push([n,slot]); const v=pts(n,slot);
     if(g.order.length===7){ const r=draftResult(g); finish(st,day,"draft",{s:r.s,q:r.q}); play(r.s>=80?"win":"draw"); draw(); box.scrollTop=0; box.querySelector("#dlTitle").focus({preventScroll:true}); return; }
-    write(st); play(v>=85?"reveal":v>=60?"place":"miss"); draw(`<b>${esc(n)}</b> in ${esc(slot)} scores <b>${worth(g.p,n,slot)}</b>.`);
+    write(st); play(v>=85?"reveal":v>=60?"place":"miss"); draw(slot==="Weakness"?`<b>${esc(n)}</b> has a Weakness of <b>${Number(byName(n).s[slot])}</b>, so that scores <b>${worth(g.p,n,slot)}</b>. Lower is better.`:`<b>${esc(n)}</b> in ${esc(slot)} scores <b>${worth(g.p,n,slot)}</b>.`);
   }
   function skip(){
     const st=read(); if(played(st,at.day,"draft")) return draw(); const g=game(st,at.day,"draft"); if(g.skip) return draw();
