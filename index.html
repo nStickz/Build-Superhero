@@ -1164,8 +1164,9 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <div class="changelog-subtitle">A tougher Mystery Hero</div>
 <ul>
 <li><b>Harder picture:</b> it starts in black and white and blurrier. You now get 8 guesses.</li>
-<li><b>Hints when you want them:</b> after guesses 2, 4 and 6 you can reveal the hero's type, the year they first appeared, then their universe.</li>
-<li><b>Color:</b> after guess 5 you can turn the picture to color.</li>
+<li><b>Hints when you want them:</b> on guesses 3, 5 and 6 you can reveal the hero's type, the year they first appeared, then their universe.</li>
+<li><b>Color:</b> on guess 5 you can turn the picture to color.</li>
+<li><b>The reveal:</b> win or lose, you see the full picture at the end.</li>
 </ul>
 </div>
 <div class="changelog-entry">
@@ -9528,9 +9529,9 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* what the hints say: the kind of hero, and the year this version first appeared (comics go by the date on the cover) */
   const KIND={h:"Human",p:"Human with powers",x:"Mutant",a:"Alien",m:"Magic user",g:"God or mythical being",r:"Robot or cyborg",s:"Supernatural being",f:"Fantasy race",l:"Made in a lab",n:"Animal hero",t:"Half Atlantean",i:"Half alien"};
   const FACTS={}; "Spider-Man p1962|Thor g1962|Hulk p1962|Iron Man h1963|Captain America p1941|Doctor Strange m1963|Scarlet Witch m1964|Black Panther p1966|Deadpool p1991|Loki g1962|Venom a1988|Mister Fantastic p1961|Invisible Woman p1961|Human Torch p1961|The Thing p1961|Silver Surfer a1966|Luke Cage p1972|Wolverine x1974|Magneto x1963|Storm x1975|Jean Grey x1963|Cyclops x1963|Beast x1963|Nightcrawler x1975|Gambit x1990|Professor X x1963|Rogue x1981|Colossus x1975|Star-Lord i1976|Drax a1973|Nebula a1985|Mantis a1973|Rocket Raccoon n1976|Adam Warlock l1967|Groot a1960|Ikaris g1976|Sersi g1976|Makkari g1976|Ghost Rider s1972|Shang-Chi h1973|Moon Knight h1975|Ant-Man h1979|Captain Marvel p1968|Namor t1939|The Punisher h1974|Vision r1968|Quicksilver p1964|Daredevil p1964|Hawkeye h1964|Black Widow h1964|Superman a1938|Batman h1939|The Flash p1956|Wonder Woman g1941|Green Lantern p1959|Aquaman t1941|Martian Manhunter a1955|Black Adam p1945|Shazam p1940|Green Arrow h1941|Cyborg r1980|Nightwing h1984|Raven s1980|John Constantine m1985|Starfire a1980|Zatanna m1964|Beast Boy p1965|Blue Beetle p2006|Catwoman h1940|Hawkman p1940|Captain Atom p1960|Doctor Fate m1940|Mister Terrific h1997|Plastic Man p1941|Firestorm p1978|Swamp Thing s1971|Black Canary p1947|Supergirl a1959|Steel h1993|Peacemaker h1966|Metamorpho p1965|Captain Boomerang h1960|Static p1993|Robin (Damian Wayne) h2006|Hawkgirl p1940|Black Lightning p1977|Poison Ivy p1966|Booster Gold h1986|Katana h1983|Red Tornado r1968|Red Hood (Jason Todd) h2005|Big Barda g1971|Power Girl a1976|Etrigan s1972|Red Arrow h2007|Lobo a1983|Harley Quinn h1992|Goku a1984|Saitama p2009|Luffy p1997|Naruto p1999|Ichigo s2001|Killua p1998|Tanjiro Kamado h2016|Alucard s1997|Vegeta a1988|Kenpachi Zaraki s2002|Sasuke p1999|Gojo m2017|Piccolo a1988|Krillin p1985|Deku p2014|Gon Freecss p1998|Yuji Itadori p2018|Sung Jin-Woo p2016|Roronoa Zoro h1997|Kakashi p1999|Master Chief p2001|Kratos g2005|Doom Slayer p1993|Dante s2001|Link f1986|Samus Aran p1986|Mega Man r1987|Geralt of Rivia p1986|Liu Kang p1992|Sub-Zero p1992|Aloy h2017|Cloud Strife p1997|Mario h1981|Kirby a1992|Sonic n1991|Johnny Cage p1992|Sonya Blade h1992|Solid Snake h1987|Lara Croft h1996|Sun Wukong g2024|Leonardo n1984|Raphael n1984|Donatello n1984|Michelangelo n1984|Invincible i2003|Omni-Man a2003|Atom Eve p2003|Rex Splode p2003|Spawn s1992|Hellboy s1993|Queen Maeve p2006|Kimiko p2006|M.M. h2006|Starlight p2006|Hancock g2008|Bionic Woman r1975|Rorschach h1986|Kick-Ass h2008|The Crow (Eric Draven) s1989|Billy Butcher h2006|Mr. Incredible p2004|Elastigirl p2004|Violet p2004|Dash Parr p2004|Aang p2005|Korra p2012|Ben 10 p2005|Danny Phantom s2004|Samurai Jack h2001|Jimmy Neutron h1998|Optimus Prime r1984|Jenny (My Life as a Teenage Robot) r1999|Blossom l1995|Buttercup l1995|Bubbles l1995|Rick Sanchez h2013|Captain Planet g1990|Kim Possible h2002|Mermaid Man p1999|Barnacle Boy p1999|Yoda a1980|Luke Skywalker p1977|Leia Organa p1977|Obi-Wan Kenobi p1977|Anakin Skywalker p1977|Han Solo h1977|Chewbacca a1977|Rey p2015|Ahsoka Tano a2008|Din Djarin h2019|Harry Potter m1997|Hermione Granger m1997|Ron Weasley m1997|Albus Dumbledore m1997|Sirius Black m1999|Neville Longbottom m1997|Luna Lovegood m2003|Minerva McGonagall m1997|Aragorn h1954|Legolas f1954|Gandalf m1937|Gimli f1954|Mace Windu p1999|Rubeus Hagrid f1997|Frodo f1954".split("|").forEach(x=>{ const i=x.lastIndexOf(" "); FACTS[x.slice(0,i)]={kind:KIND[x[i+1]],year:x.slice(i+2)}; });
-  /* a hint opens after 2, 4 and 6 wrong guesses, and color after 5 */
-  const HINT_EVERY=2, HINTS=3, COLOR_AT=5;
-  const hintsOpen=miss=>Math.min(HINTS,Math.floor(miss/HINT_EVERY)), hintsUsed=(g,miss)=>Math.max(0,Math.min(Math.floor(Number(g.hint))||0,hintsOpen(miss)));
+  /* wrong guesses needed. On screen: hints open on guess 3, 5 and 6 of 8, and color on guess 5. */
+  const HINT_AT=[2,4,5], HINTS=3, COLOR_AT=4;
+  const hintsOpen=miss=>HINT_AT.filter(n=>miss>=n).length, hintsUsed=(g,miss)=>Math.max(0,Math.min(Math.floor(Number(g.hint))||0,hintsOpen(miss)));
   /* same number, close (within 10), or further off, and which way the answer is */
   function compare(guess,answer){
     const g=byName(guess),a=byName(answer);
@@ -9794,7 +9795,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   const esc=OK.esc, play=n=>OK.play(n), pic=n=>heroPicture(n), bossPic=n=>"img/boss/"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".webp";
   const face=(n,cls)=>`<img class="${cls||""}" src="${pic(n)}" alt="" data-hero-name="${esc(n)}" onerror="repairPortrait(this)">`;
   const strip=document.getElementById("dailyStrip");
-  let shown=0;
+  let shown=0, tile="";
   function badge(st,day,m){
     const r=played(st,day,m), g=st.play&&st.play.day===day&&steps(m,st.play[m])>0;
     if(r) return m==="draft"?Math.floor(r.s)+"%":m==="mystery"?(r.n?`Got it in ${r.n}`:"Missed it"):(r.w?"You won":"You lost");
@@ -9812,8 +9813,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     });
     if(shown!==day){ shown=day;
       const i=strip.querySelector("#dlBossPic"); i.onerror=()=>{ i.style.visibility="hidden"; }; i.style.visibility=""; i.src=bossPic(b[0]);
-      blur(strip.querySelector("#dlBlur"),mysteryPuzzle(day).hero,0);
     }
+    const known=!!played(st,day,"mystery"); if(tile!==day+":"+known){ tile=day+":"+known; blur(strip.querySelector("#dlBlur"),mysteryPuzzle(day).hero,0,known); } // the full picture once you have finished
     tick();
   }
   const two=n=>String(n).padStart(2,"0");
@@ -9950,7 +9951,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     return `<div class="dl-two mys"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="Blurry ${lit?"":"black and white "}picture of today's hero"></canvas></div>
       <div><p class="dl-say" aria-live="polite">${note||"Guess the hero. The picture clears up with every miss."}</p>${help}
       <form class="dl-ask" autocomplete="off"><label for="dlGuess">Guess ${g.g.length+1} of ${TRIES}</label><div><input id="dlGuess" type="text" role="combobox" aria-expanded="false" aria-controls="dlList" aria-autocomplete="list" placeholder="Type a hero's name" spellcheck="false" autocapitalize="words" enterkeyhint="done"><button class="dl-btn main" type="submit">Guess</button></div><ul id="dlList" role="listbox" aria-label="Heroes" hidden></ul></form>
-      ${g.g.length?'<p class="dl-key">Each number is your guess\'s rating. ▲ means the mystery hero is higher, ▼ means lower. Green is exact and yellow is within 10.</p>':'<p class="dl-key">Each guess shows whether six ratings are higher or lower. Hints open after guesses 2, 4 and 6, and color after guess 5. All 202 heroes can come up.</p>'.replace("202",heroes.length)}${rows}</div></div>`;
+      ${g.g.length?'<p class="dl-key">Each number is your guess\'s rating. ▲ means the mystery hero is higher, ▼ means lower. Green is exact and yellow is within 10.</p>':'<p class="dl-key">Each guess shows whether six ratings are higher or lower. Hints open on guesses 3, 5 and 6, and color on guess 5. All 202 heroes can come up.</p>'.replace("202",heroes.length)}${rows}</div></div>`;
   }
   const plain=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"");
   function mysteryWire(st){
