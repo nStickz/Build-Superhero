@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.4.2</title>
+<title>Build-A-Superhero 12.4.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -20,26 +20,38 @@
 /* Settings behind the cogwheel: sound for every mode, and dark, light or whatever the device uses.
    The game itself is always dark, so the theme decides how the daily section looks. */
 (function(){
-  var KEY="basLook", now="auto", snd=true, q=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):{matches:true};
+  var KEY="basLook", now="auto", snd=true, vol=100, outs=[], q=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):{matches:true};
   function read(k){ try{ return localStorage.getItem(k); }catch(e){ return undefined; } }
   function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function ok(v){ return v==="dark"||v==="light"?v:"auto"; }
   function sound(){ var v=read("basSound"); if(v!==undefined) snd=v!=="off"; return snd; }
-  function load(){ var v=read(KEY); if(v!==undefined) now=ok(v); }
+  function load(){
+    var v=read(KEY); if(v!==undefined) now=ok(v);
+    v=read("basVol"); if(v!==undefined) vol=v===null||!(v>=0&&v<=100)?100:+v;
+    level();
+  }
+  // Every sound goes through one of these on its way out, so the slider moves all of them. Squared, because that is how loudness is heard.
+  function level(){ var v=sound()?vol*vol/1e4:0; outs.forEach(function(g){ g.gain.value=v; }); }
+  function out(a){ var g=outs.find(function(x){ return x.context===a; }); if(!g){ g=a.createGain(); g.connect(a.destination); outs.push(g); level(); } return g; }
   function box(){ return document.getElementById("basSet"); }
   function paint(){
     document.documentElement.dataset.look=now==="auto"?(q.matches?"dark":"light"):now;
     if(!box()) return;
     box().querySelectorAll("[name=basLook]").forEach(function(x){ x.checked=x.value===now; });
-    document.getElementById("basSnd").checked=sound();
+    var s=document.getElementById("basVol"); document.getElementById("basSnd").checked=sound();
+    s.value=vol; s.style.setProperty("--v",vol+"%"); s.classList.toggle("off",!snd);
   }
   load(); paint();
   if(q.addEventListener) q.addEventListener("change",paint);
-  addEventListener("storage",function(e){ if(e.key===KEY||e.key==="basSound"||e.key===null){ load(); paint(); } });
+  addEventListener("storage",function(e){ if(e.key===KEY||e.key==="basSound"||e.key==="basVol"||e.key===null){ load(); paint(); } });
   document.addEventListener("change",function(e){
     if(e.target.name==="basLook"){ now=ok(e.target.value); save(KEY,now); paint(); }
-    else if(e.target.id==="basSnd"){ snd=e.target.checked; save("basSound",snd?"on":"off"); }
+    else if(e.target.id==="basSnd"){ setSound(e.target.checked); if(snd&&!vol) setVol(50); paint(); }
   });
+  function setSound(on){ snd=on; save("basSound",on?"on":"off"); level(); }
+  function setVol(v){ vol=v; save("basVol",v); level(); }
+  // Dragging to zero turns sound off, dragging back up turns it on
+  document.addEventListener("input",function(e){ if(e.target.id!=="basVol") return; setVol(+e.target.value); if(snd!==vol>0) setSound(vol>0); paint(); });
   function shut(){ var d=box(); d.close?d.close():d.removeAttribute("open"); }
   document.addEventListener("click",function(e){
     if(e.target.closest(".cog")){ paint(); var d=box(); d.showModal?d.showModal():d.setAttribute("open",""); }
@@ -49,7 +61,7 @@
     paint();
     box().addEventListener("keydown",function(e){ e.stopPropagation(); }); // Escape closes the settings, not the game behind them
   });
-  window.BAS_SET={sound:sound};
+  window.BAS_SET={sound:sound,out:out};
 })();
 </script>
 <script>
@@ -734,8 +746,12 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .set-row{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer}
 #basSnd{appearance:none;-webkit-appearance:none;position:relative;width:50px;height:30px;margin:0;border-radius:99px;background:var(--s);cursor:pointer;transition:background .2s}
 #basSnd::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}#basSnd:checked{background:var(--a)}#basSnd:checked::after{transform:translateX(20px)}
+.set-vol{display:flex;align-items:center;gap:18px;min-height:48px}
+#basVol{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:40px;margin:0;border-radius:8px;background:none;cursor:pointer;touch-action:none;--f:linear-gradient(90deg,var(--a) var(--v,100%),var(--t) 0)}#basVol.off{--f:linear-gradient(90deg,var(--s) var(--v,100%),var(--t) 0)}
+#basVol::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--f)}#basVol::-moz-range-track{height:6px;border-radius:9px;background:var(--f)}
+#basVol::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}#basVol::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
 #basSet fieldset{min-width:0;margin:8px 0 0;padding:0;border:0}#basSet legend{padding:0 0 10px}#basSet small{margin-left:4px;font-size:14px;font-weight:500;color:var(--s)}
-.set-pick{display:grid;grid-template-columns:1.35fr 1fr 1fr;padding:3px;border-radius:11px;background:var(--t)}.set-pick input{position:absolute;opacity:0;width:0;height:0}
+.set-pick{display:grid;grid-template-columns:1fr 1fr 1.35fr;padding:3px;border-radius:11px;background:var(--t)}.set-pick input{position:absolute;opacity:0;width:0;height:0}
 .set-pick span{display:grid;place-items:center;min-height:42px;border-radius:9px;font-size:14px;white-space:nowrap;cursor:pointer}.set-pick input:checked+span{background:var(--a);color:#fff}
 #basSet :focus-visible,.set-pick input:focus-visible+span,.cog:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 .version-pill{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--u1);color:var(--on);font-size:12px;font-weight:700}
@@ -961,8 +977,9 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   <div class="set-in">
     <h2 id="setHead">Settings</h2><button type="button" class="set-x" aria-label="Close settings">×</button>
     <label class="set-row"><span>Sound</span><input type="checkbox" role="switch" id="basSnd" checked></label>
+    <label class="set-vol"><span>Volume</span><input type="range" id="basVol" min="0" max="100" step="5" value="100"></label>
     <fieldset><legend>Theme <small>for the daily section</small></legend><div class="set-pick">
-      <label><input type="radio" name="basLook" value="auto" checked><span>Match device</span></label><label><input type="radio" name="basLook" value="dark"><span>Dark</span></label><label><input type="radio" name="basLook" value="light"><span>Light</span></label>
+      <label><input type="radio" name="basLook" value="dark"><span>Dark</span></label><label><input type="radio" name="basLook" value="light"><span>Light</span></label><label><input type="radio" name="basLook" value="auto" checked><span>Match device</span></label>
     </div></fieldset>
   </div>
 </dialog>
@@ -971,7 +988,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.2</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.3</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -1221,6 +1238,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.4.3</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
+<div class="changelog-subtitle">Volume slider</div>
+<ul>
+<li><b>Volume:</b> the settings now have a slider next to the sound switch. It covers every mode.</li>
+<li><b>Theme:</b> the choices now go Dark, Light, Match device.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.4.2</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
 <div class="changelog-subtitle">Settings and dark mode</div>
 <ul>
@@ -5663,7 +5688,7 @@ function warmPortraits(list){
     g.gain.setValueAtTime(0.0001,t);
     g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.012);
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.02);
+    o.connect(g); g.connect(BAS_SET.out(a)); o.start(t); o.stop(t+dur+0.02);
   }
   function noise(t0, dur, vol, from, to){
     const a=ac(); if(!a) return;
@@ -5673,7 +5698,7 @@ function warmPortraits(list){
     s.buffer=buf; f.type="bandpass"; f.Q.value=1.2;
     f.frequency.setValueAtTime(from||800,t); f.frequency.exponentialRampToValueAtTime(to||3000,t+dur);
     g.gain.setValueAtTime(vol||0.12,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t+dur+0.02);
+    s.connect(f); f.connect(g); g.connect(BAS_SET.out(a)); s.start(t); s.stop(t+dur+0.02);
   }
   const SFX={
     tick(){ tone(1150,0,.035,"square",.035); },
@@ -5691,7 +5716,7 @@ function warmPortraits(list){
     draw(){ tone(587,0,.2,"triangle",.1); tone(587,.22,.3,"triangle",.1); }
   };
   function play(name){ try{ if(SFX[name]) SFX[name](); }catch(e){} }
-  document.addEventListener("change", e=>{ if(e.target.id==="basSnd"&&on()) play("turn"); });
+  document.addEventListener("change", e=>{ if(/^bas(Snd|Vol)$/.test(e.target.id)&&on()) play("turn"); });
   // Phones only allow audio after a tap: unlock on the first one.
   document.addEventListener("pointerdown", ()=>{ if(on()) ac(); }, {once:true, capture:true});
 
@@ -8464,7 +8489,7 @@ function warmPortraits(list){
     g.gain.setValueAtTime(0.0001,t);
     g.gain.exponentialRampToValueAtTime(vol||0.2,t+0.008);
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g); g.connect(a.destination);
+    o.connect(g); g.connect(BAS_SET.out(a));
     o.start(t); o.stop(t+dur+0.03);
   }
   function noise(start,dur,vol,fromHz,toHz,type){
@@ -8477,7 +8502,7 @@ function warmPortraits(list){
     f.frequency.setValueAtTime(fromHz,t);
     if(toHz) f.frequency.exponentialRampToValueAtTime(toHz,t+dur);
     const g=a.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    src.connect(f); f.connect(g); g.connect(a.destination);
+    src.connect(f); f.connect(g); g.connect(BAS_SET.out(a));
     src.start(t); src.stop(t+dur+0.03);
   }
   const SFX={
