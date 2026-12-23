@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.3.0</title>
+<title>Build-A-Superhero 12.4.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -932,7 +932,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
   </div>
   <div class="head-tools">
-    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.3.0</span></button>
+    <button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.0</span></button>
     <button type="button" class="ok-snd" aria-pressed="true" title="Sound">Sound on</button>
   </div>
 </header>
@@ -1160,6 +1160,16 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.4.0</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
+<div class="changelog-subtitle">A tougher Mystery Hero</div>
+<ul>
+<li><b>Harder picture:</b> it starts in black and white and blurrier. You now get 8 guesses.</li>
+<li><b>Hints when you want them:</b> on guesses 3, 5 and 6 you can reveal the hero's type, the year they first appeared, then their universe.</li>
+<li><b>Color:</b> on guess 5 you can turn the picture to color.</li>
+<li><b>The reveal:</b> win or lose, you see the full picture at the end.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.3.0</div><div class="changelog-date">DECEMBER 22, 2026</div></div>
 <div class="changelog-subtitle">Keep your scores anywhere</div>
 <ul>
@@ -9388,14 +9398,14 @@ button.dl-slot{cursor:pointer}button.dl-slot:hover{background:var(--k);color:var
 .dl-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:4px 0 8px}
 .dl-big strong{font:400 clamp(64px,13vw,112px)/.95 "Bangers",cursive;letter-spacing:.01em}.dl-big span{font-size:20px}
 .dl-big.small strong{font-size:clamp(36px,7vw,56px)}.dl-big.small span{font-size:17px;flex-basis:100%}
-.dl-sq{display:flex;gap:5px;margin:0 0 14px}.dl-sq i{width:34px;height:34px;border:3px solid var(--ink)}
+.dl-sq{display:flex;gap:5px;margin:0 0 14px}.dl-sq i{flex:0 1 34px;min-width:0;height:34px;border:3px solid var(--ink)}
 i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-compare{margin:0 0 14px;padding:10px 14px;background:#fff;border-left:8px solid var(--k)}[data-ink="save"] .dl-compare{border-color:var(--ink)}
 .dl-compare b{display:block;font:400 28px/1.1 "Bangers",cursive;letter-spacing:.02em}.dl-compare span{color:var(--soft)}
 .dl-end{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.dl-foot,.dl-key{margin:0 0 14px;color:var(--soft);font-size:15px}
 .dl-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}.dl-table caption{padding:6px 0;text-align:left;font-weight:600}.dl-table th,.dl-table td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid #c9ced6}.dl-table thead th{border:0;color:var(--soft);font-weight:600}.dl-table th i{display:inline-block;width:12px;height:12px;margin-right:7px}
 .dl-table td b{white-space:nowrap}.dl-table td small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small em{font-style:normal;font-weight:700;color:var(--ink)}.dl-table tfoot{font-size:18px}.dl-table tfoot th,.dl-table tfoot td{border-top:3px solid var(--ink)}
-.dl-clue{margin:0 0 10px;padding:8px 12px;background:var(--y)}
+.dl-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.dl-facts div{flex:1 1 130px;padding:7px 12px;background:var(--y)}.dl-facts dt{font-size:13px}.dl-facts dd{margin:0;font-weight:700;line-height:1.25}
 .dl-ask{position:relative;margin:0 0 12px}.dl-ask label{display:block;margin-bottom:4px;font-weight:700}.dl-ask>div{display:flex;gap:8px}
 .dl-ask input,.dl-copy{flex:1;min-width:0;width:100%;min-height:48px;padding:8px 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 17px "Outfit",sans-serif}.dl-copy{min-height:110px;margin:0 0 12px}
 #dlList{position:absolute;z-index:3;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:#fff;border:3px solid var(--ink)}
@@ -9408,7 +9418,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-link{max-width:640px}.dl-link summary{padding:10px 0;font-weight:600;cursor:pointer}.dl-link .dl-end{margin-top:6px}
 .dl-guesses{display:grid;gap:8px;margin:0;padding:0;list-style:none}.dl-guess{padding:8px;background:#fff}.dl-guess.hit{box-shadow:inset 0 0 0 4px var(--good)}
 .dl-guess .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}.dl-guess .who img{width:32px;height:40px;object-fit:cover;object-position:top}.dl-guess .who b{flex:1;min-width:0;font-size:17px}
-.uni{padding:2px 8px;font-size:14px;font-weight:600;color:#fff}.uni.g{background:#157a42}.uni.r{background:var(--bad)}
+.uni{padding:2px 8px;font-size:14px;font-weight:600;color:#fff;background:#565b6b}.uni.g{background:#157a42}.uni.r{background:var(--bad)}
 .cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cells>span{padding:4px 2px;text-align:center;background:#dde2e8}.cells .g{background:#157a42;color:#fff}.cells .y{background:var(--y)}
 .cells small{display:block;font-size:12px;line-height:1.2}.cells small i{font-style:normal}.cells u{display:none;text-decoration:none}.cells b{font-size:17px;font-variant-numeric:tabular-nums}.cells s{margin-left:3px;font-size:13px;text-decoration:none}
 .dl-boss{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;margin-bottom:12px}.dl-boss h3{font-size:38px}
@@ -9421,7 +9431,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-trio img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top;margin-bottom:6px}.dl-trio b{padding:0 8px;font-size:17px;line-height:1.15;overflow-wrap:anywhere}.dl-trio small{padding:2px 8px 0;font-size:13px;color:var(--soft)}.dl-trio button:hover small{color:inherit}
 .dl-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:620px;margin:14px 0 0;padding:0;list-style:none}.dl-team li{position:relative;font-size:13px;font-weight:600;line-height:1.2;transition:transform .2s}.dl-team img,.dl-team .empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--ink)}.dl-team .empty{border-style:dashed;border-color:#8d93a0;font:400 26px "Bangers",cursive;color:var(--soft)}.dl-team .struck{transform:translateY(-6px)}
 .dl-team .hit{position:absolute;top:-10px;right:-4px;padding:2px 8px;background:var(--bad);color:#fff;font:400 22px/1.1 "Bangers",cursive}
-.dl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0;list-style:none}.dl-sum li{padding:12px;background:#fff;border-bottom:6px solid var(--k)}.dl-sum b{display:block;font:400 24px/1.1 "Bangers",cursive}.dl-sum .dl-sq{margin:8px 0 0;flex-wrap:wrap}.dl-sum .dl-sq i{width:22px;height:22px;border-width:2px}
+.dl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0;list-style:none}.dl-sum li{padding:12px;background:#fff;border-bottom:6px solid var(--k)}.dl-sum b{display:block;font:400 24px/1.1 "Bangers",cursive}.dl-sum .dl-sq{margin:8px 0 0;flex-wrap:wrap}.dl-sum .dl-sq i{flex:none;width:22px;height:22px;border-width:2px}
 .daily :focus-visible,#dailyOverlay :focus-visible{outline:3px solid #1457ff;outline-offset:2px}
 @media(max-width:700px){#dailyOverlay{padding:0}.dl-sheet{min-height:100dvh;padding:10px 12px calc(24px + env(safe-area-inset-bottom));border-radius:0}.dl-tabs{margin:8px 0 10px;gap:4px}.dl-tabs button{padding:5px 7px;font-size:14px}.dl-tabs small{font-size:12px}
   .dl-two{grid-template-columns:1fr;gap:10px}.dl-now{display:grid;grid-template-columns:98px minmax(0,1fr);gap:12px}.dl-now .dl-btn{min-height:44px;padding:4px 14px}.dl-now .dl-cap p{margin-bottom:6px}.dl-now .dl-cap{margin:0}.dl-cap h3{font-size:26px}.dl-lead{margin-bottom:8px;font-size:15px}.dl-say{font-size:16px;margin-bottom:8px}.dl-slots{gap:5px}.dl-slot{min-height:45px;padding:2px 10px;font-size:16px}.dl-slot.full img{width:28px;height:35px}
@@ -9515,7 +9525,13 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* ---------- Mystery Hero ---------- */
   const CLUES=["Strength","Speed","Durability","Intelligence","Powers","Magic"];
   const mysteryPuzzle=day=>({hero:rotate(heroes.map(h=>h.name).sort(),day,"mystery")});
-  const TRIES=6, MYSTERY_SCORE=[100,85,70,55,40,25];
+  const TRIES=8, MYSTERY_SCORE=[100,90,80,70,60,50,35,20];
+  /* what the hints say: the kind of hero, and the year this version first appeared (comics go by the date on the cover) */
+  const KIND={h:"Human",p:"Human with powers",x:"Mutant",a:"Alien",m:"Magic user",g:"God or mythical being",r:"Robot or cyborg",s:"Supernatural being",f:"Fantasy race",l:"Made in a lab",n:"Animal hero",t:"Half Atlantean",i:"Half alien"};
+  const FACTS={}; "Spider-Man p1962|Thor g1962|Hulk p1962|Iron Man h1963|Captain America p1941|Doctor Strange m1963|Scarlet Witch m1964|Black Panther p1966|Deadpool p1991|Loki g1962|Venom a1988|Mister Fantastic p1961|Invisible Woman p1961|Human Torch p1961|The Thing p1961|Silver Surfer a1966|Luke Cage p1972|Wolverine x1974|Magneto x1963|Storm x1975|Jean Grey x1963|Cyclops x1963|Beast x1963|Nightcrawler x1975|Gambit x1990|Professor X x1963|Rogue x1981|Colossus x1975|Star-Lord i1976|Drax a1973|Nebula a1985|Mantis a1973|Rocket Raccoon n1976|Adam Warlock l1967|Groot a1960|Ikaris g1976|Sersi g1976|Makkari g1976|Ghost Rider s1972|Shang-Chi h1973|Moon Knight h1975|Ant-Man h1979|Captain Marvel p1968|Namor t1939|The Punisher h1974|Vision r1968|Quicksilver p1964|Daredevil p1964|Hawkeye h1964|Black Widow h1964|Superman a1938|Batman h1939|The Flash p1956|Wonder Woman g1941|Green Lantern p1959|Aquaman t1941|Martian Manhunter a1955|Black Adam p1945|Shazam p1940|Green Arrow h1941|Cyborg r1980|Nightwing h1984|Raven s1980|John Constantine m1985|Starfire a1980|Zatanna m1964|Beast Boy p1965|Blue Beetle p2006|Catwoman h1940|Hawkman p1940|Captain Atom p1960|Doctor Fate m1940|Mister Terrific h1997|Plastic Man p1941|Firestorm p1978|Swamp Thing s1971|Black Canary p1947|Supergirl a1959|Steel h1993|Peacemaker h1966|Metamorpho p1965|Captain Boomerang h1960|Static p1993|Robin (Damian Wayne) h2006|Hawkgirl p1940|Black Lightning p1977|Poison Ivy p1966|Booster Gold h1986|Katana h1983|Red Tornado r1968|Red Hood (Jason Todd) h2005|Big Barda g1971|Power Girl a1976|Etrigan s1972|Red Arrow h2007|Lobo a1983|Harley Quinn h1992|Goku a1984|Saitama p2009|Luffy p1997|Naruto p1999|Ichigo s2001|Killua p1998|Tanjiro Kamado h2016|Alucard s1997|Vegeta a1988|Kenpachi Zaraki s2002|Sasuke p1999|Gojo m2017|Piccolo a1988|Krillin p1985|Deku p2014|Gon Freecss p1998|Yuji Itadori p2018|Sung Jin-Woo p2016|Roronoa Zoro h1997|Kakashi p1999|Master Chief p2001|Kratos g2005|Doom Slayer p1993|Dante s2001|Link f1986|Samus Aran p1986|Mega Man r1987|Geralt of Rivia p1986|Liu Kang p1992|Sub-Zero p1992|Aloy h2017|Cloud Strife p1997|Mario h1981|Kirby a1992|Sonic n1991|Johnny Cage p1992|Sonya Blade h1992|Solid Snake h1987|Lara Croft h1996|Sun Wukong g2024|Leonardo n1984|Raphael n1984|Donatello n1984|Michelangelo n1984|Invincible i2003|Omni-Man a2003|Atom Eve p2003|Rex Splode p2003|Spawn s1992|Hellboy s1993|Queen Maeve p2006|Kimiko p2006|M.M. h2006|Starlight p2006|Hancock g2008|Bionic Woman r1975|Rorschach h1986|Kick-Ass h2008|The Crow (Eric Draven) s1989|Billy Butcher h2006|Mr. Incredible p2004|Elastigirl p2004|Violet p2004|Dash Parr p2004|Aang p2005|Korra p2012|Ben 10 p2005|Danny Phantom s2004|Samurai Jack h2001|Jimmy Neutron h1998|Optimus Prime r1984|Jenny (My Life as a Teenage Robot) r1999|Blossom l1995|Buttercup l1995|Bubbles l1995|Rick Sanchez h2013|Captain Planet g1990|Kim Possible h2002|Mermaid Man p1999|Barnacle Boy p1999|Yoda a1980|Luke Skywalker p1977|Leia Organa p1977|Obi-Wan Kenobi p1977|Anakin Skywalker p1977|Han Solo h1977|Chewbacca a1977|Rey p2015|Ahsoka Tano a2008|Din Djarin h2019|Harry Potter m1997|Hermione Granger m1997|Ron Weasley m1997|Albus Dumbledore m1997|Sirius Black m1999|Neville Longbottom m1997|Luna Lovegood m2003|Minerva McGonagall m1997|Aragorn h1954|Legolas f1954|Gandalf m1937|Gimli f1954|Mace Windu p1999|Rubeus Hagrid f1997|Frodo f1954".split("|").forEach(x=>{ const i=x.lastIndexOf(" "); FACTS[x.slice(0,i)]={kind:KIND[x[i+1]],year:x.slice(i+2)}; });
+  /* wrong guesses needed. On screen: hints open on guess 3, 5 and 6 of 8, and color on guess 5. */
+  const HINT_AT=[2,4,5], HINTS=3, COLOR_AT=4;
+  const hintsOpen=miss=>HINT_AT.filter(n=>miss>=n).length, hintsUsed=(g,miss)=>Math.max(0,Math.min(Math.floor(Number(g.hint))||0,hintsOpen(miss)));
   /* same number, close (within 10), or further off, and which way the answer is */
   function compare(guess,answer){
     const g=byName(guess),a=byName(answer);
@@ -9601,13 +9617,13 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* saves can arrive through a link, so nothing in one is trusted: unknown names, slots or marks are dropped */
   const SAFE={
     draft:x=>list(x.p.heroes,hero,8)&&x.p.heroes.length===8&&list(x.p.slots,stat,7)&&new Set(x.p.slots).size===7&&(!x.p.dbl||stat(x.p.dbl))&&list(x.order,o=>Array.isArray(o)&&x.p.heroes.includes(o[0])&&x.p.slots.includes(o[1]),7)&&new Set(x.order.map(o=>o[1])).size===x.order.length&&typeof x.skip==="boolean",
-    mystery:x=>hero(x.p.hero)&&list(x.g,hero,6),
+    mystery:x=>hero(x.p.hero)&&list(x.g,hero,TRIES),
     boss:x=>{ const b=BOSSES.find(b=>b[0]===x.p.boss); return !!b&&Object.hasOwn(RULES,x.p.rule)&&list(x.p.weak,s=>HIT.includes(s),2)&&HIT.includes(x.p.block)&&list(x.p.offers,o=>list(o,hero,3)&&o.length===3,5)&&x.p.offers.length===5&&list(x.team,(n,i)=>x.p.offers[i].includes(n),5); }
   };
   function clean(o){
     o=o&&typeof o==="object"?o:{}; const out={code:/^[A-Z2-9]{12}$/.test(o.code)?o.code:"",days:{},play:null,sent:{}};
     Object.keys(o.days||{}).forEach(d=>{ if(!/^\d{1,5}$/.test(d)) return; const day={};
-      MODES.forEach(m=>{ const r=(o.days[d]||{})[m]; if(r&&r.s>=0&&r.s<=100&&/^[gyr]{0,7}$/.test(r.q)) day[m]={s:Number(r.s),q:r.q,...(m==="mystery"?{n:Math.max(0,Math.min(6,Math.floor(r.n)||0))}:m==="boss"?{w:r.w?1:0}:{})}; });
+      MODES.forEach(m=>{ const r=(o.days[d]||{})[m]; if(r&&r.s>=0&&r.s<=100&&/^[gyr]{0,8}$/.test(r.q)) day[m]={s:Number(r.s),q:r.q,...(m==="mystery"?{n:Math.max(0,Math.min(TRIES,Math.floor(r.n)||0))}:m==="boss"?{w:r.w?1:0}:{})}; });
       if(MODES.some(m=>day[m])) out.days[d]=day; });
     Object.keys(o.sent||{}).forEach(d=>{ if(/^\d{1,5}$/.test(d)) MODES.forEach(m=>{ const v=(o.sent[d]||{})[m]; if(v) (out.sent[d]=out.sent[d]||{})[m]=/^[\w-]{6,128}$/.test(v)?v:1; }); });
     if(o.play&&Number.isInteger(o.play.day)){ out.play={day:o.play.day}; MODES.forEach(m=>{ try{ if(o.play[m]&&SAFE[m](o.play[m])) out.play[m]=o.play[m]; }catch(e){} }); }
@@ -9631,7 +9647,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       }catch(e){ done(null); }
     });
   }
-  const steps=(m,x)=>!x?-1:m==="draft"?(x.order||[]).length+(x.skip?1:0):m==="mystery"?(x.g||[]).length:(x.team||[]).length;
+  const steps=(m,x)=>!x?-1:m==="draft"?(x.order||[]).length+(x.skip?1:0):m==="mystery"?(x.g||[]).length*10+(Number(x.hint)||0)+(x.col?1:0):(x.team||[]).length;
   /* two copies of someone's scores become one: the first result of a day stands, the further game wins */
   function merge(a,b){
     const o=clean(JSON.parse(JSON.stringify(a))); b=clean(b);
@@ -9762,7 +9778,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   function shareText(day,which){
     const st=read(), d=st.days[day]||{}, s=streaks(st), fire=s.run>1?"  🔥 "+dayStreak(s.run):"";
     const L={
-      draft:r=>`${Math.floor(r.s)}% of perfect`, mystery:r=>`Mystery Hero ${r.n||"X"}/${TRIES}`, boss:r=>`Daily Boss ${r.w?"won":"lost"}`
+      draft:r=>`${Math.floor(r.s)}% of perfect`, mystery:r=>`Mystery Hero ${r.n||"X"}/${r.n?TRIES:r.q.length||TRIES}`, boss:r=>`Daily Boss ${r.w?"won":"lost"}`
     };
     const url="https://nstickz.github.io/Build-Superhero/";
     if(which) return [`Build-A-Superhero Daily #${day}`,L[which](d[which])+fire,squares(d[which].q),url].join("\n");
@@ -9779,7 +9795,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   const esc=OK.esc, play=n=>OK.play(n), pic=n=>heroPicture(n), bossPic=n=>"img/boss/"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".webp";
   const face=(n,cls)=>`<img class="${cls||""}" src="${pic(n)}" alt="" data-hero-name="${esc(n)}" onerror="repairPortrait(this)">`;
   const strip=document.getElementById("dailyStrip");
-  let shown=0;
+  let shown=0, tile="";
   function badge(st,day,m){
     const r=played(st,day,m), g=st.play&&st.play.day===day&&steps(m,st.play[m])>0;
     if(r) return m==="draft"?Math.floor(r.s)+"%":m==="mystery"?(r.n?`Got it in ${r.n}`:"Missed it"):(r.w?"You won":"You lost");
@@ -9793,12 +9809,12 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     MODES.forEach(m=>{
       const e=strip.querySelector(`[data-daily="${m}"]`), done=!!played(st,day,m);
       e.classList.toggle("done",done); e.querySelector(".dl-state").textContent=badge(st,day,m);
-      e.querySelector("small").textContent=m==="draft"?theme(day).name:m==="mystery"?"Who is it? 6 tries":b[0];
+      e.querySelector("small").textContent=m==="draft"?theme(day).name:m==="mystery"?`Who is it? ${TRIES} tries`:b[0];
     });
     if(shown!==day){ shown=day;
       const i=strip.querySelector("#dlBossPic"); i.onerror=()=>{ i.style.visibility="hidden"; }; i.style.visibility=""; i.src=bossPic(b[0]);
-      blur(strip.querySelector("#dlBlur"),mysteryPuzzle(day).hero,1);
     }
+    const known=!!played(st,day,"mystery"); if(tile!==day+":"+known){ tile=day+":"+known; blur(strip.querySelector("#dlBlur"),mysteryPuzzle(day).hero,0,known); } // the full picture once you have finished
     tick();
   }
   const two=n=>String(n).padStart(2,"0");
@@ -9809,8 +9825,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   }
 
   /* drawn tiny and stretched, so the page never holds a clear picture under the blur */
-  const GRAIN=[5,7,10,15,24,40], drawn=new WeakMap();
-  function blur(cv,name,level,clear){
+  const GRAIN=[4,5,6,8,11,15,21,30], drawn=new WeakMap();
+  function blur(cv,name,level,clear,color){
     const im=new Image(), turn=(drawn.get(cv)||0)+1; drawn.set(cv,turn); // the latest request wins
     im.onload=()=>{
       if(drawn.get(cv)!==turn) return;
@@ -9820,7 +9836,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       /* halve step by step so the tiny version is a true average */
       let sw=im.naturalWidth||600, sh=im.naturalHeight||750, src=im;
       while(sw/2>w){ const c=document.createElement("canvas"); c.width=sw=Math.round(sw/2); c.height=sh=Math.round(sh/2); c.getContext("2d").drawImage(src,0,0,sw,sh); src=c; }
-      t.width=w; t.height=h; t.getContext("2d").drawImage(src,0,0,w,h);
+      t.width=w; t.height=h; const x=t.getContext("2d"); x.drawImage(src,0,0,w,h);
+      if(!color){ x.globalCompositeOperation="saturation"; x.fillStyle="#000"; x.fillRect(0,0,w,h); } // black and white
       g.drawImage(t,0,0,cv.width,cv.height);
     };
     im.onerror=()=>{ if(!im.dataset.again){ im.dataset.again="1"; setTimeout(()=>{ im.src=pic(name)+"?retry=1"; },900); } };
@@ -9918,25 +9935,28 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 
   /* ---- Mystery Hero ---- */
   const SHORT={Strength:"Str",Speed:"Spd",Durability:"Dur",Intelligence:"Int",Powers:"Pow",Magic:"Mag"};
-  function guessRow(p,n){
+  function guessRow(p,n,uni){
     const c=compare(n,p.hero), u=uniOf(byName(n));
-    return `<li class="dl-guess${n===p.hero?" hit":""}"><div class="who">${face(n)}<b>${esc(n)}</b><span class="uni ${c.uni?"g":"r"}">${esc(u)} ${c.uni?"is right":"is wrong"}</span></div>
+    return `<li class="dl-guess${n===p.hero?" hit":""}"><div class="who">${face(n)}<b>${esc(n)}</b><span class="uni ${uni?c.uni?"g":"r":""}">${esc(u)}${uni?c.uni?" is right":" is wrong":""}</span></div>
       <div class="cells">${c.stats.map((s,i)=>`<span class="${s.near===2?"g":s.near?"y":""}" aria-label="${CLUES[i]} ${s.v}, ${s.dir?`the answer is ${s.dir>0?"higher":"lower"}`:"exact"}"><small><i>${CLUES[i]}</i><u>${SHORT[CLUES[i]]}</u></small><b>${s.v}<s>${s.dir>0?"▲":s.dir<0?"▼":"="}</s></b></span>`).join("")}</div></li>`;
   }
   function mysteryView(st,note){
     const g=game(st,at.day,"mystery"), p=g.p, r=played(st,at.day,"mystery"), a=byName(p.hero), miss=g.g.filter(n=>n!==p.hero).length;
-    const clue=[miss>=3?`They are from <b>${esc(uniOf(a))}</b>.`:"",miss>=5?`Their name starts with <b>${esc(p.hero[0])}</b>.`:""].filter(Boolean).join(" ");
-    const rows=g.g.length?`<ol class="dl-guesses">${g.g.slice().reverse().map(n=>guessRow(p,n)).join("")}</ol>`:"";
-    if(r) return `<div class="dl-two"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="${esc(p.hero)}"></canvas></div><div><div class="dl-big small"><strong>${esc(p.hero)}</strong><span>${r.n?`Got it in ${r.n} of ${TRIES}`:"That was the mystery hero"}</span></div>${r.q?sqRow(r.q):""}${endBar(st,"mystery")}${rows}</div></div>`;
-    return `<div class="dl-two mys"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="Blurry picture of today's hero"></canvas></div>
-      <div><p class="dl-say" aria-live="polite">${note||"Guess the hero. The picture clears up with every miss."}</p>${clue?`<p class="dl-clue">${clue}</p>`:""}
+    const f=FACTS[p.hero]||{}, used=hintsUsed(g,miss), open=hintsOpen(miss), lit=!!g.col&&miss>=COLOR_AT;
+    const told=[["Type",f.kind],["First appeared",f.year],["Universe",uniOf(a)]].slice(0,used).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const hintBtn=used<open?'<button type="button" class="dl-btn" data-act="hint">Show a hint</button>':"", colorBtn=miss>=COLOR_AT&&!lit?'<button type="button" class="dl-btn" data-act="color">Show color</button>':"";
+    const help=(told?`<dl class="dl-facts">${told}</dl>`:"")+(hintBtn||colorBtn?`<div class="dl-end">${hintBtn}${colorBtn}</div>`:"");
+    const rows=g.g.length?`<ol class="dl-guesses">${g.g.slice().reverse().map(n=>guessRow(p,n,!!r||used===HINTS)).join("")}</ol>`:"";
+    if(r) return `<div class="dl-two"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="${esc(p.hero)}"></canvas></div><div><div class="dl-big small"><strong>${esc(p.hero)}</strong><span>${r.n?`Got it in ${r.n} of ${TRIES}`:"That was the mystery hero"}</span></div>${f.kind?`<p class="dl-key">${esc(f.kind)}. First appeared in ${f.year}.</p>`:""}${r.q?sqRow(r.q):""}${endBar(st,"mystery")}${rows}</div></div>`;
+    return `<div class="dl-two mys"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="Blurry ${lit?"":"black and white "}picture of today's hero"></canvas></div>
+      <div><p class="dl-say" aria-live="polite">${note||"Guess the hero. The picture clears up with every miss."}</p>${help}
       <form class="dl-ask" autocomplete="off"><label for="dlGuess">Guess ${g.g.length+1} of ${TRIES}</label><div><input id="dlGuess" type="text" role="combobox" aria-expanded="false" aria-controls="dlList" aria-autocomplete="list" placeholder="Type a hero's name" spellcheck="false" autocapitalize="words" enterkeyhint="done"><button class="dl-btn main" type="submit">Guess</button></div><ul id="dlList" role="listbox" aria-label="Heroes" hidden></ul></form>
-      ${g.g.length?'<p class="dl-key">Each number is your guess\'s rating. ▲ means the mystery hero is higher, ▼ means lower. Green is exact and yellow is within 10.</p>':'<p class="dl-key">Each guess tells you if the universe is right and whether six ratings are higher or lower. All 202 heroes can come up.</p>'.replace("202",heroes.length)}${rows}</div></div>`;
+      ${g.g.length?'<p class="dl-key">Each number is your guess\'s rating. ▲ means the mystery hero is higher, ▼ means lower. Green is exact and yellow is within 10.</p>':'<p class="dl-key">Each guess shows whether six ratings are higher or lower. Hints open on guesses 3, 5 and 6, and color on guess 5. All 202 heroes can come up.</p>'.replace("202",heroes.length)}${rows}</div></div>`;
   }
   const plain=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"");
   function mysteryWire(st){
     const g=st.play.mystery, r=played(st,at.day,"mystery"), miss=g.g.filter(n=>n!==g.p.hero).length;
-    blur(body.querySelector("#dlHidden"),g.p.hero,miss,!!r);
+    blur(body.querySelector("#dlHidden"),g.p.hero,miss,!!r,!!g.col&&miss>=COLOR_AT);
     const f=body.querySelector(".dl-ask"); if(!f) return;
     const inp=f.querySelector("input"), ul=f.querySelector("ul"); let found=[], sel=-1;
     const show=()=>{
@@ -9966,6 +9986,11 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       finish(st,at.day,"mystery",{s:won?MYSTERY_SCORE[g.g.length-1]:0,n:won?g.g.length:0,q}); play(won?"win":"lose"); draw(); box.scrollTop=0; box.querySelector("#dlTitle").focus({preventScroll:true}); return;
     }
     write(st); play("miss"); draw(`Not <b>${esc(n)}</b>. ${TRIES-g.g.length===1?"Last guess.":TRIES-g.g.length+" guesses left."}`);
+  }
+  function help(what){
+    const st=read(); if(played(st,at.day,"mystery")) return draw(); const g=game(st,at.day,"mystery"), miss=g.g.length;
+    if(what==="hint"&&hintsUsed(g,miss)<hintsOpen(miss)) g.hint=hintsUsed(g,miss)+1; else if(what==="color"&&miss>=COLOR_AT) g.col=true; else return draw();
+    write(st); play("reveal"); draw(what==="color"?"Now in color.":g.hint===1?"Here is their type.":g.hint===2?"Here is the year they first appeared.":"Here is their universe.");
   }
   function warn(t){ const e=body.querySelector(".dl-say"); if(e) e.textContent=t; const i=body.querySelector("#dlGuess"); if(i) i.focus({preventScroll:true}); }
 
@@ -10115,7 +10140,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     if(a==="close") close();
     else if(a==="go"){ if(at.fight) return; open(b.dataset.mode); }
     else if(a==="all") open("all"); else if(a==="save") open("save");
-    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name);
+    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a);
     else if(a==="share") share(shareText(at.day,b.dataset.mode),b); else if(a==="link") copyLink(b);
     else if(a==="guest"){ guest(true); open(at.next); } else if(a==="google") google(); else if(a==="gout") leave(b); else if(a==="app") addApp();
     if((a==="place"||a==="pick"||a==="skip")&&e.detail===0&&at&&!at.fight){ const f=body.querySelector("button[data-act=place],button[data-act=pick]"); if(f) f.focus(); }
@@ -10147,7 +10172,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     if(m){ history.replaceState(null,"",location.pathname+location.search); open("save"); at.link=true; draw(); body.querySelector("#dlCode").value=m[1].toUpperCase(); bringBack(m[1]); }
     else if(read().code) setTimeout(()=>sync().then(hub,()=>{}),APP&&!Object.keys(read().days).length?0:2500);
   })();
-  window.BAS_DAILY={open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,theme,read,shareText,compareLine};
+  window.BAS_DAILY={facts:FACTS,open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,theme,read,shareText,compareLine};
 })();
 </script>
 <style id="basNetCss">
