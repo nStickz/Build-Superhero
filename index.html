@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.4.3</title>
+<title>Build-A-Superhero 12.5.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -988,7 +988,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.4.3</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.5.0</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -997,6 +997,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     <button type="button" data-daily="draft"><span class="dl-art" aria-hidden="true"><svg viewBox="0 0 92 112" preserveAspectRatio="xMidYMid slice"><g fill="#fff" stroke="#14141c" stroke-width="3"><path d="M20 60 46 48l26 12v40H20z" transform="rotate(-14 46 74)"/><path d="M26 30h40v52H26z" transform="rotate(8 46 56)"/></g><path d="M46 40c7 0 12 4 12 10 0 8-9 8-9 15h-6c0-11 9-10 9-15 0-3-2-5-6-5s-6 2-6 6h-6c0-7 5-11 12-11zm-3 29h6v6h-6z" fill="#14141c" transform="rotate(8 46 56)"/></svg></span><span class="dl-words"><b>Daily Draft</b><small></small><span class="dl-state">Play</span></span></button>
     <button type="button" data-daily="mystery"><span class="dl-art" aria-hidden="true"><canvas id="dlBlur" width="184" height="230"></canvas></span><span class="dl-words"><b>Mystery Hero</b><small></small><span class="dl-state">Play</span></span></button>
     <button type="button" data-daily="boss"><span class="dl-art" aria-hidden="true"><img id="dlBossPic" alt=""></span><span class="dl-words"><b>Daily Boss</b><small></small><span class="dl-state">Play</span></span></button>
+    <button type="button" data-daily="trivia"><span class="dl-art" aria-hidden="true"><svg viewBox="0 0 92 112" preserveAspectRatio="xMidYMid slice"><g fill="#fff" stroke="#14141c" stroke-width="3" stroke-linejoin="round"><path d="M8 88h16v14H8zM23 76h16v26H23zM38 62h16v40H38zM53 46h16v56H53zM68 28h16v74H68z"/><path fill="#14141c" d="M76 6l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg></span><span class="dl-words"><b>Daily Trivia</b><small></small><span class="dl-state">Play</span></span></button>
   </div>
 </section>
 <section class="limited" aria-labelledby="limitedHead">
@@ -1238,6 +1239,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.5.0</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
+<div class="changelog-subtitle">Daily Trivia</div>
+<ul>
+<li><b>Daily Trivia:</b> a fourth daily game. Five questions that get harder as you go, about movies, games, anime, cartoons and comics.</li>
+<li><b>Type your answer:</b> one or two words is enough, and small spelling mistakes still count. Miss once and you get a hint for half the points.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.4.3</div><div class="changelog-date">DECEMBER 23, 2026</div></div>
 <div class="changelog-subtitle">Volume slider</div>
 <ul>
@@ -9422,6 +9431,7 @@ if(typeof document!=="undefined"){
 [data-ink="draft"],[data-daily="draft"]{--k:var(--c);--kt:#04141c}
 [data-ink="mystery"],[data-daily="mystery"]{--k:var(--m);--kt:#fff}
 [data-ink="boss"],[data-daily="boss"]{--k:var(--y);--kt:#1a1400}
+[data-ink="trivia"],[data-daily="trivia"]{--k:#ff7d2e;--kt:#1c0c00}
 [data-ink="all"],[data-ink="save"]{--k:var(--ink);--kt:var(--onink)}
 #mainHead:not([data-uni="all"]) .daily{display:none}
 .daily{margin:16px 0 0;padding:10px;background:var(--paper);color:var(--ink);text-align:left;border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
@@ -9429,7 +9439,7 @@ if(typeof document!=="undefined"){
 .dl-head h2{margin:0;font:400 30px/1 "Bangers",cursive;letter-spacing:.03em}
 .dl-head p{margin:0}.dl-left{font-variant-numeric:tabular-nums}
 .dl-head button{margin-left:auto;min-height:32px;padding:0 2px;border:0;background:none;color:var(--ink);font:600 14px "Outfit",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.dl-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dl-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .dl-strip button{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);min-height:112px;padding:0;overflow:hidden;text-align:left;cursor:pointer;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:0;transition:transform .15s}
 .dl-strip button:hover{transform:translateY(-3px)}
 .dl-art{position:relative;overflow:hidden;background:radial-gradient(rgba(0,0,0,.2) 1.5px,transparent 1.8px) 0 0/8px 8px,var(--k);border-right:3px solid var(--ink)}
@@ -9440,8 +9450,9 @@ if(typeof document!=="undefined"){
 .dl-words small{font:500 14px/1.25 "Outfit",sans-serif;color:var(--soft)}
 .dl-state{margin-top:4px;padding:4px 12px;background:var(--k);color:var(--kt);font:700 14px/1.3 "Outfit",sans-serif}
 .dl-strip .done .dl-state{background:var(--done);color:var(--donet)}
-@media(max-width:820px){.dl-strip{gap:6px}.dl-strip button{grid-template-columns:1fr;grid-template-rows:84px auto;align-content:start}.dl-art{border-right:0;border-bottom:3px solid var(--ink)}
-  .dl-words{padding:7px 7px 8px;justify-content:flex-start}.dl-words b{font-size:clamp(14px,4.3vw,21px);white-space:nowrap}.dl-words small{font-size:12px}.dl-state{margin-top:auto;padding:4px 8px;font-size:13px}.daily{padding:8px}.dl-head{gap:2px 14px}.dl-head button{margin-left:0}}
+@media(max-width:1080px){.dl-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.dl-strip{gap:6px}.dl-strip button{grid-template-columns:clamp(54px,17vw,92px) minmax(0,1fr);min-height:92px}
+  .dl-words{padding:6px 7px}.dl-words b{font-size:clamp(15px,4.9vw,24px)}.dl-words small{font-size:12px;line-height:1.2}.dl-state{margin-top:2px;padding:3px 8px;font-size:13px}.daily{padding:8px}.dl-head{gap:2px 14px}.dl-head button{margin-left:0}}
 
 #dailyOverlay{position:fixed;inset:0;z-index:99980;overflow:auto;overscroll-behavior:contain;padding:18px 14px 40px;background:radial-gradient(rgba(255,255,255,.09) 1.6px,transparent 1.9px) 0 0/12px 12px,#14141c;color:var(--ink);font:500 16px/1.45 "Outfit",system-ui,sans-serif}
 #dailyOverlay[hidden]{display:none}
@@ -9451,7 +9462,7 @@ if(typeof document!=="undefined"){
 .dl-sheet h2{margin:0;font:400 clamp(28px,5vw,42px)/1 "Bangers",cursive;letter-spacing:.03em;outline:none}
 .dl-tools{display:flex;gap:6px}
 .dl-tools button{min-height:40px;padding:0 12px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:600 14px "Outfit",sans-serif;cursor:pointer}.dl-tools .cog{width:40px;padding:0}
-.dl-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 14px}
+.dl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 14px}
 .dl-tabs button{min-height:48px;padding:5px 10px;border:0;border-bottom:5px solid var(--k);background:var(--card);color:var(--ink);text-align:left;font:700 15px/1.2 "Outfit",sans-serif;cursor:pointer}
 .dl-tabs small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
 .dl-tabs [aria-current]{background:var(--k);color:var(--kt)}.dl-tabs [aria-current] small{color:inherit}
@@ -9481,6 +9492,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-table td b{white-space:nowrap}.dl-table th small{display:block;font-weight:500;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.dl-table td small em{font-style:normal;font-weight:700;color:var(--ink)}.dl-table tfoot{font-size:18px}.dl-table tfoot th,.dl-table tfoot td{border-top:3px solid var(--ink)}
 .dl-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.dl-facts div{flex:1 1 130px;padding:7px 12px;background:var(--y);color:#14141c}.dl-facts dt{font-size:13px}.dl-facts dd{margin:0;font-weight:700;line-height:1.25}
 .dl-ask{position:relative;margin:0 0 12px}.dl-ask label{display:block;margin-bottom:4px;font-weight:700}.dl-ask>div{display:flex;gap:8px}
+.dl-ask input::placeholder{color:var(--soft);opacity:1}
 .dl-ask input,.dl-copy{flex:1;min-width:0;width:100%;min-height:48px;padding:8px 12px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);font:500 17px "Outfit",sans-serif}.dl-copy{min-height:110px;margin:0 0 12px}
 #dlList{position:absolute;z-index:3;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;background:var(--card);border:3px solid var(--ink)}
 #dlList[hidden]{display:none}
@@ -9505,16 +9517,20 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-trio img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top;margin-bottom:6px}.dl-trio b{padding:0 8px;font-size:17px;line-height:1.15;overflow-wrap:anywhere}.dl-trio small{padding:2px 8px 0;font-size:13px;color:var(--soft)}.dl-trio button:hover small{color:inherit}
 .dl-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:620px;margin:14px 0 0;padding:0;list-style:none}.dl-team li{position:relative;font-size:13px;font-weight:600;line-height:1.2;transition:transform .2s}.dl-team img,.dl-team .empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--ink)}.dl-team .empty{border-style:dashed;border-color:var(--dash);font:400 26px "Bangers",cursive;color:var(--soft)}.dl-team .struck{transform:translateY(-6px)}
 .dl-team .hit{position:absolute;top:-10px;right:-4px;padding:2px 8px;background:var(--bad);color:#fff;font:400 22px/1.1 "Bangers",cursive}
-.dl-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0;list-style:none}.dl-sum li{padding:12px;background:var(--card);border-bottom:6px solid var(--k)}.dl-sum b{display:block;font:400 24px/1.1 "Bangers",cursive}.dl-sum .dl-sq{margin:8px 0 0;flex-wrap:wrap}.dl-sum .dl-sq i{flex:none;width:22px;height:22px;border-width:2px}
+.dl-quiz{max-width:640px}.dl-quiz h3{margin:0 0 14px;font-size:22px;line-height:1.3;font-weight:700;text-wrap:pretty;outline:none!important}.dl-quiz .dl-sq{margin:0 0 6px}.dl-quiz .dl-sq i{flex:0 0 26px;height:14px;border-width:2px}.dl-quiz .dl-sq .now{background:var(--k)}
+.dl-quiz .dl-ask{margin:0 0 14px}.dl-quiz .dl-ask label{font-weight:500}.dl-quiz .dl-hint{margin:0 0 12px;padding:10px 12px;background:var(--cell);border-left:8px solid var(--k);font-weight:600}.dl-quiz .dl-why.g{border-color:var(--good)}.dl-quiz .dl-why.y{border-color:#ffd21f}.dl-quiz .dl-why.r{border-color:var(--bad)}
+.dl-why{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:12px;background:var(--card);border-left:8px solid var(--k)}.dl-why img{flex:none;width:60px;height:75px;object-fit:cover;object-position:top;border:2px solid var(--ink)}.dl-why p{margin:0}
+.dl-recap{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:68ch}.dl-recap li{padding:12px 14px;background:var(--card);border-left:8px solid var(--good)}.dl-recap li.r{border-color:var(--bad)}.dl-recap li.y{border-color:#ffd21f}.dl-recap p{margin:0}.dl-recap p+p{margin-top:4px;color:var(--soft);font-size:15px}.dl-recap b{color:var(--ink)}
+.dl-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0;list-style:none}.dl-sum li{padding:12px;background:var(--card);border-bottom:6px solid var(--k)}.dl-sum b{display:block;font:400 24px/1.1 "Bangers",cursive}.dl-sum .dl-sq{margin:8px 0 0;flex-wrap:wrap}.dl-sum .dl-sq i{flex:none;width:22px;height:22px;border-width:2px}
 .daily :focus-visible,#dailyOverlay :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
-@media(max-width:700px){#dailyOverlay{padding:0}.dl-sheet{min-height:100dvh;padding:10px 12px calc(24px + env(safe-area-inset-bottom));border-radius:0}.dl-tabs{margin:8px 0 10px;gap:4px}.dl-tabs button{padding:5px 7px;font-size:14px}.dl-tabs small{font-size:12px}
+@media(max-width:700px){#dailyOverlay{padding:0}.dl-sheet{min-height:100dvh;padding:10px 12px calc(24px + env(safe-area-inset-bottom));border-radius:0}.dl-tabs{margin:8px 0 10px;gap:4px}.dl-tabs button{padding:5px 6px;font-size:13.5px}.dl-quiz h3{font-size:20px}.dl-tabs small{font-size:12px}
   .dl-two{grid-template-columns:1fr;gap:10px}.dl-now{display:grid;grid-template-columns:98px minmax(0,1fr);gap:12px}.dl-now .dl-btn{min-height:44px;padding:4px 14px}.dl-now .dl-cap p{margin-bottom:6px}.dl-now .dl-cap{margin:0}.dl-cap h3{font-size:26px}.dl-lead{margin-bottom:8px;font-size:15px}.dl-say{font-size:16px;margin-bottom:8px}.dl-slots{gap:5px}.dl-slot{min-height:45px;padding:2px 10px;font-size:16px}.dl-slot.full img{width:28px;height:35px}
   .dl-panel.tall{width:150px;justify-self:center}.cells i{display:none}.cells u{display:inline}.cells b{font-size:15px}.cells s{margin-left:1px;font-size:11px}
   .dl-boss{grid-template-columns:112px minmax(0,1fr);gap:12px}.dl-boss .dl-panel{align-self:start}.dl-boss h3{font-size:28px}.dl-boss li{font-size:15px;line-height:1.3}.dl-trio{gap:6px}.dl-trio b{font-size:15px}.dl-team{gap:5px}.dl-team li{font-size:11.5px}.dl-end .dl-btn{flex:1}.dl-table th,.dl-table td{padding:7px 6px;font-size:14px}.dl-sum{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.daily *,#dailyOverlay *{animation:none!important;transition:none!important}}
 </style>
 <script id="dailyJs">
-/* V12.2.0 DAILY: Daily Draft, Mystery Hero and Daily Boss. Same puzzles for everyone, new at midnight Eastern. */
+/* V12.2.0 DAILY: Daily Draft, Mystery Hero, Daily Boss and Daily Trivia. Same puzzles for everyone, new at midnight Eastern. */
 (function(){
   "use strict";
   const OK=window.BAS_ONLINE;
@@ -9685,16 +9701,324 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     return {hp:all[34],best:top,all};
   }
 
+  /* ---------- Daily Trivia ---------- */
+  /* Five lines a day, easiest first: question | answer | other answers that count, split by ; | why | hint, when a first letter won't do. Add new days at the end. */
+  const BANK=`What is the name of Mario's brother?|Luigi||Same mustache, green hat.|
+Which planet does Superman come from?|Krypton||It exploded when he was a baby.|
+Batman has Alfred. What was the name of Iron Man's computer butler?|Jarvis|j a r v i s;friday|He later became part of Vision.|
+What was Vegeta's title on his home planet?|Prince|the prince;prince of saiyans;saiyan prince;prince of all saiyans|He won't let anyone forget it.|
+What does Bilbo ask Gollum about in his unfair riddle? What is in his what?|Pocket|pockets;his pocket|The answer was the ring Gollum had lost.|
+Which Marvel villain snapped his fingers and wiped out half of all life?|Thanos||He needed all six Infinity Stones to do it.|
+What kind of animal is Splinter, who trains the Ninja Turtles?|Rat|a rat|He lives with them in the sewers of New York.|
+What do Bruce Wayne and the Hulk's human side have in common? Their first what?|Name|first name;names|Bruce Wayne and Bruce Banner.|
+In My Hero Academia, how many powers was Deku born with?|Zero|0;none;no powers;nothing;no|About 80 percent of people in his world have one.|It is less than one.
+Write "Erised" backward and you learn what the mirror in Harry Potter shows. What word is it?|Desire||It shows what you want most.|
+Which company makes the Spider-Man and Iron Man comics?|Marvel|marvel comics;disney|DC makes Superman and Batman.|
+Mario, Link and Pikachu fight each other in which game series?|Smash Bros|super smash bros;super smash brothers;smash brothers;smash;super smash|Nintendo's biggest heroes, all in one place.|
+What was Doctor Strange's job before he learned magic?|Surgeon|doctor;brain surgeon;neurosurgeon;surgery|A car crash ruined his hands.|
+Harry catches his train from platform nine and what?|Three quarters|3 4;three fourths;three quarter;9 3 4;nine and three quarters;34;3 quarters|You have to run at the wall.|
+All Might's power is rare because it can be passed on. What is it called? One For what?|All|one for all|Deku is the ninth person to hold it.|
+What do you call the everyday name a hero hides, like Clark Kent? A secret what?|Identity|secret identity;identities;id|Tony Stark gave his up on live TV.|
+What is the name of Han Solo's ship?|Millennium Falcon|millenium falcon;falcon;milennium falcon;the falcon|It's the fastest hunk of junk in the galaxy.|
+Which Ninja Turtle wears blue and usually leads?|Leonardo|leo|Raphael is red, Donatello purple and Michelangelo orange.|
+Doctor Strange beats Dormammu by repeating the same moment again and again. What is that called?|Time loop|a time loop;loop;time;timeloop;a loop|He keeps losing until Dormammu gives up.|
+A cheat code starts "up, up, down, down." Which direction comes next?|Left||The Konami code gave players 30 lives in Contra.|
+Who protects Gotham City at night?|Batman||He has been doing it since 1939.|
+What is the name of Ash's most famous Pokémon?|Pikachu||He refuses to go inside his ball.|
+Which team does Doctor Doom hate most?|Fantastic Four|the fantastic 4;fantastic 4;f4;ff|He and Reed Richards have been rivals since college.|
+What animal can Harry's godfather, Sirius Black, turn into?|Dog|a dog;black dog|He's named after the Dog Star.|
+Cloud from Final Fantasy VII fights which silver-haired villain?|Sephiroth|sepiroth;sephirot|His sword is longer than he is.|
+What does Mario eat to grow bigger?|Mushroom|mushrooms;super mushroom;red mushroom|Eating strange mushrooms is a good idea there, and only there.|
+Superman, Batman and Wonder Woman lead which team?|Justice League|justice league of america;jla|The Avengers are Marvel's version.|
+Harry can disappear with a special piece of clothing. What is it?|Cloak|invisibility cloak;invisible cloak;cape|It belonged to his father.|
+What could Ichigo from Bleach see even before he got his powers?|Ghosts|spirits;ghost;dead people;souls;the dead;spirit|It made for a strange childhood.|
+In the Avengers movies, who had Vision's body made?|Ultron||He wanted it for himself, and the Avengers stole it.|
+What does Darth Vader breathe through?|Mask|helmet;a mask;his helmet;suit;respirator|The suit is keeping him alive.|
+What must you be to lift Thor's hammer?|Worthy|be worthy;worthiness|Captain America managed it in the movies.|
+What is Ryu shouting when he throws a fireball in Street Fighter?|Hadouken|hadoken;haduken;hadouken;hadooken|Down, forward, punch.|
+Doctor Octopus has two arms and two legs of his own. How many metal arms does he add to match his name?|4|four|Eight in total, just like an octopus.|An octopus has eight. Do the math.
+The first Robin grew up and took a new hero name. What is it?|Nightwing|night wing|That's Dick Grayson. The second Robin became Red Hood.|
+What food do the Ninja Turtles love most?|Pizza|pizzas|It has been their favorite since the 1980s cartoon.|
+What color does Goku's hair turn when he first goes Super Saiyan?|Gold|yellow;blonde;blond;golden|Red and blue come much later.|
+Where do Gotham's strangest criminals get locked up?|Arkham Asylum|arkham|They never seem to stay long.|
+Which bounty hunter in green armor caught Han Solo?|Boba Fett|boba;bobba fett;fett|He delivered Han to Jabba frozen in carbonite.|
+As a boy in a prison camp, Magneto first used his powers to bend a metal what?|Gate|gates;a gate;fence;the gate;gate of a camp|He was being pulled away from his parents.|
+Which anime hero wears a straw hat and wants to be King of the Pirates?|Luffy||The show is One Piece.|
+What do Batman, Spider-Man and Superman all lose as children?|Parents|their parents;mom and dad;family;mother and father|All three were raised by someone else.|
+What do the toys in Toy Story do when a human walks in?|Freeze|stop moving;play dead;stop;stay still;freeze up;pretend;drop;fall down;lie down;go limp|Woody breaks the rule once, to scare Sid.|
+Which everyday object does Solid Snake hide inside?|Box|cardboard box;a box;a cardboard box;boxes|Guards really do walk past it.|
+Han Solo brags about 12 parsecs. A parsec doesn't measure time. What does it measure?|Distance|length|It's one of the most famous mix-ups in Star Wars.|
+Which princess is Mario always trying to save?|Peach|princess peach;princess toadstool;toadstool|Bowser never seems to learn.|
+Scooby-Doo and his friends drive a van. The Mystery what?|Machine|mystery machine|It's hard to miss, with those flowers.|
+Bucky Barnes came back as a frozen assassin. What was he called?|Winter Soldier||He was Captain America's best friend.|
+Which species is Chewbacca?|Wookiee|wookie;wooki;a wookiee;wookies|Always let them win.|
+What is the name of the newspaper where Clark Kent works?|Daily Planet|the planet;planet|Lois Lane is its star reporter.|
+What is the name of Batman's car?|Batmobile|the bat mobile;tumbler|There have been dozens of versions.|
+What does Naruto love to eat?|Ramen|noodles;ramen noodles;ichiraku ramen|He'd live at the ramen shop if he could.|
+How many Infinity Stones are there?|6|six|Space, Mind, Reality, Power, Time and Soul.|It is an even number under 10.
+Which game hero shocked players in 1986 by turning out to be a woman?|Samus|samus aran|Metroid kept it secret until the ending.|
+"Luke, I am your father" is a misquote. Which word does Vader really start with?|No||The real line is "No, I am your father."|It is the shortest way to disagree.
+Which red comic book hero has cut-off horns and a giant stone hand?|Hellboy|hell boy|He fights monsters, even though he looks like one.|
+In Among Us, what do you call the secret killer?|Impostor|imposter;the impostor;traitor|The crew wins by voting them out.|
+What gives Superman his powers?|The Sun|sun;sunlight;yellow sun;solar;our sun;the yellow sun|Krypton's sun was red, so he'd be ordinary at home.|
+Venom hates fire and one other thing. What is it?|Sound|noise;loud noise;loud noises;loud sounds;loud sound;sonic;sounds;sound waves;noises|It's why a church bell matters so much in his story.|
+The Ninja Turtles are named after four famous what?|Artists|painters;artist;renaissance artists;painter;italian artists;renaissance painters|Leonardo, Michelangelo, Raphael and Donatello.|
+Which villain looks like a clown and is Batman's biggest enemy?|Joker||He's the Clown Prince of Crime.|
+Which game hero raids tombs for treasure?|Lara Croft|lara;croft;tomb raider;nathan drake|She's been doing it since 1996.|
+Before movies and cartoons, where did Superman and Batman first appear? In what?|Comics|comic books;comic;comic book;a comic;a comic book|Superman was in 1938 and Batman in 1939.|
+What did Steve Rogers jump on to prove he was brave, before he had powers?|Grenade|a grenade;hand grenade;bomb;a bomb|It was a dummy, but he didn't know that.|
+The Avatar is reborn as fire, air, water, then earth. Aang is air. What was the Avatar before him?|Fire|fire nation;firebender;fire bender;roku;avatar roku|That was Roku. After Aang comes Korra, from the Water Tribe.|
+What is the name of the small, old, green Jedi who taught Luke?|Yoda|master yoda|Talks backward, he does.|
+Which villain flips a coin to make his choices?|Two-Face|harvey dent;twoface|One side of the coin is scarred, just like him.|
+Which type of Pokémon beats fire?|Water|rock;ground|Rock and ground types work too.|
+What is the name of the bad guy Perry the Platypus fights?|Doofenshmirtz|dr doofenshmirtz;doctor doofenshmirtz;heinz doofenshmirtz;doof;doofenschmirtz;doofenshmertz|His inventions all end in "-inator."|
+Captain America and Bucky fought in which war?|World War II|world war 2;ww2;wwii;second world war;world war two;the second world war;w w 2|Cap punched Hitler on the cover of his very first comic.|
+Which orange-suited anime hero turns Super Saiyan?|Goku||He'd rather be training right now.|
+What does Sonic collect?|Rings|ring;gold rings;golden rings;chaos emeralds;emeralds|Mario is the one with the coins.|
+What is the name of the golden, nervous robot in Star Wars?|C-3PO|c3po;c 3 po;see threepio;3po;threepio;c3p0|He speaks over six million languages.|
+Supergirl isn't Superman's sister. What is she?|Cousin|his cousin;cousins|She remembers growing up on Krypton.|
+Fire is the Human Torch and earth is the Thing. Which stretchy hero is water?|Mister Fantastic|mr fantastic;reed richards;reed;mr. fantastic|Invisible Woman gets air, because you can't see it.|
+Which wizard shouts, "You shall not pass"?|Gandalf|gandalf the grey;gandalf the gray|He says it to the Balrog on a bridge.|
+Which X-Man has to wear a visor because his eyes shoot beams?|Cyclops||He'd win any staring contest.|
+Homelander's cape looks like what famous object?|Flag|american flag;us flag;usa flag;united states flag;the us flag;america flag;stars and stripes|He's what a superhero might be like without a conscience.|
+Which villain controls plants and is Harley Quinn's closest friend?|Poison Ivy|ivy;pamela isley|Her kiss can kill.|
+In Fullmetal Alchemist, Edward lost a leg and an arm trying to bring back who?|Mother|his mother;his mom;mom;mum;his mum;their mother;their mom;trisha|The leg was the price for trying, and the arm saved his brother.|
+What is the opposite of a hero?|Villain|villian;bad guy;supervillain|Every good hero needs a good one.|
+Which house are Harry, Ron and Hermione in?|Gryffindor|griffindor;gryfindor|It's the house known for bravery.|
+How is Rick related to Morty?|Grandfather|grandpa;granddad;grandad;his grandfather;his grandpa;grandparent|He's the father of Morty's mom.|
+What color was the sun on Superman's home planet?|Red|a red sun;orange|A yellow sun is what makes him strong.|
+Marvel had a hero from Atlantis before DC had Aquaman. Who?|Namor|sub mariner;the sub mariner;submariner;prince namor|He first appeared in 1939.|
+Which hero has a golden lasso and bracelets that stop bullets?|Wonder Woman||Diana is an Amazon warrior.|
+In The Walking Dead, what are the survivors running from?|Zombies|walkers;zombie;the dead;walker;undead|The characters call them walkers.|
+In Zelda, which musical instrument lets Link travel through time?|Ocarina|the ocarina;ocarina of time;flute|Ocarina of Time is one of his best-known adventures.|
+Who is Black Panther's genius little sister?|Shuri||She builds much of his technology.|
+Which cartoon detective has a hat full of tools and a niece who solves the cases?|Gadget|inspector gadget|Penny did most of the real work.|
+What kind of animal is Sonic?|Hedgehog|hedge hog;blue hedgehog|A very fast blue one.|
+What animal is Rocket from Guardians of the Galaxy?|Raccoon|racoon;trash panda;rocket raccoon|Just don't call him one.|
+Edna Mode hates one piece of superhero clothing. What is it?|Capes|cape|They get caught on things. "No capes!"|
+What is the name of Wonder Woman's island home?|Themyscira|paradise island;themiscyra;themyscera;themascira;temyscira|It's also been called Paradise Island.|
+Goku has a tail, a staff and a flying cloud. Which legendary king of animals inspired him?|Monkey King|sun wukong;wukong;the monkey king;monkey;son goku|He's the hero of the Chinese story Journey to the West.|
+What can Superman, Thor and Iron Man all do that Batman can't?|Fly|flying;flight|Batman glides, and only on the way down.|
+Which X-Men villain controls metal?|Magneto||Wolverine's skeleton is a real problem in that fight.|
+Which angry Spartan fights the Greek gods with blades on chains?|Kratos||Later he moves on to the Norse gods.|
+What is Superman's birth name on Krypton?|Kal-El|kal el;kalel;kal|His father is Jor-El.|
+How old was Yoda when he died, to the nearest hundred?|900|nine hundred;900 years;900 years old|"When 900 years old you reach, look as good you will not."|It is under 1,000, but not by much.
+What is Mario's job?|Plumber|plumbing;carpenter|He was a carpenter in his very first game.|
+Which older man popped up for a few seconds in most Marvel movies?|Stan Lee|stanley|He helped create many of the heroes.|
+Which villain uses gas to make people see their fears?|Scarecrow|jonathan crane|He was a professor who studied fear.|
+In the Teenage Mutant Ninja Turtles, who is the main villain with blades on his armor?|Shredder|the shredder;oroku saki|He leads the Foot Clan.|
+Which blue hero is the only one in Watchmen with real powers? Doctor who?|Manhattan|doctor manhattan;dr manhattan;jon osterman|The rest are just people in costumes, and that's the point.|
+Who is Batman's best-known young partner?|Robin||Several different kids have worn the costume.|
+What does Luffy's body stretch like?|Rubber|a rubber band;rubber band;gum;elastic|He ate the Gum-Gum Fruit.|
+What does S.H.I.E.L.D. boss Nick Fury wear on his face?|Eye patch|patch|In the movies, an alien that looks like a cat scratched him.|
+Which horse-riding ranger turns out to be the king in The Lord of the Rings?|Aragorn|strider;elessar|The third movie is named after his return.|
+Metal is made from earth. Which hero in Avatar used that to invent metalbending?|Toph|toph beifong|She found the bits of earth inside a metal cage.|
+Which jewel thief can't decide whether to rob Batman or kiss him?|Catwoman|cat woman;selina kyle;selina|She's quick, quiet and loves cats.|
+Which team does Professor X lead?|X-Men|xmen;the x-men;x man|They train at his school for mutants.|
+The walls in Attack on Titan keep out man-eating what?|Giants|titans;titan;giant|What the Titans really are is the show's big mystery.|
+Fill in the last ghost from Pac-Man: Blinky, Pinky, Inky and who?|Clyde||He's the one who doesn't rhyme.|
+Who did Spawn make a deal with to come back from the dead?|The Devil|devil;a devil;satan;malebolgia;a demon;demon;lucifer|He wanted to see his wife again, and the deal was a trick.|
+What kind of animal is Scooby-Doo?|Dog|great dane|He's a Great Dane, and not a brave one.|
+Kirby copies powers from his enemies. What does he do to them first?|Eats them|eat;eat them;swallow;swallow them;swallows;swallows them;inhale;inhales;inhale them;inhales them;eats;eating;eating them;swallowing;inhaling;suck them;sucks them|He gets whatever power they had.|
+What do Luke Skywalker and his father both lose in a fight?|Hand|a hand;their hand;hands;right hand;arm;an arm|Luke gets a mechanical one, just like his father.|
+Which hero is a lawyer by day and fights in Hell's Kitchen by night?|Daredevil||Matt Murdock can hear your heartbeat when you lie.|
+Green Lantern's ring uses willpower. What do his yellow-ringed enemies use?|Fear||Sinestro picks people who can scare others.|
+Clark Kent takes off his glasses. Who is he now?|Superman||Somehow the glasses have worked since 1938.|
+What bit Peter Parker?|Spider|a spider;radioactive spider|Miles Morales was bitten by one too.|
+What can Violet from The Incredibles make herself?|Invisible|invisibility;disappear;vanish;unseen|Her powers grow along with her confidence.|
+What is Voldemort most afraid of?|Death|dying;his death;dieing|It's why he split up his soul.|
+What kind of infection turns people into monsters in The Last of Us?|Fungus|fungal;cordyceps;mushroom;mushrooms;a fungus;fungi;fungal infection|It's based on a real one that infects ants.|
+What kind of animal is Donkey Kong?|Gorilla|ape;monkey|There's no donkey involved.|
+Hawkeye, Green Arrow and Katniss Everdeen all use which weapon?|Bow|bow and arrow;bow and arrows;bows;arrows;bow arrow;archery|Robin Hood would be proud.|
+What do Batman, Catwoman and Hawkgirl have in their names?|Animals|animal;an animal;animal names|Bat, cat and hawk.|
+The Deep from The Boys is a joke about which hero?|Aquaman||He talks to sea creatures, and it never ends well for them.|
+Which girlfriend of Spider-Man fell from a bridge?|Gwen Stacy|gwen|In another universe, she got the spider bite instead.|
+"With great power comes great" what?|Responsibility||It's the lesson Spider-Man learns from Uncle Ben.|
+Which hero in green saves Princess Zelda?|Link||Many people think he's called Zelda.|
+What does the Mandalorian almost never take off?|Helmet|his helmet;mask;armor|Breaking that rule is a serious matter for his people.|
+Which prince hunts Aang, then teaches him to firebend?|Zuko|prince zuko|His scar came from his own father.|
+Why did Ash end up with Pikachu? He was too what?|Late|slow;tardy;sleepy;asleep;tired;lazy;overslept|He overslept, and the normal starters were gone.|
+What do Batman, Spider-Man and Deadpool wear on their faces?|Mask|masks;cowl|It keeps the people they love safe.|
+What kind of creature guards the gold in The Hobbit?|Dragon|a dragon;smaug|His name is Smaug.|
+What kind of animal is Superman's pet, Krypto?|Dog|a dog;superdog|He has all the same powers.|
+Kratos fought the Greek gods. Which people's gods does he meet next?|Norse|viking;vikings;the norse;scandinavian;nordic;norse gods|That's where Thor comes in, and he isn't friendly.|
+Which Infinity Stone was hidden in Loki's scepter?|Mind|mind stone;the mind stone|It let him control people, which was the clue.|
+Which talking tree only ever says his own name?|Groot|i am groot;baby groot|"I am Groot" can mean almost anything.|
+What is the name of Harry Potter's owl?|Hedwig||She's a snowy owl.|
+What was Baymax from Big Hero 6 built to be? A what?|Nurse|healthcare companion;doctor;healthcare robot;medic;caregiver;health care;healthcare;medical robot|Hiro is the one who adds the armor.|
+Which Mortal Kombat fighter yells, "Get over here!"?|Scorpion||Then he pulls you in with a spear on a rope.|
+What does Reverse-Flash travel through to ruin Barry Allen's childhood?|Time||He went back and killed Barry's mother.|
+What do trainers throw to catch a Pokémon?|Poké Ball|pokeball;pokeballs;poke balls;ball|It works best when the Pokémon is tired.|
+How is Darth Vader related to Luke Skywalker?|Father|dad;he is his father;his father;his dad;parent;he's his father|Leia's too.|
+Which X-Men villain can look like anyone?|Mystique||Even her clothes are part of it.|
+Which bald billionaire is Superman's smartest enemy?|Lex Luthor|lex;luthor;luther;lex luther|He thinks Superman makes humans look small.|
+What are the Crystal Gems' bodies in Steven Universe made of?|Light|hard light;hologram;holograms;projected light|The gem itself is the only solid part.|
+What do people ride when they play Quidditch in Harry Potter?|Broom|broomstick;brooms;broomsticks|Harry got onto the team in his first year.|
+What is the first name of Batman's butler?|Alfred|alfred pennyworth;pennyworth|He raised Bruce when his parents died.|
+Tony Stark built his first suit in what kind of place?|Cave|a cave;prison;cavern|He was held captive and used scraps.|
+Which Teen Titan is Robin's alien girlfriend with orange skin?|Starfire|kory;koriandr|She learned English by kissing him.|
+Rorschach's mask in Watchmen looks like a test used by psychologists. What is on it?|Ink|inkblots;ink blots;inkblot;ink blot;blots;ink stains;blot;ink spots|The real test asks what you see in the shapes.|
+What do Superman, Batman and Thor all wear on their backs?|Cape|capes;a cape|Edna Mode would not approve.|
+In Death Note, what do you write in the notebook to kill someone?|Name|their name;a name;names;the name;persons name;someones name|You also have to picture their face.|
+In The Last of Us, what is special about Ellie? She is what?|Immune|immunity;shes immune;she is immune|Joel is hired to take her across the country.|
+Which board game do Professor X and Magneto play together?|Chess||They're old friends who disagree about humans.|
+Which small farm town did Superman grow up in?|Smallville||It's in Kansas.|
+What kind of creature is Shrek?|Ogre|ogres|Ogres are like onions.|
+Which creature calls the One Ring "my precious"?|Gollum|smeagol;smeagul;golum|He was called Sméagol before the ring ruined him.|
+Which word turns a boy named Billy into a grown-up superhero?|Shazam|captain marvel|He still thinks like a kid afterward.|
+What does Hellboy break off his own head?|Horns|his horns;horn|He'd rather choose who he is.|
+Superman, Captain America, Spider-Man, Deadpool. Who was created second?|Captain America|cap|1938, 1941, 1962 and 1991.|
+What green rock makes Superman weak?|Kryptonite|green kryptonite|It comes from his destroyed home planet.|
+What is Loki the god of?|Mischief|trickery;tricks;lies;chaos|Tricks are his specialty.|
+What color is Hellboy?|Red||He's a demon who was raised by humans.|
+Where in time was Samurai Jack sent?|Future|the future;the far future;forward;far future|The villain Aku sent him there.|
+Superman was created in 1938. Which sailor hero with big arms beat him by nine years?|Popeye|popeye the sailor;popeye the sailor man|He arrived in 1929.|
+Thor carries a hammer. What does Captain America carry?|Shield||He throws it almost as often as he hides behind it.|
+Shrek says ogres have layers. Which vegetable does he compare them to?|Onion|onions;an onion|Donkey would have preferred cake.|
+Which spiky-shelled king keeps kidnapping Princess Peach?|Bowser|king koopa;koopa;king bowser;bowser koopa|He's still trying to marry her.|
+Quicksilver is to Marvel as who is to DC?|Flash||Both are known for running.|
+The S in Shazam stands for Solomon. Which gift does that wise king give?|Wisdom|knowledge;intelligence;being wise|Hercules covers the strength.|
+Which Avenger fights with a bow and arrow?|Hawkeye||DC's best-known archer is Green Arrow.|
+Which element does Aang bend first in Avatar: The Last Airbender?|Air|wind|It's right there in the title.|
+What does Clark Kent do for a living?|Reporter|journalist;journalism;news reporter;writer;reporting|He writes for the Daily Planet.|
+When Mega Man beats a boss, what does he take?|Weapon|weapons;his weapon;their weapon;power;powers;their power;the weapon;ability;abilities;their weapons;his power|Picking the right order is half the game.|
+What does Gojo from Jujutsu Kaisen keep covered?|Eyes|his eyes;eye;the eyes|They see so much that it tires him.|
+Which anime hero wins every fight with one punch?|Saitama|one punch man;one-punch man|He's a hero for fun.|
+What color does Beast Boy stay, whatever animal he becomes?|Green||He's the shapeshifter in Teen Titans.|
+What metal is Captain America's shield made from?|Vibranium||It comes from Wakanda.|
+Which villain turned to crime to save his frozen wife?|Mr. Freeze|mister freeze;freeze;victor fries;mr freeze|Nora is waiting for a cure.|
+What does "Game Over" in Dark Souls say instead? "You" what?|Died|you died;dead;you dead|Players see it a lot.|
+Which yellow game character eats dots and runs from ghosts?|Pac-Man|ms pac man;ms pacman|He first showed up in 1980.|
+Which Batman villain carries a trick umbrella?|Penguin|oswald cobblepot|It hides guns, blades and more.|
+Where does Frodo have to take the ring to destroy it?|Mount Doom|mt doom;mordor;volcano;a volcano;the volcano|Only the fire that made it can melt it.|
+Wanda Maximoff's twin brother is a super-fast hero. What is he called?|Quicksilver|pietro;pietro maximoff|DC's version of that power is the Flash.|
+In Adventure Time, Finn may be the last what?|Human|human being;person;humans|Everyone else is candy, fire, ice or something stranger.|
+What piece of jewelry does Frodo have to destroy?|Ring|the one ring;one ring|It was made by the dark lord Sauron.|
+Which country does Black Panther rule?|Wakanda||It hides its technology from the world.|
+How does One Punch Man feel after his fights?|Bored|disappointed;empty;boredom;sad;unsatisfied;unfulfilled|He wants an opponent who can make him try.|
+Which monster hunter is also known as the Witcher?|Geralt|geralt of rivia|He'd rather be playing cards.|
+Lois Lane, Lex Luthor, Lana Lang, Jimmy Olsen. Who breaks the pattern?|Jimmy Olsen|jimmy;olsen;jimmy olson|L.L. shows up again and again in Superman's life.|
+Which toy says, "To infinity and beyond"?|Buzz Lightyear|buzz|At first he believes he's a real space ranger.|
+What lights up the sky when Gotham needs Batman?|Bat-Signal|bat signal;signal;the signal;bat light;bat symbol;bat sign;bat logo;searchlight;spotlight|Commissioner Gordon keeps it on the police station roof.|
+What is the name of the AI who helps Master Chief in Halo?|Cortana||Microsoft later gave its voice assistant the same name.|
+In Demon Slayer, what does Tanjiro carry his sister in?|Box|a box;wooden box;a wooden box;backpack|Nezuko became a demon, and sunlight kills them.|
+The nine Ringwraiths used to be what?|Kings|king;men;humans;human;human kings;kings of men;human rulers;rulers|Nine rings were given to Men, and look what happened.|
+What is the Marvel hero with the claws and the big sideburns called?|Wolverine||His claws come out from between his knuckles.|
+Which fighter in Mortal Kombat freezes people?|Sub-Zero|subzero;frost|The name gives it away.|
+What kind of animal is Perry, the secret agent in Phineas and Ferb?|Platypus|a platypus|He's a pet by day.|
+In Solo Leveling, Jinwoo raises an army of what?|Shadows|shadow;shadow soldiers;the dead;undead;shadow army|He started out as the weakest hunter of all mankind.|
+In her classic origin, what was Wonder Woman shaped from?|Clay|mud|Her mother made her, and the gods gave her life.|
+What kind of animal is Pikachu based on?|Mouse|mice;squirrel|It's officially the Mouse Pokémon.|
+What kind of animal is Sonic's best friend, Tails?|Fox|a fox|He has two tails and spins them to fly.|
+What was the Death Star built to blow up?|Planets|planet;a planet;entire planets;whole planets|It proves it on Leia's home world.|
+What did Thanos have to give up to get the Soul Stone? Give her name.|Gamora|his daughter;daughter|You must lose someone you love.|
+Harley Quinn didn't start in comics. Where did she first appear?|Cartoon|tv;television;tv show;batman the animated series;a cartoon;animated series;the cartoon;animation;cartoons;tv series;show;a tv show;animated show|She was made up for the 1992 Batman cartoon.|
+Which hero can shrink to the size of an insect and talk to ants?|Ant-Man|the wasp;wasp|He keeps his full strength when he's small.|
+What color are the bad guys' lightsabers in Star Wars?|Red|crimson|Purple belongs to Mace Windu, a Jedi.|
+Naruto wants to lead his village. What is that job called?|Hokage|the hokage|He never stops telling people about it.|
+Which green dinosaur does Mario ride?|Yoshi||He'll eat almost anything.|
+Rufus from Kim Possible is a pink, hairless animal. A naked what?|Mole rat|mole;molerat;naked mole rat|He lives in Ron's pocket.|
+In which game do you mine blocks and build anything you like?|Minecraft||It's one of the best-selling games ever.|
+What does Wonder Woman's lasso make people tell?|Truth|the truth;tell the truth|It's called the Lasso of Truth.|
+What was "over 9,000" about Goku?|Power level|his power level;power;powerlevel;strength;his power|Vegeta's shout became one of the internet's oldest jokes.|
+Toph from Avatar can bend earth. What can't she do?|See|seeing;she cant see;sight;look|She feels the world through her feet.|
+Peter Parker, Bruce Banner, Reed Richards, Tony Stark. Whose name breaks the pattern?|Tony Stark|tony;iron man;stark|Stan Lee loved matching initials.|
+What do wizards in Harry Potter use to cast spells?|Wand|wands;magic wand|The wand chooses the wizard.|
+Batman and Iron Man have no powers. What do they both have a lot of?|Money|cash;wealth;gadgets;tech;technology;riches;brains;intelligence|It's how they can afford the gadgets.|
+What can't Luffy do, even though he's a pirate?|Swim|swimming;he cant swim|Anyone who eats a Devil Fruit sinks like a stone.|
+Spider-Man works for a newspaper boss who hates him. What is the boss's last name?|Jameson|j jonah jameson;jonah jameson;jonah;j j jameson|J. Jonah Jameson wants pictures of Spider-Man.|
+In Batman Beyond, someone new wears the suit because Bruce Wayne is too what?|Old|aged;elderly|He guides Terry McGinnis from the cave.|
+Who lives in a pineapple under the sea?|SpongeBob|spongebob squarepants;sponge bob;gary|His snail Gary lives there too.|
+Which city does Superman protect?|Metropolis||Batman has Gotham.|
+Which X-Man can't touch anyone without hurting them?|Rogue|anna marie|Her touch takes your energy, memories and powers.|
+Who is Gon looking for in Hunter x Hunter?|Father|his father;his dad;dad;ging;ging freecss|He becomes a Hunter to find him.|
+Who trained Obi-Wan Kenobi in the movies?|Qui-Gon Jinn|qui gon;quigon;quigon jinn;qui gon gin;yoda;quai gon jinn|Yoda taught him as a child too.|
+Which hero is really Tony Stark?|Iron Man|ironman|He told the whole world at a press conference.|
+Which green Minecraft monster sneaks up and explodes?|Creeper|creepers|Listen for the hiss.|
+What animal is on the Gryffindor crest?|Lion|a lion|Slytherin has a snake.|
+What did Bane famously break?|Batman's back|back;his back;batmans spine;spine;batman;the bat|He tired Batman out first by freeing everyone in Arkham.|
+Goku and Vegeta join into one fighter with a mix of their names. Give one of his names.|Gogeta|vegito;vegetto;vegeto|Gogeta comes from a dance, Vegito from earrings.|
+Which DC hero is known as the fastest man alive?|Flash||His lightning bolt gives him away.|
+How many Dragon Balls do you need to make a wish?|7|seven|Then the dragon Shenron appears.|It is an odd number under 10.
+Mario first appeared in a game named after another character. Which one?|Donkey Kong|dk;donky kong|In 1981 Mario was just called Jumpman.|
+Gandalf the Grey comes back from the dead as Gandalf the what?|White|gandalf the white|He takes the place that Saruman lost.|
+Which X-Man could catch Mystique in disguise just by using his nose?|Wolverine||She copies looks, not smells.|
+What color is the Hulk?|Green||He was gray in his very first comic, though.|
+What is the last name of the superhero family in The Incredibles?|Parr|the parrs;incredible;parrs|Bob, Helen, Violet, Dash and Jack-Jack.|
+Invincible's powers come from his father. What is his father's hero name?|Omni-Man|omniman;nolan;nolan grayson|He comes from another planet.|
+Which hero has beaten Superman with planning, money and kryptonite?|Batman||He keeps a piece of it just in case.|
+The Witcher has a steel sword for people. What metal is the one for monsters?|Silver||Silver is what really hurts the monsters he hunts.|
+What does Pikachu attack with?|Electricity|lightning;thunder;thunderbolt;electric;shock;electric shock;thunder shock;thundershock;bolts;volt tackle|It's stored in those red cheeks.|
+Mark Grayson is the teenage son of Omni-Man. What is his own hero name?|Invincible|the invincible|He takes some terrible beatings for someone with that name.|
+What was Harley Quinn's job when she met the Joker?|Psychiatrist|doctor;therapist;psychologist;psychiatry;shrink|She was supposed to be treating him.|
+The Tesseract is a blue cube with an Infinity Stone inside. Which stone?|Space|space stone;the space stone|That's why it can open doors across the universe.|
+What is the name of the computer who runs the tests in Portal?|GLaDOS|glados;gladdos;gladys|She holds a grudge.|
+Which DC hero can talk to fish?|Aquaman||He's the king of Atlantis.|
+Which X-Man controls the weather?|Storm||Lightning included.|
+Legolas is an elf. What is his friend Gimli?|Dwarf|a dwarf;dwarves|Their friendship surprised both peoples.|
+In Horizon Zero Dawn, the animals Aloy hunts are really what?|Machines|robots;machine;robot;mechanical;metal|She lives long after our world has ended.|
+Who does Sasuke from Naruto want revenge on?|Itachi|his brother;brother;itachi uchiha;big brother;older brother|He wiped out their family. The full reason comes out much later.|
+What vegetable makes Popeye strong?|Spinach||Straight from the can.|
+Which Marvel hero never stops talking and knows he's in a movie?|Deadpool||He talks straight to the audience.|
+What color is Link's best-known outfit in Zelda?|Green|green tunic|He's worn plenty of blue lately, though.|
+What is the real name of "Baby Yoda"?|Grogu||He was already about 50 when we met him.|
+Martian Manhunter is one of the strongest heroes. What ordinary thing hurts him?|Fire|flames;flame;heat|A match can worry him.|
+What is the name of Harry Potter's school?|Hogwarts|hogwarts school|He gets his letter on his eleventh birthday.|
+Which villain leaves riddles at his crimes?|Riddler|edward nygma;edward nigma|Question marks are his calling card.|
+Danny Phantom is half human and half what?|Ghost|phantom;a ghost;ghosts|An accident in his parents' lab did it.|
+What does Kakashi from Naruto always keep covered?|Mouth|face;his face;his mouth;lower face;eye;his eye;an eye;left eye;nose|Even his students try to find out what's under the mask.|
+The Triforce stands for Power, Wisdom and what?|Courage|bravery|Courage goes with Link.|
+What weapon does a Jedi use?|Lightsaber|light saber;lightsabre;light sabre;laser sword|Jedi build their own.|
+What does Ben 10 use to turn into aliens?|Watch|omnitrix;the omnitrix;a watch;wristwatch|It's called the Omnitrix.|
+Which Marvel hero is blind but fights better than most people who can see?|Daredevil||His other senses do the work.|
+What was Barry Allen hit by to become the Flash?|Lightning|lightning bolt;a lightning bolt;lightening;bolt of lightning;chemicals|It hit him in his lab, along with a lot of chemicals.|
+What big green gem does Knuckles guard?|Master Emerald|emerald;an emerald;chaos emerald;the master emerald;the emerald|It keeps his island floating in the sky.|
+What does Spider-Man shoot from his wrists?|Webs|web;webbing;spider webs;spiderwebs;web fluid|He invented the web shooters himself in the comics.|
+What piece of jewelry gives Green Lantern his powers?|Ring|power ring;green ring;a ring|Without it, he's an ordinary person.|
+What kills demons in Demon Slayer besides a special sword?|Sunlight|sun;the sun;light;daylight;wisteria|They only come out at night.|
+What did the Professor add by accident to make the Powerpuff Girls? Chemical what?|Chemical X|x|He only wanted sugar, spice and everything nice.|
+Snape's Patronus matches Harry's mother's. Which animal is it?|Doe|deer;a doe;a deer;female deer|It shows he never stopped loving her.|
+Which cartoon rabbit asks, "What's up, Doc?"|Bugs Bunny|bugs|He's usually chewing a carrot when he says it.|
+What is the name of Han Solo's big, hairy co-pilot?|Chewbacca|chewy;chewie;chewbaca|Han understands every growl.|
+What does Green Lantern's ring run on?|Willpower|will;will power;his will|If his focus slips, so does the ring.|
+What does the computer in Portal promise you at the end of the tests?|Cake|a cake;the cake|"The cake is a lie."|
+What is Wolverine's skeleton covered with?|Adamantium|adamantum;admantium|Only his healing let him survive it.|`.split("\n"), ASKS=5, QUIZZES=Math.floor(BANK.length/ASKS);
+  const triviaPuzzle=day=>({d:(day-1)%QUIZZES});
+  const ask=(p,i)=>{ const [q,a,also,why,tip]=BANK[p.d*ASKS+i].split("|"); return {q,a,also:also?also.split(";"):[],why,tip}; };
+  /* "it's the Bat-Mobile!" and "batmobile" are the same answer */
+  const squash=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/^((its|it|is|hes|shes|he|she|they|theyre|are|was|a|an|the|his|her|their) )+(?=.)/,"").replace(/ /g,"");
+  /* how many letters are wrong, missing, extra or swapped */
+  function slips(a,b){
+    const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+    for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1); }
+    return d[a.length][b.length];
+  }
+  let names=null; // every other answer and hero, so a real but wrong name is never taken for a typo
+  function correct(x,said){
+    const g=squash(said); if(!g) return false; const ok=[x.a,...x.also].map(squash); if(ok.includes(g)) return true;
+    if(!names) names=new Set(BANK.flatMap(l=>{ const p=l.split("|"); return [p[1],...p[2].split(";")]; }).concat(heroes.map(h=>h.name),BOSSES.map(b=>b[0])).map(squash));
+    if(names.has(g)||/\d/.test(g)) return false;
+    return ok.some(w=>!/\d/.test(w)&&w.length>4&&slips(g,w)<=(w.length>8?2:1));
+  }
+  /* each question gets two tries: right away is green, after the hint is yellow */
+  const markOf=(x,tries)=>correct(x,tries[0])?"g":tries.length<2?"":correct(x,tries[1])?"y":"r";
+  const marked=g=>g.a.map((t,i)=>markOf(ask(g.p,i),t));
+  function hintFor(x){
+    if(x.tip) return x.tip; const w=x.a.replace(/^the /i,"").split(/[ -]/), n=["","One word","Two words","Three words"][w.length], up=t=>t[0].toUpperCase();
+    return w.length>1?`${n}, starting with ${w.map(up).join(w.length>2?", ":" and ")}.`:`It starts with ${up(w[0])} and has ${w[0].length} letters.`;
+  }
+
   /* ---------- saving: every move is written straight away, in more than one place ---------- */
-  const KEY="basDaily", MODES=["draft","mystery","boss"];
-  const TITLE={draft:"Daily Draft",mystery:"Mystery Hero",boss:"Daily Boss"};
+  const KEY="basDaily", MODES=["draft","mystery","boss","trivia"];
+  const TITLE={draft:"Daily Draft",mystery:"Mystery Hero",boss:"Daily Boss",trivia:"Daily Trivia"};
   let mem=null; // used when the browser refuses to store anything
   const list=(a,ok,max)=>Array.isArray(a)&&a.length<=max&&a.every(ok), hero=n=>typeof n==="string"&&!!byName(n), stat=s=>STATS.includes(s);
   /* saves can arrive through a link, so nothing in one is trusted: unknown names, slots or marks are dropped */
   const SAFE={
     draft:x=>list(x.p.heroes,hero,8)&&x.p.heroes.length===8&&list(x.p.slots,stat,7)&&new Set(x.p.slots).size===7&&(!x.p.dbl||stat(x.p.dbl))&&list(x.order,o=>Array.isArray(o)&&x.p.heroes.includes(o[0])&&x.p.slots.includes(o[1]),7)&&new Set(x.order.map(o=>o[1])).size===x.order.length&&typeof x.skip==="boolean",
     mystery:x=>hero(x.p.hero)&&list(x.g,hero,TRIES),
-    boss:x=>{ const b=BOSSES.find(b=>b[0]===x.p.boss); return !!b&&Object.hasOwn(RULES,x.p.rule)&&list(x.p.weak,s=>HIT.includes(s),2)&&HIT.includes(x.p.block)&&list(x.p.offers,o=>list(o,hero,3)&&o.length===3,5)&&x.p.offers.length===5&&list(x.team,(n,i)=>x.p.offers[i].includes(n),5); }
+    boss:x=>{ const b=BOSSES.find(b=>b[0]===x.p.boss); return !!b&&Object.hasOwn(RULES,x.p.rule)&&list(x.p.weak,s=>HIT.includes(s),2)&&HIT.includes(x.p.block)&&list(x.p.offers,o=>list(o,hero,3)&&o.length===3,5)&&x.p.offers.length===5&&list(x.team,(n,i)=>x.p.offers[i].includes(n),5); },
+    trivia:x=>Number.isInteger(x.p.d)&&x.p.d>=0&&x.p.d<QUIZZES&&list(x.a,t=>Array.isArray(t)&&t.length>0&&list(t,v=>typeof v==="string"&&v.length<=60,2),ASKS)
   };
   function clean(o){
     o=o&&typeof o==="object"?o:{}; const out={code:/^[A-Z2-9]{12}$/.test(o.code)?o.code:"",days:{},play:null,sent:{}};
@@ -9723,7 +10047,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       }catch(e){ done(null); }
     });
   }
-  const steps=(m,x)=>!x?-1:m==="draft"?(x.order||[]).length+(x.skip?1:0):m==="mystery"?(x.g||[]).length*10+(Number(x.hint)||0)+(x.col?1:0):(x.team||[]).length;
+  const steps=(m,x)=>!x?-1:m==="draft"?(x.order||[]).length+(x.skip?1:0):m==="mystery"?(x.g||[]).length*10+(Number(x.hint)||0)+(x.col?1:0):m==="trivia"?(x.a||[]).reduce((n,t)=>n+t.length,0):(x.team||[]).length;
   /* two copies of someone's scores become one: the first result of a day stands, the further game wins */
   function merge(a,b){
     const o=clean(JSON.parse(JSON.stringify(a))); b=clean(b);
@@ -9743,7 +10067,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* the game in progress. A game started before midnight can still be finished as that day's. */
   function game(st,day,m){
     if(!st.play||st.play.day<day) st.play={day};
-    if(!st.play[m]) st.play[m]=m==="draft"?{p:draftPuzzle(day),order:[],skip:false}:m==="mystery"?{p:mysteryPuzzle(day),g:[]}:{p:bossPuzzle(day),team:[]};
+    if(!st.play[m]) st.play[m]=m==="draft"?{p:draftPuzzle(day),order:[],skip:false}:m==="mystery"?{p:mysteryPuzzle(day),g:[]}:m==="trivia"?{p:triviaPuzzle(day),a:[]}:{p:bossPuzzle(day),team:[]};
     return st.play[m];
   }
 
@@ -9770,7 +10094,8 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
       let ok=true; try{ await within(ref.child(uid).set(r.s)); }catch(e){ ok=false; }
       if(ok){ const s=read(); (s.sent[day]=s.sent[day]||{})[m]=uid; write(s); }
     }
-    const all=(await within(ref.once("value"))).val()||{}, mine=(read().sent[day]||{})[m], others=Object.keys(all).filter(k=>k!==uid&&k!==mine).map(k=>Number(all[k])).filter(Number.isFinite);
+    const all=(await within(ref.once("value"))).val()||{}, mine=(read().sent[day]||{})[m]; if(!mine&&!(uid in all)) throw new Error("not counted"); // better no line than a wrong one
+    const others=Object.keys(all).filter(k=>k!==uid&&k!==mine).map(k=>Number(all[k])).filter(Number.isFinite);
     return {others,mine:r.s};
   }
   function compareLine(c,m,x){
@@ -9779,7 +10104,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     const below=c.others.filter(v=>v<c.mine).length, all=c.others.concat(c.mine), pct=Math.round(100*below/n);
     const crowd=n===1?"1 other player so far.":n+" other players so far.";
     const share=f=>Math.round(100*all.filter(f).length/all.length)+"%";
-    const extra=m==="draft"?"The average is "+Math.floor(all.reduce((a,b)=>a+b,0)/all.length)+"%.":m==="mystery"?share(v=>v>0)+" have solved it.":share(v=>v>=x.need)+" have won.";
+    const extra=m==="draft"?"The average is "+Math.floor(all.reduce((a,b)=>a+b,0)/all.length)+"%.":m==="mystery"?share(v=>v>0)+" have solved it.":m==="trivia"?"The average score is "+Math.round(all.reduce((a,b)=>a+b,0)/all.length)+" of 100.":share(v=>v>=x.need)+" have won.";
     const head=below===n?(n===1?"You beat the only other player today":"You beat everyone so far today"):below===0?(c.mine>=Math.max(...c.others)?"You are level at the top today":"Everyone so far is level with you or ahead"):n<5?`You beat ${below} of ${n} other players today`:`You beat ${pct}% of players today`;
     return [head,crowd+" "+extra];
   }
@@ -9850,11 +10175,12 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     write(st); hub(); sync().catch(()=>{});
     try{ if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent)) navigator.storage.persist(); }catch(e){}
   }
+  const marks=r=>r.q.replace(/r/g,"").length;
   const dayStreak=n=>n+" day streak";
   function shareText(day,which){
     const st=read(), d=st.days[day]||{}, s=streaks(st), fire=s.run>1?"  🔥 "+dayStreak(s.run):"";
     const L={
-      draft:r=>`${Math.floor(r.s)}% of perfect`, mystery:r=>`Mystery Hero ${r.n||"X"}/${r.n?TRIES:r.q.length||TRIES}`, boss:r=>`Daily Boss ${r.w?"won":"lost"}`
+      draft:r=>`${Math.floor(r.s)}% of perfect`, mystery:r=>`Mystery Hero ${r.n||"X"}/${r.n?TRIES:r.q.length||TRIES}`, boss:r=>`Daily Boss ${r.w?"won":"lost"}`, trivia:r=>`Daily Trivia ${marks(r)}/${ASKS}`
     };
     const url="https://nstickz.github.io/Build-Superhero/";
     if(which) return [`Build-A-Superhero Daily #${day}`,L[which](d[which])+fire,squares(d[which].q),url].join("\n");
@@ -9874,7 +10200,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   let shown=0, tile="";
   function badge(st,day,m){
     const r=played(st,day,m), g=st.play&&st.play.day===day&&steps(m,st.play[m])>0;
-    if(r) return m==="draft"?Math.floor(r.s)+"%":m==="mystery"?(r.n?`Got it in ${r.n}`:"Missed it"):(r.w?"You won":"You lost");
+    if(r) return m==="draft"?Math.floor(r.s)+"%":m==="mystery"?(r.n?`Got it in ${r.n}`:"Missed it"):m==="trivia"?`${marks(r)} of ${ASKS}`:(r.w?"You won":"You lost");
     return g?"Keep going":"Play";
   }
   function hub(){
@@ -9885,7 +10211,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     MODES.forEach(m=>{
       const e=strip.querySelector(`[data-daily="${m}"]`), done=!!played(st,day,m);
       e.classList.toggle("done",done); e.querySelector(".dl-state").textContent=badge(st,day,m);
-      e.querySelector("small").textContent=m==="draft"?theme(day).name:m==="mystery"?`Who is it? ${TRIES} tries`:b[0];
+      e.querySelector("small").textContent=m==="draft"?theme(day).name:m==="mystery"?`Who is it? ${TRIES} tries`:m==="trivia"?`${ASKS} questions`:b[0];
     });
     if(shown!==day){ shown=day;
       const i=strip.querySelector("#dlBossPic"); i.onerror=()=>{ i.style.visibility="hidden"; }; i.style.visibility=""; i.src=bossPic(b[0]);
@@ -9923,7 +10249,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   /* ---------- the sheet ---------- */
   const box=document.createElement("div");
   box.id="dailyOverlay"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); box.setAttribute("aria-labelledby","dlTitle"); box.hidden=true;
-  box.innerHTML=`<div class="dl-sheet"><header><h2 id="dlTitle" tabindex="-1"></h2><div class="dl-tools"><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button><button type="button" class="dl-x" data-act="close">Close</button></div></header><nav class="dl-tabs" aria-label="Today's three dailies"></nav><div class="dl-body"></div></div>`;
+  box.innerHTML=`<div class="dl-sheet"><header><h2 id="dlTitle" tabindex="-1"></h2><div class="dl-tools"><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button><button type="button" class="dl-x" data-act="close">Close</button></div></header><nav class="dl-tabs" aria-label="Today's four dailies"></nav><div class="dl-body"></div></div>`;
   document.body.appendChild(box);
   const body=box.querySelector(".dl-body");
   let at=null, from=null, wasOver="", timers=[];
@@ -9935,7 +10261,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     timers.forEach(clearTimeout); timers=[];
     if(MODES.includes(view)&&isNew()){ at.next=view; view="start"; }
     if(location.hash.startsWith("#daily=")) history.replaceState(null,"",location.pathname+location.search);
-    at.view=view; at.steps=false; box.dataset.ink=view==="start"?at.next:view; draw(); box.scrollTop=0; box.querySelector("#dlTitle").focus({preventScroll:true});
+    at.view=view; at.steps=false; at.told=null; box.dataset.ink=view==="start"?at.next:view; draw(); box.scrollTop=0; box.querySelector("#dlTitle").focus({preventScroll:true});
     if(first) play("turn");
   }
   function close(){
@@ -9948,7 +10274,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     if(v==="save") box.querySelector("#dlTitle").textContent="Keep my scores"; if(v==="start") box.querySelector("#dlTitle").textContent="Daily #"+at.day;
     box.querySelector(".dl-tabs").hidden=v==="start"; if((v==="save"||v==="start")&&!at.warm){ at.warm=true; online().then(()=>{ if(at&&at.view==="save"&&googleUser()&&!body.querySelector('[data-act="gout"]')) draw(); },()=>{}); }
     box.querySelector(".dl-tabs").innerHTML=MODES.map(m=>`<button type="button" data-act="go" data-mode="${m}" data-ink="${m}"${m===v?' aria-current="step"':""}>${TITLE[m]}<small>${esc(badge(st,at.day,m))}</small></button>`).join("");
-    body.innerHTML=(v==="draft"?draftView:v==="mystery"?mysteryView:v==="boss"?bossView:v==="save"?saveView:v==="start"?startView:allView)(st,note);
+    body.innerHTML=(v==="draft"?draftView:v==="mystery"?mysteryView:v==="boss"?bossView:v==="trivia"?triviaView:v==="save"?saveView:v==="start"?startView:allView)(st,note);
     if(v==="mystery") mysteryWire(st);
     const c=body.querySelector("[data-compare]"); if(c) showCompare(c.dataset.compare);
     tick();
@@ -9959,7 +10285,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     compareToday(day,m).then(c=>{ const e=el(); if(!e||!c||at.day!==day) return; const [a,b]=compareLine(c,m,x); e.innerHTML=`<b>${esc(a)}</b><span>${esc(b)}</span>`; e.classList.add("on"); },()=>{ const e=el(); if(e) e.remove(); });
   }
   const share10=(a,b)=>Math.floor(a/b*1000)/10;
-  function nextMode(st,m){ const i=MODES.indexOf(m); return [1,2].map(k=>MODES[(i+k)%3]).find(x=>!played(st,at.day,x)); }
+  function nextMode(st,m){ const i=MODES.indexOf(m); return [1,2,3].map(k=>MODES[(i+k)%MODES.length]).find(x=>!played(st,at.day,x)); }
   function endBar(st,m){
     const n=nextMode(st,m), s=streaks(st);
     return `<div class="dl-compare" data-compare="${m}" aria-live="polite"><span>Checking today's other players...</span></div>
@@ -10123,13 +10449,44 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     later(()=>{ at.fight=false; play(x.w?"win":"lose"); draw(); box.querySelector("#dlTitle").focus({preventScroll:true}); },900+5*pace);
   }
 
-  /* ---- all three done, and keeping scores ---- */
+  /* ---- Daily Trivia ---- */
+  const onNow=(g,q)=>{ const k=q.indexOf(""); return k<0?g.a.length:k; }; // the question still waiting for an answer
+  function triviaView(st,note){
+    const g=game(st,at.day,"trivia"), r=played(st,at.day,"trivia"), told=at.told!==null; if(r&&!told) return triviaEnd(st,g,r);
+    const q=marked(g), i=told?at.told:onNow(g,q), x=ask(g.p,i), tried=g.a[i], pips=[0,1,2,3,4].map(k=>`<i class="${q[k]||(k===i?"now":"")}"></i>`).join("");
+    const head=`<div class="dl-quiz"><div class="dl-sq" aria-hidden="true">${pips}</div><p class="dl-key">Question ${i+1} of ${ASKS}${i?"":". They get harder as you go."}</p><h3>${esc(x.q)}</h3>`;
+    if(told) return head+`<div class="dl-why ${q[i]}" role="status">${byName(x.a)?face(x.a):""}<p><b>${q[i]==="r"?`The answer is ${esc(x.a)}.`:`Correct: ${esc(x.a)}.`}</b> ${esc(x.why)}</p></div><div class="dl-end"><button type="button" class="dl-btn main" data-act="next">${i<ASKS-1?"Next question":"See my score"}</button></div></div>`;
+    return head+`<p class="dl-hint" role="status"${tried||note?"":" hidden"}>${tried?`${tried[0]?`Not ${esc(tried[0])}. `:""}Hint: ${esc(hintFor(x))}`:esc(note||"")}</p>
+      <form class="dl-ask" id="dlQuiz" autocomplete="off"><label for="dlAnswer">${tried?"Last try. This one counts for half.":"One or two words is enough. Spelling doesn't have to be perfect."}</label><div><input id="dlAnswer" type="text" maxlength="60" placeholder="Type your answer" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" enterkeyhint="go"><button class="dl-btn main" type="submit">Answer</button></div></form>
+      <button type="button" class="dl-btn" data-act="pass">${tried?"Show the answer":"Give me a hint"}</button></div>`;
+  }
+  function triviaEnd(st,g,r){
+    return `<div class="dl-big"><strong>${marks(r)}/${ASKS}</strong><span>${r.q.includes("y")?`correct, ${r.q.split("y").length-1} of them with a hint`:"correct"}</span></div>${sqRow(r.q)}${endBar(st,"trivia")}
+      <h4>Today's answers</h4><ol class="dl-recap">${[0,1,2,3,4].map(i=>{ const x=ask(g.p,i), t=(g.a[i]||[]).slice(0,r.q[i]==="y"?1:2).filter(Boolean); return `<li class="${r.q[i]||""}"><p>${esc(x.q)}</p><p><b>${esc(x.a)}.</b> ${r.q[i]!=="g"&&t.length?`You said ${esc(t.join(", then "))}. `:""}${esc(x.why)}</p></li>`; }).join("")}</ol>`;
+  }
+  /* an empty answer means the player asked for the hint, or gave up */
+  function answer(said,pass){
+    const st=read(); if(played(st,at.day,"trivia")||at.told!==null) return draw(); const g=game(st,at.day,"trivia"), i=onNow(g,marked(g)), x=ask(g.p,i);
+    said=String(said).trim().slice(0,60); if(!pass&&!squash(said)) return body.querySelector("#dlAnswer").focus();
+    if(!pass&&g.a[i]&&g.a[i][0]&&squash(g.a[i][0])===squash(said)){ const b=body.querySelector("#dlAnswer"); b.value=""; return b.focus(); } // the same wrong answer twice doesn't cost a try
+    (g.a[i]=g.a[i]||[]).push(pass?"":said); const m=markOf(x,g.a[i]);
+    if(!m){ write(st); if(!pass) play("miss"); draw(); return body.querySelector("#dlAnswer").focus(); }
+    at.told=i;
+    if(i===ASKS-1){ const q=marked(g).join(""); finish(st,at.day,"trivia",{s:[...q].reduce((n,c)=>n+(c==="g"?20:c==="y"?10:0),0),q}); } else write(st);
+    play(m==="r"?"miss":"reveal"); draw(); const b=body.querySelector("[data-act=next]"); b.focus({preventScroll:true}); b.scrollIntoView({block:"nearest"});
+  }
+  function onward(){
+    at.told=null; draw(); box.scrollTop=0; const st=read(), r=played(st,at.day,"trivia");
+    if(r) play(marks(r)>=4?"win":"draw"); (r?box.querySelector("#dlTitle"):body.querySelector("#dlAnswer")).focus({preventScroll:true});
+  }
+
+  /* ---- all four done, and keeping scores ---- */
   function allView(st){
     const d=st.days[at.day]||{}, s=streaks(st), all=Object.values(st.days), n=f=>all.filter(f).length;
-    return `<div class="dl-big small"><strong>${MODES.every(m=>d[m])?"That's all three":"Today so far"}</strong><span>New dailies in <b class="dl-left">${left()}</b></span></div>
+    return `<div class="dl-big small"><strong>${MODES.every(m=>d[m])?"That's all four":"Today so far"}</strong><span>New dailies in <b class="dl-left">${left()}</b></span></div>
       <ul class="dl-sum">${MODES.map(m=>`<li data-ink="${m}"><b>${TITLE[m]}</b><span>${esc(badge(st,at.day,m))}</span>${d[m]?sqRow(d[m].q):""}</li>`).join("")}</ul>
       <div class="dl-end"><button type="button" class="dl-btn main" data-act="share" data-mode="">Share today</button><button type="button" class="dl-btn" data-act="save">Keep my scores</button></div>
-      <p class="dl-foot">🔥 ${dayStreak(s.run)}. Best ${s.best}. Mystery heroes found: ${n(x=>x.mystery&&x.mystery.n)}. Bosses beaten: ${n(x=>x.boss&&x.boss.w)}.</p>`;
+      <p class="dl-foot">🔥 ${dayStreak(s.run)}. Best ${s.best}. Mystery heroes found: ${n(x=>x.mystery&&x.mystery.n)}. Bosses beaten: ${n(x=>x.boss&&x.boss.w)}. Trivia answers right: ${all.reduce((t,x)=>t+(x.trivia?marks(x.trivia):0),0)}.</p>`;
   }
   const linkFor=c=>location.origin+location.pathname+"#daily="+c;
   const G='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.77 24c0-1.6.27-3.14.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -10141,7 +10498,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); install=e; if(at&&at.view==="save"&&!at.busy) draw(); });
   addEventListener("appinstalled",()=>{ install=null; if(at&&at.view==="save"&&!at.busy) draw("Added to your home screen."); });
   function startView(st,note){
-    return `<div class="dl-start"><h3>Three quick games, new every night</h3>
+    return `<div class="dl-start"><h3>Four quick games, new every night</h3>
       <button type="button" class="dl-btn main" data-act="guest">Play as guest</button>
       ${canGoogle?`${googleBtn()}<p class="dl-key">Signing in lets you get your scores back on any device.</p>`:""}
       <p class="dl-say" aria-live="polite">${note||""}</p></div>`;
@@ -10216,12 +10573,12 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     if(a==="close") close();
     else if(a==="go"){ if(at.fight) return; open(b.dataset.mode); }
     else if(a==="all") open("all"); else if(a==="save") open("save");
-    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a);
+    else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a); else if(a==="pass") answer("",true); else if(a==="next") onward();
     else if(a==="share") share(shareText(at.day,b.dataset.mode),b); else if(a==="link") copyLink(b);
     else if(a==="guest"){ guest(true); open(at.next); } else if(a==="google") google(); else if(a==="gout") leave(b); else if(a==="app") addApp();
     if((a==="place"||a==="pick"||a==="skip")&&e.detail===0&&at&&!at.fight){ const f=body.querySelector("button[data-act=place],button[data-act=pick]"); if(f) f.focus(); }
   });
-  box.addEventListener("submit",e=>{ if(e.target.id==="dlBack"){ e.preventDefault(); bringBack(e.target.querySelector("input").value); } });
+  box.addEventListener("submit",e=>{ if(e.target.id==="dlQuiz"){ e.preventDefault(); answer(e.target.querySelector("input").value); } if(e.target.id==="dlBack"){ e.preventDefault(); bringBack(e.target.querySelector("input").value); } });
   document.addEventListener("keydown",e=>{
     if(box.hidden) return;
     if(e.key==="Escape") return close();
@@ -10248,7 +10605,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
     if(m){ history.replaceState(null,"",location.pathname+location.search); open("save"); at.link=true; draw(); body.querySelector("#dlCode").value=m[1].toUpperCase(); bringBack(m[1]); }
     else if(read().code) setTimeout(()=>sync().then(hub,()=>{}),APP&&!Object.keys(read().days).length?0:2500);
   })();
-  window.BAS_DAILY={facts:FACTS,open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,theme,read,shareText,compareLine};
+  window.BAS_DAILY={facts:FACTS,open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,triviaPuzzle,ask,correct,hintFor,theme,read,shareText,compareLine};
 })();
 </script>
 <style id="basNetCss">

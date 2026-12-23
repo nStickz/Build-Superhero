@@ -12,7 +12,7 @@
       "$day": {
         "$mode": {
           ".read": "auth != null",
-          ".validate": "$mode === 'draft' || $mode === 'mystery' || $mode === 'boss'",
+          ".validate": "$mode === 'draft' || $mode === 'mystery' || $mode === 'boss' || $mode === 'trivia'",
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && ($day === 'd' + (((now - 1797912000000) - (now - 1797912000000) % 86400000) / 86400000 + 1) || $day === 'd' + (((now - 1798002000000) - (now - 1798002000000) % 86400000) / 86400000 + 1))",
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
