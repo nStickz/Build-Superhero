@@ -1242,7 +1242,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <div class="changelog-entry-head"><div class="changelog-version">V12.6.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">Fairer Auction</div>
 <ul>
-<li><b>Same size teams:</b> everyone still starts with $30 and fills the same number of spots: 12 heroes with 2 players, 10 with 3 and 8 with 4, or fewer in a small universe. Nobody walks away with everything for $1 each.</li>
+<li><b>Same size teams:</b> everyone still starts with $30 and fills the same number of spots: 12 heroes each, or fewer when a universe doesn't have enough for everyone. Nobody walks away with everything for $1 each.</li>
 <li><b>Passing is fair:</b> you always keep enough money to finish your team, and spots still empty at the end are filled with leftover heroes for free.</li>
 <li><b>Nobody misses the first hero:</b> a new auction waits until every player is connected, and shows who it's waiting for.</li>
 <li><b>Faster reconnect:</b> every online mode reconnects right away when you come back from another app or a locked phone.</li>
@@ -8373,8 +8373,8 @@ function warmPortraits(list){
   const GATHER=30000, READY=1500; // the first hero waits until every screen is back, for this long at most
   /* Everyone fills the same number of spots, so the best team wins and not the biggest one.
      Everyone starts with $30, there are two spare lots, and small universes share out what they have. */
-  const SPOTS={2:12,3:10,4:8}, CASH=30;
-  function plan(n,size){ const spots=Math.min(SPOTS[n]||8,Math.floor(size/n)); return {spots, lots:Math.min(size,spots*n+2), cash:CASH}; }
+  const SPOTS=12, CASH=30;
+  function plan(n,size){ const spots=Math.min(SPOTS,Math.floor(size/n)); return {spots, lots:Math.min(size,spots*n+2), cash:CASH}; }
   /* Rooms are tagged with the room format and the game version. Copies of the game from before
      v11.12.1 only look for mode "auction", so they can't join these rooms, and players on two
      different versions are told to refresh instead of playing with mismatched screens. */
