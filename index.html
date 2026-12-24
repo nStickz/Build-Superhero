@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.7.0</title>
+<title>Build-A-Superhero 12.8.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -734,13 +734,21 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .mode.active{background:var(--u1);color:var(--on)}
 .mode[data-uni="all"].active{background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8)}
 .mode:disabled{cursor:not-allowed}.mode:disabled:not(.active){color:rgba(255,255,255,.58);-webkit-text-fill-color:rgba(255,255,255,.58)}
-.head-tools{display:flex;justify-content:space-between;align-items:center;margin:-12px 0 4px}
+.head-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-12px 0 4px}
 .whats-new-btn{min-height:40px;padding:0;border:0;background:none;color:#fff;font:600 14px "Outfit",sans-serif;cursor:pointer}
 .cog{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.who-btn{min-height:36px;max-width:150px;margin-left:auto;padding:0 16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(5,6,12,.35);color:#fff;font:600 14px "Outfit",sans-serif;cursor:pointer}.who-btn:hover{background:rgba(255,255,255,.16)}
+#acct{width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;font-weight:500}#acct form{display:grid;gap:6px}#acct label{margin-top:6px;font-weight:600}#acct small,.ac-small{font-size:14px;color:var(--s)}
+#acct input{width:100%;min-width:0;min-height:46px;padding:8px 12px;border:2px solid var(--t);border-radius:10px;background:transparent;color:var(--i);font:500 16px "Outfit",sans-serif}#acct input:focus{border-color:var(--a)}
+.ac-pass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ac-pass button{min-width:66px;border:0;border-radius:10px;background:var(--t);color:var(--i);font:600 15px "Outfit",sans-serif;cursor:pointer}
+.ac-go{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:10px;background:var(--a);color:#fff;font:700 17px "Outfit",sans-serif;cursor:pointer}.ac-go:hover{filter:brightness(1.12)}.ac-go.plain{background:var(--t);color:var(--i)}.ac-go.bad{background:#c3203a}
+.ac-link{min-height:40px;padding:0;border:0;background:none;color:inherit;font:600 15px "Outfit",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ac-or{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--s);font-size:14px}.ac-or::before,.ac-or::after{content:"";flex:1;height:1px;background:var(--t)}#acct .dl-google{width:100%;min-height:48px;border:2px solid var(--t);border-radius:10px;background:transparent;color:var(--i)}#acct .dl-google:hover{border-color:var(--s)}
+.ac-lead{margin:0 0 8px;line-height:1.4;overflow-wrap:anywhere}.ac-stat{margin:0 0 4px;font-weight:600}.ac-foot{margin:8px 0 0}.ac-small{margin:6px 0 0;line-height:1.4}.ac-say{margin:10px 0 0;font-weight:600;line-height:1.35}.ac-say:empty{display:none}#acct.busy form,#acct.busy button{opacity:.6;pointer-events:none}
 .head-tools .cog{margin-right:-8px;color:#fff}.cog svg{width:24px;height:24px;transition:transform .3s}.cog:hover svg{transform:rotate(45deg)}
-#basSet{--p:#1d1d27;--i:#f4f2fa;--s:#b6b4c4;--t:#343443;--a:#7a3cff;width:min(340px,calc(100vw - 28px));margin:auto;padding:0;border:0;border-radius:16px;background:var(--p);color:var(--i);font:600 16px/1.3 "Outfit",system-ui,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.55)}
-[data-look="light"] #basSet{--p:#fff;--i:#14141c;--s:#4b4f5c;--t:#e3e6ec}
-#basSet::backdrop{background:rgba(5,6,12,.66)}
+#basSet,#acct{--p:#1d1d27;--i:#f4f2fa;--s:#b6b4c4;--t:#343443;--a:#7a3cff;width:min(340px,calc(100vw - 28px));margin:auto;padding:0;border:0;border-radius:16px;background:var(--p);color:var(--i);font:600 16px/1.3 "Outfit",system-ui,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+[data-look="light"] #basSet,[data-look="light"] #acct{--p:#fff;--i:#14141c;--s:#4b4f5c;--t:#e3e6ec}
+#basSet::backdrop,#acct::backdrop{background:rgba(5,6,12,.66)}
 .set-in{position:relative;padding:16px 18px 20px;text-align:left}.set-in h2{margin:0 0 8px;font:700 20px/40px "Outfit",sans-serif;letter-spacing:0;color:inherit}
 .set-x{position:absolute;top:16px;right:10px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--s);font:400 26px/1 "Outfit",sans-serif;cursor:pointer}
 .set-row{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer}
@@ -753,7 +761,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 #basSet fieldset{min-width:0;margin:8px 0 0;padding:0;border:0}#basSet legend{padding:0 0 10px}#basSet small{margin-left:4px;font-size:14px;font-weight:500;color:var(--s)}
 .set-pick{display:grid;grid-template-columns:1fr 1fr 1.35fr;padding:3px;border-radius:11px;background:var(--t)}.set-pick input{position:absolute;opacity:0;width:0;height:0}
 .set-pick span{display:grid;place-items:center;min-height:42px;border-radius:9px;font-size:14px;white-space:nowrap;cursor:pointer}.set-pick input:checked+span{background:var(--a);color:#fff}
-#basSet :focus-visible,.set-pick input:focus-visible+span,.cog:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+#basSet :focus-visible,#acct :focus-visible,.who-btn:focus-visible,.set-pick input:focus-visible+span,.cog:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 .version-pill{margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--u1);color:var(--on);font-size:12px;font-weight:700}
 
 /* ---- limited time ---- */
@@ -1019,11 +1027,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   </div>
 </dialog>
 
+<dialog id="acct" aria-labelledby="acHead">
+  <div class="set-in"><h2 id="acHead">Log in</h2><button type="button" class="set-x" aria-label="Close">×</button><div id="acBody"></div></div>
+</dialog>
+
 <canvas id="basScene" aria-hidden="true"></canvas>
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.7.0</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.8.0</span></button><button type="button" class="who-btn" id="acctBtn">Log in</button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -1280,6 +1292,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.8.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
+<div class="changelog-subtitle">Accounts</div>
+<ul>
+<li><b>Create an account:</b> use an email and password, or Google. Log in on any phone or computer and your daily scores and streak come with you.</li>
+<li><b>Always optional:</b> everything still works as a guest, and scores you already have move into your account when you make one.</li>
+<li><b>Player name:</b> set it once and Build 1V1 and the Auction fill it in for you.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.7.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">Mix Universes, Build 1V1 and a New Arena</div>
 <ul>
@@ -6017,7 +6038,7 @@ function warmPortraits(list){
   const early=()=>setTimeout(()=>ready().catch(()=>{}),600);
   if(document.readyState==="complete") early(); else window.addEventListener("load", early, {once:true});
 
-  window.BAS_ONLINE={ready, signIn, netMessage, once, entered, left, finished, offerBack, watch, tone, noise, VER, uni, theme, play, hero, marquee, verdict, versionProblem, esc, src};
+  window.BAS_ONLINE={playing:()=>inRoom.size>0, ready, signIn, netMessage, once, entered, left, finished, offerBack, watch, tone, noise, VER, uni, theme, play, hero, marquee, verdict, versionProblem, esc, src};
 })();
 </script>
 
@@ -8433,6 +8454,7 @@ function warmPortraits(list){
   const AUC_MODE="auction2";
   const APP_V=((document.querySelector(".version-pill")||{}).textContent||"").trim();
   function srvNow(){ return Date.now()+serverOffset; }
+  const savedName=()=>{ try{ return localStorage.getItem("basName")||""; }catch(e){ return ""; } };
   const $=id=>document.getElementById(id);
 
   function league(){
@@ -8822,7 +8844,7 @@ function warmPortraits(list){
     await ensure();
     code=Math.random().toString(36).slice(2,8).toUpperCase();
     iAmHost=true;
-    const name=($("aucName").value||"Host").trim().slice(0,12);
+    const name=($("aucName").value||savedName()||"Host").trim().slice(0,12);
     roomRef=db.ref("rooms/"+code);
     await roomRef.set({
       mode:AUC_MODE, ver:APP_V, universe:league(), status:"lobby", hostUid:uid, createdAt:srvNow(),
@@ -8858,7 +8880,7 @@ function warmPortraits(list){
     if(players[uid]){ iAmHost=val.hostUid===uid; listen(); overlay.classList.add("on"); return; }
     if(val.status!=="lobby"){ $("aucLobbyStatus").textContent="That auction has already started."; return; }
     if(Object.keys(players).length>=4){ $("aucLobbyStatus").textContent="Room is full."; return; }
-    const name=($("aucName").value||"Player").trim().slice(0,12);
+    const name=($("aucName").value||savedName()||"Player").trim().slice(0,12);
     const res=await roomRef.transaction(cur=>{
       if(!cur) return cur;
       if(cur.status!=="lobby") return;
@@ -10333,7 +10355,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   let syncing=Promise.resolve();
   function sync(){
     syncing=syncing.catch(()=>{}).then(async()=>{
-      let st=read(); if(!Object.keys(st.days).length&&!st.code&&!googleUser()) return false;
+      let st=read(); if(!Object.keys(st.days).length&&!st.code&&!member()) return false;
       if(!st.code){ st.code=newCode(); write(st); }
       const {db}=await online(); await account(db).catch(()=>{}); st=read();
       const ref=db.ref("dailySaves/"+st.code);
@@ -10345,13 +10367,13 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     });
     return syncing;
   }
-  /* Google is optional. An account only remembers which backup is yours, so signing in anywhere finds the same scores. */
-  function googleUser(){ try{ const u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser; return u&&!u.isAnonymous?u:null; }catch(e){ return null; } }
+  /* Accounts are optional, with email or Google. An account only remembers which backup is yours, so signing in anywhere finds the same scores. */
+  function member(){ try{ const u=window.firebase&&firebase.apps.length&&firebase.auth().currentUser; return u&&!u.isAnonymous?u:null; }catch(e){ return null; } }
   const mailOf=u=>u.email||((u.providerData||[])[0]||{}).email||"Google";
   let known=false; // this Google account has been here before, so go straight to signing in
   let linked=""; // the account already tied to this device's backup
   async function account(db){
-    const u=googleUser(); if(!u||linked===u.uid) return;
+    const u=member(); if(!u||linked===u.uid) return;
     const ref=db.ref("dailyUsers/"+u.uid), look=async()=>(await within(ref.once("value"))).val();
     let code=await look();
     if(!code){ const st=read(); if(!st.code){ st.code=newCode(); write(st); } code=st.code; try{ await within(ref.set(code)); }catch(e){ code=await look(); if(!code) throw e; } } // another device may have got there first
@@ -10362,17 +10384,21 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     const a=firebase.auth(), me=a.currentUser, g=new firebase.auth.GoogleAuthProvider(); g.setCustomParameters({prompt:"select_account"});
     try{ await (me&&me.isAnonymous&&!known?me.linkWithPopup(g):a.signInWithPopup(g)); }
     catch(e){ // already-in-use: they have signed in before, on this device or another
-      if(e.code!=="auth/credential-already-in-use") throw e;
+      if(!/credential-already-in-use|email-already-in-use/.test(e.code)) throw e;
       known=true; await (e.credential?a.signInWithCredential(e.credential):a.signInWithPopup(g));
     }
+    await tie();
+  }
+  /* the new sign-in and this device's scores belong together from here on */
+  async function tie(){
     conn=null; linked="";
     try{ const {db}=await online(); await account(db); }
     catch(e){ await a.signOut().catch(()=>{}); conn=null; online().catch(()=>{}); throw e; } // never look signed in when the scores aren't tied to the account
     await sync().catch(()=>{}); hub();
   }
-  async function googleOut(){
+  async function memberOut(){
     linked=""; const {db}=await online(); await account(db); if(!await sync()) throw new Error("backup"); // nothing leaves this device until it is safely online
-    await firebase.auth().signOut(); conn=null; linked=""; mem=null; guest(false);
+    await firebase.auth().signOut(); whoGone(); conn=null; linked=""; mem=null; guest(false);
     try{ localStorage.removeItem(KEY); }catch(e){}
     await vault("readwrite",o=>o.delete("save")); document.cookie="basDailyCode=;max-age=0;path=/";
     hub(); online().catch(()=>{});
@@ -10380,7 +10406,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   /* the welcome screen is only for a device with nothing saved on it */
   let asGuest=false;
   function guest(yes){ asGuest=yes; try{ yes?localStorage.setItem("basDailyGuest","1"):localStorage.removeItem("basDailyGuest"); }catch(e){} }
-  function isNew(){ const st=read(); if(asGuest||st.code||st.play||Object.keys(st.days).length||googleUser()) return false; try{ return !localStorage.getItem("basDailyGuest"); }catch(e){ return true; } }
+  function isNew(){ const st=read(); if(asGuest||st.code||st.play||Object.keys(st.days).length||member()) return false; try{ return !localStorage.getItem("basDailyGuest"); }catch(e){ return true; } }
   async function fetchSave(code){
     const {db}=await online(), s=(await within(db.ref("dailySaves/"+code).once("value"))).val();
     if(!s) return null; const o=clean(JSON.parse(s)); o.code=code; return o;
@@ -10422,7 +10448,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     return g?"Keep going":"Play";
   }
   function hub(){
-    if(!strip) return;
+    whoShow(); if(!strip) return;
     const st=read(), day=today(), s=streaks(st), b=rotate(BOSSES,day,"boss");
     strip.querySelector("#dlNum").textContent="Daily #"+day;
     strip.querySelector("#dlStreak").textContent=s.run?`🔥 ${dayStreak(s.run)}${s.safe?"":", play to keep it"}`:"Play one to start a streak";
@@ -10499,7 +10525,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     const st=read(), v=at.view;
     box.querySelector("#dlTitle").textContent=(TITLE[v]||(v==="save"?"Keep my scores":"Daily"))+" #"+at.day;
     if(v==="save") box.querySelector("#dlTitle").textContent="Keep my scores"; if(v==="start") box.querySelector("#dlTitle").textContent="Daily #"+at.day;
-    box.querySelector(".dl-tabs").hidden=v==="start"; if((v==="save"||v==="start")&&!at.warm){ at.warm=true; online().then(()=>{ if(at&&at.view==="save"&&googleUser()&&!body.querySelector('[data-act="gout"]')) draw(); },()=>{}); }
+    box.querySelector(".dl-tabs").hidden=v==="start"; if((v==="save"||v==="start")&&!at.warm){ at.warm=true; online().then(()=>{ if(at&&at.view==="save"&&member()&&!/Logged in/.test(body.textContent)) draw(); },()=>{}); }
     box.querySelector(".dl-tabs").innerHTML=MODES.map(m=>`<button type="button" data-act="go" data-mode="${m}" data-ink="${m}"${m===v?' aria-current="step"':""}>${TITLE[m]}<small>${esc(badge(st,at.day,m))}</small></button>`).join("");
     body.innerHTML=(v==="draft"?draftView:v==="mystery"?mysteryView:v==="boss"?bossView:v==="trivia"?triviaView:v==="save"?saveView:v==="start"?startView:allView)(st,note);
     if(v==="mystery") mysteryWire(st);
@@ -10720,7 +10746,6 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   const linkFor=c=>location.origin+location.pathname+"#daily="+c;
   const G='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.77 24c0-1.6.27-3.14.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
   const SHARE='<svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Share"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const googleBtn=()=>`<button type="button" class="dl-google" data-act="google">${G}<span>Sign in with Google</span></button>`;
   /* Google's window doesn't work reliably inside an iPhone home screen app, so it is only offered in the browser */
   const IPHONE=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), APP=navigator.standalone===true||matchMedia("(display-mode:standalone)").matches, canGoogle=!(IPHONE&&APP);
   let install=null; // Android and desktop browsers hand us their own install window
@@ -10729,45 +10754,23 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   function startView(st,note){
     return `<div class="dl-start"><h3>Four quick games, new every night</h3>
       <button type="button" class="dl-btn main" data-act="guest">Play as guest</button>
-      ${canGoogle?`${googleBtn()}<p class="dl-key">Signing in lets you get your scores back on any device.</p>`:""}
+      <button type="button" class="dl-btn" data-act="account">Log in or create account</button><p class="dl-key">An account lets you get your scores back on any device.</p>
       <p class="dl-say" aria-live="polite">${note||""}</p></div>`;
   }
   function saveView(st,note){
-    const u=googleUser(), any=Object.keys(st.days).length, app=!APP&&(IPHONE||install);
-    return `<p class="dl-lead">${u?"Your scores are saved to your Google account.":"Your scores save on this device by themselves."}</p>
+    const u=member(), any=Object.keys(st.days).length, app=!APP&&(IPHONE||install);
+    return `<p class="dl-lead">${u?"Your scores are saved to your account.":"Your scores save on this device by themselves."}</p>
       <p class="dl-say" aria-live="polite">${note||""}</p>
       <div class="dl-keep">
-      ${canGoogle?`<div><p><b>Google</b><span>${u?"Signed in as "+esc(mailOf(u)):"Get your scores back on any device."}</span></p>${u?'<button type="button" class="dl-btn" data-act="gout">Sign out</button>':googleBtn()}</div>`:""}
+      <div><p><b>Account</b><span>${u?"Logged in as "+esc(mailOf(u)):"Get your scores back on any device."}</span></p><button type="button" class="dl-btn" data-act="account">${u?"Open":"Log in"}</button></div>
       ${app?`<div><p><b>Home screen</b><span>Open the game like an app.</span></p><button type="button" class="dl-btn" data-act="app" aria-expanded="${!!at.steps}">Add</button>
         ${at.steps?`<ol><li>Tap Share ${SHARE} in your browser. It may be inside the ••• menu.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`:""}</div>`:""}
       </div>
-      <details class="dl-link"${at.link||!canGoogle?" open":""}><summary>Use a private link</summary>
+      <details class="dl-link"${at.link?" open":""}><summary>Use a private link</summary>
       ${any?'<div class="dl-end"><button type="button" class="dl-btn" data-act="link">Copy my private link</button></div><p class="dl-key">Keep it somewhere safe. Anyone who has it can load and change your scores.</p>':""}
       <form class="dl-ask" id="dlBack"><label for="dlCode">Bring scores back</label><div><input id="dlCode" type="text" placeholder="Paste your private link" autocomplete="off" spellcheck="false"><button class="dl-btn" type="submit">Bring back</button></div></form></details>`;
   }
   const tell=t=>{ const e=at&&body.querySelector(".dl-say"); if(e) e.textContent=t; };
-  function whyNot(e){
-    const c=String(e&&e.code||"").toLowerCase();
-    if(/popup-closed|cancelled-popup|user-cancelled/.test(c)) return "Sign-in was cancelled.";
-    if(/popup-blocked/.test(c)) return "Your browser blocked the Google window. Tap the button again.";
-    if(/operation-not-allowed|unauthorized-domain|configuration-not-found|permission_denied/.test(c)) return "Google sign-in isn't ready yet. Your scores are still saved on this device.";
-    return "Google can't be reached right now. Your scores are still saved on this device.";
-  }
-  async function google(){
-    const here=at; if(here.busy) return;
-    if(!window.firebase||!firebase.apps.length||!firebase.auth().currentUser){ tell("Getting Google ready..."); try{ await online(); }catch(e){ return tell(whyNot(e)); } } // usually ready long before the tap
-    if(at!==here) return; here.busy=true; tell("Finish signing in in the Google window.");
-    let bad=""; try{ await googleIn(); }catch(e){ bad=whyNot(e); }
-    here.busy=false; if(at!==here) return;
-    if(bad) return tell(bad);
-    if(at.view==="start") open(at.next); else if(at.view==="save") draw("You're signed in. Your scores are safe.");
-  }
-  async function leave(btn){
-    const here=at; btn.disabled=true; tell("Saving your scores first...");
-    let ok=true; try{ await googleOut(); }catch(e){ ok=false; }
-    if(at!==here||at.view!=="save") return;
-    if(ok) draw("You're signed out. Sign in again to get your scores back."); else { btn.disabled=false; tell("Your scores couldn't be backed up right now, so you are still signed in."); }
-  }
   async function addApp(){
     if(install){ const e=install; install=null; e.prompt(); try{ await e.userChoice; }catch(x){} if(at&&at.view==="save") draw(); return; }
     const here=at; if(at.steps){ at.steps=false; history.replaceState(null,"",location.pathname+location.search); return draw(); }
@@ -10792,9 +10795,119 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     say("Looking for your scores...");
     let got; try{ got=await fetchSave(m[1]); }catch(e){ return say(NOSAVE); }
     if(!got) return say("No scores were found for that link.");
-    const both=merge(read(),got), mine=read().code; if(googleUser()&&mine) both.code=mine; write(both); hub(); sync().catch(()=>{});
+    const both=merge(read(),got), mine=read().code; if(member()&&mine) both.code=mine; write(both); hub(); sync().catch(()=>{});
     const n=Object.keys(got.days).length; if(at&&at.view==="save") draw(`Your scores are back: ${n} ${n===1?"day":"days"} found.`);
   }
+
+  /* ---------- the account window ---------- */
+  const card=document.getElementById("acct"), acIn=card.querySelector("#acBody");
+  let ac=null; // {view, then} while it is open. then runs after getting in
+  const acSay=t=>{ const e=acIn.querySelector(".ac-say"); if(e) e.textContent=t; };
+  const field=(id,label,type,auto,more="")=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" autocomplete="${auto}" required ${more}>`;
+  const secret=(id,label,auto,more="")=>`<label for="${id}">${label}</label><div class="ac-pass"><input id="${id}" type="password" autocomplete="${auto}" required ${more}><button type="button" data-ac="peek" aria-pressed="false">Show</button></div>`;
+  const googleRow=()=>canGoogle?`<div class="ac-or">or</div><button type="button" class="dl-google" data-ac="google">${G}<span>Continue with Google</span></button>`:"";
+  const EMAIL='inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120"';
+  const VIEW={
+    login:()=>["Log in",`<form data-form="login">${field("acMail","Email","email","username",EMAIL)}${secret("acPass","Password","current-password")}
+      <button class="ac-go" type="submit">Log in</button></form><button type="button" class="ac-link" data-ac="reset">Forgot password?</button>${googleRow()}
+      <p class="ac-foot">New here? <button type="button" class="ac-link" data-ac="create">Create an account</button></p>`],
+    create:()=>["Create account",`<p class="ac-lead">Get your daily scores and streak back on any device. It's free.</p>
+      <form data-form="create">${field("acName","Player name","text","nickname",'maxlength="12" spellcheck="false"')}${field("acMail","Email","email","username",EMAIL)}${secret("acPass","Password","new-password",'minlength="8" aria-describedby="acRule"')}<small id="acRule">At least 8 characters.</small>
+      <button class="ac-go" type="submit">Create account</button></form>${googleRow()}
+      <p class="ac-foot">Have an account? <button type="button" class="ac-link" data-ac="login">Log in</button></p>
+      <p class="ac-small">Your email is only used to log you in and reset your password. You must be 13 or older to make an account. You can play everything without one.</p>`],
+    reset:()=>["Reset password",`<p class="ac-lead">Enter your email and we'll send you a link to pick a new password.</p>
+      <form data-form="reset">${field("acMail","Email","email","username",EMAIL)}<button class="ac-go" type="submit">Send the link</button></form>
+      <p class="ac-foot"><button type="button" class="ac-link" data-ac="login">Back to log in</button></p>`],
+    me:u=>{ const s=streaks(read()); return ["Your account",`<p class="ac-lead">Logged in as <b>${esc(mailOf(u))}</b>. Your daily scores save to this account.</p>
+      <p class="ac-stat">🔥 ${dayStreak(s.run)}. Best ${s.best}.</p>
+      <form data-form="name"><label for="acName">Player name</label><div class="ac-pass"><input id="acName" type="text" autocomplete="nickname" maxlength="12" spellcheck="false" required value="${esc(whoIs(u))}"><button type="submit">Save</button></div></form>
+      <button type="button" class="ac-go plain" data-ac="out">Log out</button><p class="ac-foot"><button type="button" class="ac-link" data-ac="gone">Delete account</button></p>`]; },
+    gone:u=>["Delete account",`<p class="ac-lead">This deletes your login for ${esc(mailOf(u))}. The scores on this device stay here, but you won't be able to log in to get them back.</p>
+      <form data-form="gone">${hasPass(u)?secret("acPass","Your password","current-password"):""}<button class="ac-go bad" type="submit">Delete my account</button></form>
+      <p class="ac-foot"><button type="button" class="ac-link" data-ac="me">Keep my account</button></p>`]
+  };
+  const hasPass=u=>(u.providerData||[]).some(p=>p.providerId==="password");
+  function acDraw(view,note){
+    const u=member(); if((view==="me"||view==="gone")&&!u) view="login"; else if(u&&!/^(me|gone)$/.test(view)) view="me";
+    const mail=(acIn.querySelector("#acMail")||{}).value||"", [title,html]=VIEW[view](u);
+    ac.view=view; card.querySelector("h2").textContent=title; acIn.innerHTML=html; acIn.querySelector(".ac-go").insertAdjacentHTML("beforebegin",`<p class="ac-say" role="status">${esc(note||"")}</p>`); // right above the button, so a phone keyboard never hides it
+    const m=acIn.querySelector("#acMail"), n=acIn.querySelector("#acName"); if(m) m.value=mail;
+    if(n&&view==="create") try{ n.value=localStorage.getItem("basName")||""; }catch(e){}
+    if(matchMedia("(pointer:fine)").matches){ const f=[...acIn.querySelectorAll("form input")].find(i=>!i.value); if(f&&view!=="me") f.focus(); }
+  }
+  function openAccount(then){
+    ac={view:"",then}; const known=!signedYet()&&whoBtn.textContent!=="Log in";
+    if(known){ card.querySelector("h2").textContent="Your account"; acIn.innerHTML='<p class="ac-lead">Opening your account...</p>'; } else acDraw(member()?"me":"login"); if(!card.open) card.showModal?card.showModal():card.setAttribute("open","");
+    const here=ac; online().then(()=>{ whoShow(); if(ac===here&&!here.busy&&(!ac.view||member()&&!/^(me|gone)$/.test(ac.view))) acDraw(member()?"me":"login"); },e=>{ if(ac===here&&!ac.view) acIn.innerHTML=`<p class="ac-lead">${whyNot(e)}</p>`; }); // warm, so Google's window opens straight from the tap
+  }
+  function acShut(){ if(ac&&ac.busy) return; card.close?card.close():card.removeAttribute("open"); ac=null; }
+  function whyNot(e){
+    const c=String(e&&(e.code||e.message)||"").toLowerCase();
+    if(/match-on/.test(c)) return "You're in an online match. Finish or leave it first.";
+    if(/popup-closed|cancelled-popup|user-cancelled/.test(c)) return "Google sign-in was cancelled.";
+    if(/popup-blocked/.test(c)) return "Your browser blocked the Google window. Tap the button again.";
+    if(/invalid-credential|invalid-login|wrong-password|user-not-found|user-mismatch/.test(c)) return "That email and password don't match. Check them, or reset your password.";
+    if(/email-already-in-use/.test(c)) return "That email already has an account. Log in instead, or use Google if you signed up that way.";
+    if(/weak-password|password-does-not-meet/.test(c)) return "Pick a stronger password with at least 8 characters.";
+    if(/invalid-email|missing-email/.test(c)) return "That email doesn't look right. Check it for typos.";
+    if(/too-many-requests/.test(c)) return "Too many tries. Wait a few minutes, or reset your password.";
+    if(/user-disabled/.test(c)) return "This account has been turned off.";
+    if(/operation-not-allowed|unauthorized-domain|configuration-not-found|permission_denied/.test(c)) return "Accounts aren't ready yet. Your scores are still saved on this device.";
+    return "The login service can't be reached right now. Your scores are still saved on this device.";
+  }
+  /* Online rooms know players by their sign-in, so nobody can switch accounts in the middle of a match. Making a new account keeps the same one. */
+  const calmNow=()=>{ if(OK.playing()) throw new Error("match-on"); };
+  const val=id=>(acIn.querySelector("#"+id)||{}).value||"", tidy=s=>s.replace(/\s+/g," ").trim().slice(0,12);
+  const keepName=n=>{ try{ n?localStorage.setItem("basName",n):localStorage.removeItem("basName"); }catch(e){} ["boName","aucName"].forEach(i=>{ const e=document.getElementById(i); if(e) e.value=n; }); };
+  const DO={
+    login:async()=>{ calmNow(); await firebase.auth().signInWithEmailAndPassword(val("acMail").trim(),val("acPass")); await tie(); const n=tidy(member().displayName||""); if(n) keepName(n); return "You're logged in. Your scores are here."; },
+    create:async()=>{
+      const n=tidy(val("acName")), a=firebase.auth(), me=a.currentUser, c=firebase.auth.EmailAuthProvider.credential(val("acMail").trim(),val("acPass"));
+      if(val("acPass").length<8) throw {code:"weak-password"};
+      if(me&&me.isAnonymous) await me.linkWithCredential(c); else{ calmNow(); await a.createUserWithEmailAndPassword(val("acMail").trim(),val("acPass")); }
+      const u=a.currentUser; await u.updateProfile({displayName:n}).catch(()=>{}); keepName(n); u.sendEmailVerification().catch(()=>{});
+      await tie(); return "Your account is ready. We sent you an email to confirm the address is yours.";
+    },
+    reset:async()=>{ try{ await firebase.auth().sendPasswordResetEmail(val("acMail").trim()); }catch(e){ if(!/user-not-found/.test(e.code)) throw e; } return "If that email has an account, a link is on its way. Check your spam folder too."; },
+    name:async()=>{ const n=tidy(val("acName")); if(!n) return "Type a name first."; await member().updateProfile({displayName:n}); keepName(n); return "Name saved."; },
+    google:async()=>{ calmNow(); await googleIn(); return "You're logged in. Your scores are here."; },
+    out:async()=>{ calmNow(); try{ await memberOut(); }catch(e){ throw {code:"backup"}; } keepName(""); return "You're logged out. Log in again to get your scores back."; },
+    gone:async()=>{ calmNow(); const u=member();
+      if(hasPass(u)) await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,val("acPass"))); else await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+      await u.delete(); whoGone(); conn=null; linked=""; online().catch(()=>{}); return "Your account is deleted. Your scores are still on this device."; }
+  };
+  const WAIT={login:"Logging in...",create:"Making your account...",reset:"Sending...",name:"Saving...",google:"Finish signing in in the Google window.",out:"Saving your scores first...",gone:"Deleting..."};
+  async function acRun(what){
+    const here=ac; if(!here||here.busy) return; here.busy=true; card.classList.add("busy"); acSay(WAIT[what]);
+    let bad="", good="";
+    try{ if(!window.firebase||!firebase.apps.length||!firebase.auth().currentUser) await online(); good=await DO[what](); }
+    catch(e){ bad=e&&e.code==="backup"?"Your scores couldn't be backed up right now, so you are still logged in.":whyNot(e); }
+    here.busy=false; card.classList.remove("busy"); whoShow(); hub(); if(at&&(at.view==="save"||at.view==="all")) draw();
+    if(ac!==here) return; if(bad) return acSay(bad);
+    if(/^(login|create|google)$/.test(what)&&here.then){ const f=here.then; acShut(); return f(); }
+    if(what==="reset"||what==="name") return acSay(good);
+    acDraw(member()?"me":"login",good);
+  }
+  /* the button at the top of the page. The name is remembered so it doesn't flash "Log in" while the page loads. */
+  const WHO_KEY="basWho", whoBtn=document.getElementById("acctBtn"), whoIs=u=>tidy(u.displayName||"")||mailOf(u).split("@")[0].slice(0,12);
+  function signedYet(){ try{ return !!(window.firebase&&firebase.apps.length&&firebase.auth().currentUser); }catch(e){ return false; } }
+  const whoGone=()=>{ try{ localStorage.removeItem(WHO_KEY); }catch(e){} };
+  function whoShow(){
+    let n="";
+    try{ if(signedYet()){ const u=member(); n=u?whoIs(u):""; n?localStorage.setItem(WHO_KEY,n):localStorage.removeItem(WHO_KEY); }else n=localStorage.getItem(WHO_KEY)||""; }catch(e){}
+    whoBtn.textContent=n||"Log in"; whoBtn.setAttribute("aria-label",n?"Your account, "+n:"Log in or create an account");
+  }
+  whoShow(); whoBtn.addEventListener("click",()=>openAccount());
+  card.addEventListener("submit",e=>{ e.preventDefault(); acRun(e.target.dataset.form); });
+  card.addEventListener("cancel",e=>{ e.preventDefault(); acShut(); }); card.addEventListener("close",()=>{ if(ac&&!ac.busy) ac=null; });
+  card.addEventListener("keydown",e=>e.stopPropagation()); // Escape closes this window, not the game behind it
+  card.addEventListener("click",e=>{
+    if(e.target===card||e.target.closest(".set-x")) return acShut();
+    const b=e.target.closest("[data-ac]"); if(!b||ac&&ac.busy) return; const a=b.dataset.ac;
+    if(a==="peek"){ const i=b.previousElementSibling, on=i.type==="password"; i.type=on?"text":"password"; b.textContent=on?"Hide":"Show"; b.setAttribute("aria-pressed",on); }
+    else if(DO[a]&&a!=="login"&&a!=="create"&&a!=="reset"&&a!=="gone") acRun(a); else acDraw(a);
+  });
 
   /* ---------- wiring ---------- */
   box.addEventListener("click",e=>{
@@ -10804,7 +10917,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     else if(a==="all") open("all"); else if(a==="save") open("save");
     else if(a==="place") place(b.dataset.slot); else if(a==="skip") skip(); else if(a==="pick") pick(b.dataset.name); else if(a==="hint"||a==="color") help(a); else if(a==="pass") answer("",true); else if(a==="tip") tip(); else if(a==="next") onward();
     else if(a==="share") share(shareText(at.day,b.dataset.mode),b); else if(a==="link") copyLink(b);
-    else if(a==="guest"){ guest(true); open(at.next); } else if(a==="google") google(); else if(a==="gout") leave(b); else if(a==="app") addApp();
+    else if(a==="guest"){ guest(true); open(at.next); } else if(a==="account") openAccount(at.view==="start"?()=>{ if(at) open(at.next); }:null); else if(a==="app") addApp();
     if((a==="place"||a==="pick"||a==="skip")&&e.detail===0&&at&&!at.fight){ const f=body.querySelector("button[data-act=place],button[data-act=pick]"); if(f) f.focus(); }
   });
   box.addEventListener("submit",e=>{ if(e.target.id==="dlQuiz"){ e.preventDefault(); answer(e.target.querySelector("input").value); } if(e.target.id==="dlBack"){ e.preventDefault(); bringBack(e.target.querySelector("input").value); } });
