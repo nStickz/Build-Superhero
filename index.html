@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.6.0</title>
+<title>Build-A-Superhero 12.7.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -780,6 +780,14 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 /* ---- game ---- */
 #buildGame{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:14px;align-items:start}
+.mix{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(12,14,24,.93)}
+.mix h2{margin:0;font:700 16px/1.25 "Outfit",sans-serif;letter-spacing:0;color:#fff}.mix p{margin:0;font-size:14px;color:rgba(255,255,255,.72)}
+.mix-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:8px}
+.mix-row button{min-width:0;min-height:44px;padding:4px;border:2px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font:600 15px/1.1 "Outfit",sans-serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.mix-row button[aria-pressed="true"]{background:var(--u1);border-color:var(--u1);color:var(--on)}
+.mix-row button[data-uni="all"][aria-pressed="true"]{background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8);border-color:transparent;background-origin:border-box}
+.mix-row button:focus-visible{outline:3px solid #fff;outline-offset:2px}.mix-row button:disabled{cursor:not-allowed}.mix-row button:disabled[aria-pressed="false"]{opacity:.45}
+@media(hover:hover){.mix-row button:hover:not(:disabled):not([aria-pressed="true"]){border-color:var(--u1)}}
 #buildGame .card{border:var(--bd);border-radius:var(--r);background:var(--pan);box-shadow:var(--sh);padding:14px}
 #buildGame .left{position:sticky;top:12px}
 .reveal{position:relative;overflow:hidden;border-radius:calc(var(--r)*.7);background:#05060c}
@@ -943,6 +951,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   #perfectHeroLauncher.show{gap:7px;margin-bottom:10px}.ml-group{padding:8px}.ml-group h2{margin-bottom:6px;font-size:13px}
   .ml-row{gap:5px}#perfectHeroLauncher .ml-row button{min-height:50px;font-size:12px!important;padding:4px 3px}
   /* the hero and the spin button stay on screen while you pick a slot further down */
+  .mix{padding:9px 10px;margin-bottom:9px;grid-template-columns:1fr}.mix-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.mix-row button{font-size:clamp(12.5px,3.7vw,14px);padding:4px 1px}
   #buildGame{display:block}#buildGame .card{padding:10px}#buildGame .board{margin-top:9px}
   #buildGame .left{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:7px;background:linear-gradient(var(--pan),var(--pan)),#07070d}
   #buildGame.finished .left{position:static}
@@ -988,7 +997,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.6.0</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.7.0</span></button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -1022,6 +1031,10 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   <div hidden><button type="button" id="perfectHeroDcOpen">PERFECT HERO — DC</button><button type="button" id="heroTeamDcOpen">HERO TEAM — DC</button><button type="button" id="pvpDcOpen">1V1 ONLINE — DC</button><button type="button" id="perfectHeroAnimeOpen">PERFECT HERO — ANIME</button><button type="button" id="heroTeamAnimeOpen">HERO TEAM — ANIME</button><button type="button" id="pvpAnimeOpen">1V1 ONLINE — ANIME</button><button type="button" id="perfectHeroGamingOpen">PERFECT HERO — GAMING</button><button type="button" id="heroTeamGamingOpen">HERO TEAM — GAMING</button><button type="button" id="pvpGamingOpen">1V1 ONLINE — GAMING</button><button type="button" id="perfectHeroComicsOpen">PERFECT HERO — COMICS</button><button type="button" id="heroTeamComicsOpen">HERO TEAM — COMICS</button><button type="button" id="pvpComicsOpen">1V1 ONLINE — COMICS</button><button type="button" id="perfectHeroCartoonsOpen">PERFECT HERO — CARTOONS</button><button type="button" id="heroTeamCartoonsOpen">HERO TEAM — CARTOONS</button><button type="button" id="pvpCartoonsOpen">1V1 ONLINE — CARTOONS</button><button type="button" id="perfectHeroFantasyOpen">PERFECT HERO — FANTASY</button><button type="button" id="heroTeamFantasyOpen">HERO TEAM — FANTASY</button><button type="button" id="pvpFantasyOpen">1V1 ONLINE — FANTASY</button><button type="button" id="perfectHeroAllOpen">PERFECT HERO — ALL</button><button type="button" id="heroTeamAllOpen">HERO TEAM — ALL</button><button type="button" id="pvpAllOpen">1V1 ONLINE — ALL</button></div>
 </div>
 <main class="game" id="buildGame" data-uni="all">
+<section class="mix" id="mix" aria-labelledby="mixHead">
+  <h2 id="mixHead">Universes in this build</h2><p>Tap as many as you like to mix them.</p>
+  <div class="mix-row"><button type="button" data-mix="All" data-uni="all" aria-pressed="true">All</button><button type="button" data-mix="Marvel" data-uni="marvel" aria-pressed="false">Marvel</button><button type="button" data-mix="DC" data-uni="dc" aria-pressed="false">DC</button><button type="button" data-mix="Anime" data-uni="anime" aria-pressed="false">Anime</button><button type="button" data-mix="Gaming" data-uni="gaming" aria-pressed="false">Gaming</button><button type="button" data-mix="Comics" data-uni="comics" aria-pressed="false">Comics</button><button type="button" data-mix="Cartoons" data-uni="cartoons" aria-pressed="false">Cartoons</button><button type="button" data-mix="Fantasy" data-uni="fantasy" aria-pressed="false">Fantasy</button></div>
+</section>
 <section class="card left" aria-label="Hero reel">
   <div class="reveal" id="reveal" data-uni="all">
     <div class="uni-reel" id="uniReel"><span id="universePrev">—</span><b id="universeCurrent">READY</b><span id="universeNext">—</span></div>
@@ -1068,9 +1081,9 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   </div>
   <button type="button" class="reset" id="resetBtn">Reset build</button>
   <details class="instructions"><summary>How to play</summary>
-    <p>Pick a universe, then spin. Your first spin locks that universe for the build.</p>
+    <p>Pick one universe, a few or all of them, then spin. Your first spin locks them in for the build. The universe buttons at the top of the page still choose the universe for every other mode.</p>
     <p>Each hero goes into one open slot, for good, and is used once. Ratings stay hidden until you place them. Then you see the score and the best slot you had open.</p>
-    <p>Weakness is a vulnerability rating, so a low number is good. You get one character respin, plus one universe respin when you play All characters.</p>
+    <p>Weakness is a vulnerability rating, so a low number is good. You get one character respin, plus one universe respin when more than one universe is in play.</p>
   </details>
 </section>
 </main>
@@ -1239,6 +1252,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.7.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
+<div class="changelog-subtitle">Mix Your Universes</div>
+<ul>
+<li><b>Pick any universes for your build:</b> tap Marvel and DC, or Marvel, Anime and Fantasy, or any mix you like. The new row is right above the reel.</li>
+<li><b>Even chances:</b> every universe in your mix comes up equally often, even the smaller ones.</li>
+<li><b>Universe respin</b> now works in any mix, and swaps to another universe you picked.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.6.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">Fairer Auction</div>
 <ul>
@@ -3011,6 +3033,13 @@ function fitReason(cat,hero,score){
 }
 
 let activeFilter="All";
+/* The universes in the main build. Empty means all of them. The buttons at the top set it to one universe or all;
+   the row above the reel can add and remove any. Every other mode only follows the buttons at the top. */
+const MIX_UNIS=["Marvel","DC","Anime","Gaming","Comics","Cartoons","Fantasy"];
+let picks=new Set(),mixRun={u:"",n:0};
+const inPlay=h=>!picks.size||picks.has(heroCategory(h));
+const buildUni=()=>picks.size===1?[...picks][0]:"All"; // the look of the build: a mix wears the All colours
+const pickNames=()=>MIX_UNIS.filter(u=>picks.has(u)).join(", ").replace(/, ([^,]*)$/," and $1");
 let board={};
 let usedHeroes=new Set();
 let blockedHeroes=new Set();
@@ -3057,8 +3086,23 @@ function rememberUniverse(name){
   recentUniverses=[name,...recentUniverses.filter(n=>n!==name)].slice(0,2);
   try{localStorage.setItem(UNIVERSE_RECENT_KEY,JSON.stringify(recentUniverses));}catch(e){}
 }
+/* A mix gives every chosen universe the same chance, however many heroes it has, and never the same one three times in a row.
+   Heroes still don't come back until the rest of their universe has been seen. */
+function chooseFromMix(pool){
+  const by={};pool.forEach(h=>{const u=heroCategory(h);(by[u]=by[u]||[]).push(h);});
+  let unis=Object.keys(by);
+  if(unis.length>1&&mixRun.n>1)unis=unis.filter(u=>u!==mixRun.u);
+  const u=unis[Math.floor(Math.random()*unis.length)];
+  let fresh=by[u].filter(h=>!cycleSeen.has(h.name));
+  if(!fresh.length){by[u].forEach(h=>cycleSeen.delete(h.name));fresh=by[u];}
+  const hero=fresh[Math.floor(Math.random()*fresh.length)];
+  mixRun={u,n:mixRun.u===u?mixRun.n+1:1};
+  cycleSeen.add(hero.name);rememberHero(hero.name);rememberUniverse(u);saveCycleSeen();
+  return hero;
+}
 function chooseRandomHero(pool){
   if(!pool.length)return null;
+  if(picks.size>1)return chooseFromMix(pool);
   const allowed=new Set(pool.map(h=>h.name));
 
   // The character deck still guarantees no repeat character until the full
@@ -3073,7 +3117,7 @@ function chooseRandomHero(pool){
     .filter(x=>x.hero && !cycleSeen.has(x.name));
 
   let candidates=getCandidates();
-  if(activeFilter!=="All"){
+  if(picks.size){
     const poolNames=pool.map(h=>h.name);
     if(poolNames.length && poolNames.every(n=>cycleSeen.has(n))){
       poolNames.forEach(n=>cycleSeen.delete(n));
@@ -3133,7 +3177,7 @@ function setAvatar(hero){
 
 function availableHeroes(){
   return heroes.filter(h=>
-    (activeFilter==="All"||heroCategory(h)===activeFilter) &&
+    inPlay(h) &&
     !blockedHeroes.has(h.name) &&
     !usedHeroes.has(h.name)
   );
@@ -3195,9 +3239,9 @@ function universeChoices(pool){
   const available=new Set(pool.map(heroCategory));
   return order.filter(x=>available.has(x));
 }
-function updateFilterButtons(){document.querySelectorAll(".mode").forEach(b=>b.disabled=filterLocked);}
+function updateFilterButtons(){document.querySelectorAll(".mode,#mix button").forEach(b=>b.disabled=filterLocked);}
 function updateRespinButtons(){
-  const u=$("universeRespinBtn"),c=$("characterRespinBtn"),all=activeFilter==="All";
+  const u=$("universeRespinBtn"),c=$("characterRespinBtn"),all=buildUni()==="All";
   u.hidden=!all;c.classList.toggle("wide",!all);
   u.disabled=spinning||!current||universeRespinsLeft<=0||!all;
   u.innerHTML=`Universe respin <small>${universeRespinsLeft?"1 left, new universe":"Used"}</small>`;
@@ -3205,8 +3249,8 @@ function updateRespinButtons(){
   c.innerHTML=`Character respin <small>${characterRespinsLeft?(all?"1 left, same universe":"1 left"):"Used"}</small>`;
 }
 function lockFilter(){if(filterLocked)return;filterLocked=true;updateFilterButtons();}
-// While playing All characters the reel card takes the colours of the universe it lands on.
-function tintReel(u){$("reveal").setAttribute("data-uni",String(u||activeFilter).toLowerCase());}
+// While playing more than one universe the reel card takes the colours of the universe it lands on.
+function tintReel(u){$("reveal").setAttribute("data-uni",String(u||buildUni()).toLowerCase());}
 
 // One eased run: calls step(i) each time a new item reaches the window, then done().
 function easedRun(spinId,count,ms,move,step,done){
@@ -3234,7 +3278,7 @@ function animateHeroSpin(finalHero,pool,animateUniverse=true){
     current=finalHero;currentUniverse=home;spinning=false;
     setAvatar(finalHero);reveal.classList.remove("spinning");strip.innerHTML="";
     void reveal.offsetWidth;reveal.classList.add("landed");
-    $("heroName").textContent=finalHero.name;{const from=heroSourceLabel(finalHero);$("heroMeta").textContent=activeFilter!=="All"||from===home?from:`${home}, ${from}`;}
+    $("heroName").textContent=finalHero.name;{const from=heroSourceLabel(finalHero);$("heroMeta").textContent=buildUni()!=="All"||from===home?from:`${home}, ${from}`;}
     $("message").textContent=`${finalHero.name} is yours. Pick an open slot.`;
     mainFx("spin",false);mainFx("pulse",1);mainFx("sfx","reveal",home);
     updateRespinButtons();render();
@@ -3246,7 +3290,7 @@ function animateHeroSpin(finalHero,pool,animateUniverse=true){
     const line=[...others,finalHero];
     strip.innerHTML=line.map(h=>`<div>${portraitImgHtml(h)}</div>`).join("");
     strip.style.transform="translate3d(0,0,0)";reveal.classList.add("spinning");
-    $("message").textContent=animateUniverse&&activeFilter==="All"?`${home} it is. Who are you getting?`:"Who are you getting?";
+    $("message").textContent=animateUniverse&&buildUni()==="All"?`${home} it is. Who are you getting?`:"Who are you getting?";
     const n=line.length-1;
     easedRun(spinId,n,calm?250:600+n*92,at=>{strip.style.transform=`translate3d(0,${-at*100}%,0)`;},
       i=>{$("heroName").textContent=line[i].name;$("heroMeta").textContent=heroSourceLabel(line[i]);if(i&&i<n)mainFx("sfx","tick");},land);
@@ -3272,7 +3316,7 @@ function characterRespin(){
   render();animateHeroSpin(chooseRandomHero(pool),pool,false);
 }
 function universeRespin(){
-  if(spinning||!current||universeRespinsLeft<=0||activeFilter!=="All")return;const old=current;const pool=availableHeroes().filter(h=>heroCategory(h)!==currentUniverse&&h.name!==old.name);
+  if(spinning||!current||universeRespinsLeft<=0||buildUni()!=="All")return;const old=current;const pool=availableHeroes().filter(h=>heroCategory(h)!==currentUniverse&&h.name!==old.name);
   if(!pool.length){$("message").textContent="No unused characters are left outside this universe.";return;}
   universeRespinsLeft--;blockedHeroes.add(old.name);rememberHero(old.name);current=null;mainFx("sfx","skip");
   render();animateHeroSpin(chooseRandomHero(pool),pool,true);
@@ -3306,11 +3350,11 @@ function resetBoard(){
   clearTimeout(finishTimer);
   spinRunId++;board={};usedHeroes=new Set();blockedHeroes=new Set();current=null;spinning=false;filterLocked=false;universeRespinsLeft=1;characterRespinsLeft=1;currentUniverse=null;placementInsights={};tournamentState=null;selectedSlot=null;justPlaced=null;
   updateFilterButtons();$("spinBtn").disabled=false;
-  $("universePrev").textContent="";$("universeCurrent").textContent="Any universe";$("universeNext").textContent="";
-  $("reveal").classList.remove("spinning","landed");$("reelStrip").innerHTML="";tintReel(activeFilter);mainFx("spin",false);
+  $("universePrev").textContent="";$("universeCurrent").textContent=picks.size?`Any of ${picks.size} universes`:"Any universe";$("universeNext").textContent="";
+  $("reveal").classList.remove("spinning","landed");$("reelStrip").innerHTML="";tintReel();mainFx("spin",false);
   $("buildGame").classList.remove("finished");
   $("complete").classList.remove("show");$("tournamentOverlay").classList.remove("show");setAvatar(null);
-  $("heroName").textContent="Ready to spin";$("heroMeta").textContent=activeFilter==="All"?"All characters":activeFilter;
+  $("heroName").textContent="Ready to spin";$("heroMeta").textContent=pickNames()||"All characters";
   $("message").textContent="You do not choose the hero. You only choose where they go.";
   updateRespinButtons();render();
 }
@@ -3356,7 +3400,7 @@ function buildOverall(){
 const HOME_EDGE={Comics:3.5,Cartoons:2,Fantasy:3};
 function randomOpponent(excluded,scenario){
   const pool=heroes.filter(h=>!excluded.has(h.name)&&!usedHeroes.has(h.name));if(!pool.length)return heroes.find(h=>!excluded.has(h.name))||heroes[0];
-  const targetOverall=buildOverall()-(HOME_EDGE[activeFilter]||0),targetScenario=scenarioScore(scenario,board);
+  const targetOverall=buildOverall()-([...picks].reduce((a,u)=>a+(HOME_EDGE[u]||0),0)/(picks.size||1)),targetScenario=scenarioScore(scenario,board);
   const ranked=pool.map(h=>{const overall=heroOverall(h),scenarioFit=scenarioScore(scenario,h);const overallDiff=Math.abs(overall-targetOverall),scenarioDiff=Math.abs(scenarioFit-targetScenario);return {hero:h,overall,scenarioFit,overallDiff,scenarioDiff,combined:overallDiff*.68+scenarioDiff*.32};}).sort((a,b)=>a.combined-b.combined);
   const roll=Math.random();
   if(roll<.68){const band=ranked.filter(x=>x.overallDiff<=8).slice(0,28);if(band.length)return band[Math.floor(Math.random()*band.length)].hero;}
@@ -3818,6 +3862,24 @@ bindTap($("changelogClose"),closeChangelog);
 changelogOverlay.addEventListener("click",e=>{if(e.target===changelogOverlay)closeChangelog()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&changelogOverlay.classList.contains("show"))closeChangelog()});
 
+/* Puts these universes in the build and shows it. All seven is the same as All. */
+function setPicks(list){
+  picks=new Set(list.length<MIX_UNIS.length?list:[]);
+  document.querySelectorAll("#mix button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mix==="All"?!picks.size:picks.has(b.dataset.mix))));
+  $("buildGame").setAttribute("data-uni",buildUni().toLowerCase());$("tournamentOverlay").setAttribute("data-uni",buildUni().toLowerCase());tintReel();
+  $("universeCurrent").textContent=picks.size?`Any of ${picks.size} universes`:"Any universe";
+  $("heroMeta").textContent=pickNames()||"All characters";
+  $("message").textContent=!picks.size?"Every universe is in play. Your first spin locks it in.":picks.size===1?`${pickNames()} it is. Your first spin locks it in.`:`${pickNames()} are in play. Your first spin locks them in.`;
+  updateRespinButtons();
+  warmRun++;const now=pickNames();if(picks.size&&picks.size<4)setTimeout(()=>{if(pickNames()===now)warmPortraits(heroes.filter(inPlay));},400);
+}
+function togglePick(u){
+  if(filterLocked)return;
+  if(u==="All"){setPicks([]);return;}
+  const next=new Set(picks);if(!next.delete(u))next.add(u);
+  setPicks([...next]);
+}
+document.querySelectorAll("#mix button").forEach(b=>b.addEventListener("click",()=>togglePick(b.dataset.mix)));
 function selectUniverse(btn){
   if(!btn||filterLocked)return;
   const f=btn.dataset.filter;
@@ -3828,14 +3890,12 @@ function selectUniverse(btn){
   activeFilter=f;
   window.basLeague=f;
   if(changed){
-    mainFx("universe",f);tintReel(f);setAvatar(null);updateRespinButtons();
-    $("heroMeta").textContent=f==="All"?"All characters":f;
-    $("message").textContent=f==="All"?"Every universe is in play. Your first spin locks it in.":`${f} it is. Your first spin locks it in.`;
+    mainFx("universe",f);setAvatar(null);
   }
+  setPicks(f==="All"?[]:[f]);
   const leagueClass={All:"all-mode",Marvel:null,DC:"dc-mode",Anime:"anime-mode",Gaming:"gaming-mode",Comics:"comics-mode",Cartoons:"cartoons-mode",Fantasy:"fantasy-mode"}[f];
   if(typeof window.showLeague==="function") window.showLeague(leagueClass||null);
   if(typeof window.basRetitle==="function") window.basRetitle(f);
-  if(changed){ if(f==="All") warmRun++; else setTimeout(()=>{ if(activeFilter===f) warmPortraits(heroes.filter(h=>heroCategory(h)===f)); },400); }
 }
 document.querySelectorAll(".mode").forEach(btn=>{
   // click only: picking a universe moves the page, so acting on finger-up would let the same tap hit whatever slides under it
@@ -3855,6 +3915,7 @@ bindTap($("newBuildFromTournament"),()=>{ $("tournamentOverlay").classList.remov
 
 resetBoard();
 
+window.basBuildPicks=()=>new Set(picks);
 window.basCompletedBuild=()=>categories.every(c=>board[c])?Object.assign({},board):null;
 
 /* V28 runtime image audit is intentionally non-blocking. */
@@ -7767,9 +7828,11 @@ function warmPortraits(list){
     document.getElementById("arenaStatus").textContent = youPts>=11 ? "YOU WIN THE ARENA." : "RIVAL TAKES THE ARENA.";
     document.getElementById("arenaEngage").textContent="REMATCH BUILD";
   }
+  let mix=null; // the universes of a finished build brought in from the main game
   function makeRival(){
     const everyone=(typeof heroes!=="undefined"?heroes:[]).filter(h=>{
       try{
+        if(mix) return !mix.size||mix.has(heroCategory(h));
         if(typeof activeFilter==="undefined"||activeFilter==="All") return true;
         return (typeof heroCategory==="function"?heroCategory(h):h.universe)===activeFilter;
       }catch(e){ return true; }
@@ -7813,7 +7876,7 @@ function warmPortraits(list){
     online=(arguments[0]===true);
     const lobby=document.getElementById("arenaLobby");
     if(lobby && !online) lobby.style.display="none";
-    draft={}; used=new Set(); current=null; you=null; foe=null;
+    draft={}; used=new Set(); current=null; you=null; foe=null; mix=null;
     themeArena();
     document.getElementById("arenaDraft").style.display="block";
     document.getElementById("arenaFight").style.display="none";
@@ -7832,6 +7895,7 @@ function warmPortraits(list){
     if(built){
       draft=Object.assign({}, built);
       used=new Set(Object.values(built).map(h=>h.name));
+      mix=window.basBuildPicks();
       renderDraft();
     }
   };
