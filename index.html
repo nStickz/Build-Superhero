@@ -834,6 +834,8 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .reel-strip{display:none;will-change:transform}
 .spinning .reel-strip{display:block}.spinning .avatar{visibility:hidden}
 .reel-strip>div{height:100%;width:100%;overflow:hidden}
+.reel-strip .uni-card{display:grid;place-items:center;container-type:inline-size;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--u1) 34%,#07080f),#07080f 78%);border-bottom:2px solid color-mix(in srgb,var(--u1) 60%,#07080f)}
+.uni-card b{font-family:var(--uf);font-weight:var(--fw);font-size:30px;font-size:clamp(17px,15cqw,54px);white-space:nowrap;line-height:1.1;color:#fff;text-align:center;text-shadow:0 0 26px var(--u1)}.uni-card.won b{animation:mkLand .45s cubic-bezier(.2,1.5,.4,1)}
 .reel-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 var(--u1);background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 16%,transparent 84%,rgba(0,0,0,.5));opacity:0;transition:opacity .2s}
 .spinning .reel-frame::after{opacity:1}
 .reel-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,var(--u1) 55%,transparent 90%);opacity:0;pointer-events:none}
@@ -1297,6 +1299,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <ul>
 <li><b>Create an account:</b> use an email and password, or Google. Log in on any phone or computer and your daily scores and streak come with you.</li>
 <li><b>Always optional:</b> everything still works as a guest, and scores you already have move into your account when you make one.</li>
+<li><b>The spin always plays in full:</b> on phones and computers with animations turned down it used to land in a split second. The universe now spins in the big window first, stops, then the heroes spin.</li>
 <li><b>Player name:</b> set it once and Build 1V1 and the Auction fill it in for you.</li>
 </ul>
 </div>
@@ -3340,7 +3343,7 @@ function easedRun(spinId,count,ms,move,step,done){
 function animateHeroSpin(finalHero,pool,animateUniverse=true){
   {const u=portraitData(finalHero);if(u&&!u.startsWith("data:"))new Image().src=u;} // the hero being landed on loads first
   match("push",finalHero.name);
-  const spinId=++spinRunId,calm=!!(window.BAS_MAIN&&BAS_MAIN.calm);
+  const spinId=++spinRunId; // the reel is the game itself, so it runs in full even when a device asks for less motion
   spinning=true;$("spinBtn").disabled=true;updateRespinButtons();
   const reveal=$("reveal"),strip=$("reelStrip");
   reveal.classList.remove("landed");mainFx("spin",true);
@@ -3355,15 +3358,15 @@ function animateHeroSpin(finalHero,pool,animateUniverse=true){
     updateRespinButtons();render();
     try{refreshDynamicImages()}catch(err){}
   };
+  const line=[...shuffleArray(pool.filter(h=>heroCategory(h)===home&&h.name!==finalHero.name)).slice(0,8),finalHero];
+  const slide=at=>{strip.style.transform=`translate3d(0,${-at*100}%,0)`;};
   const spinHero=()=>{
     tintReel(home);
-    const others=shuffleArray(pool.filter(h=>heroCategory(h)===home&&h.name!==finalHero.name)).slice(0,calm?2:17);
-    const line=[...others,finalHero];
     strip.innerHTML=line.map(h=>`<div>${portraitImgHtml(h)}</div>`).join("");
     strip.style.transform="translate3d(0,0,0)";reveal.classList.add("spinning");
     $("message").textContent=animateUniverse&&buildUni()==="All"?`${home} it is. Who are you getting?`:"Who are you getting?";
     const n=line.length-1;
-    easedRun(spinId,n,calm?250:600+n*92,at=>{strip.style.transform=`translate3d(0,${-at*100}%,0)`;},
+    easedRun(spinId,n,850,slide,
       i=>{$("heroName").textContent=line[i].name;$("heroMeta").textContent=heroSourceLabel(line[i]);if(i&&i<n)mainFx("sfx","tick");},land);
   };
   const list=universeChoices(pool);
@@ -3371,9 +3374,16 @@ function animateHeroSpin(finalHero,pool,animateUniverse=true){
     $("universeCurrent").textContent=home;$("universePrev").textContent=$("universeNext").textContent="";
     spinHero();return;
   }
-  $("message").textContent="Choosing a universe...";$("heroName").textContent="...";$("heroMeta").textContent="";
-  const fin=Math.max(0,list.indexOf(home)),turns=calm?1:list.length*2,start=((fin-turns)%list.length+list.length)%list.length;
-  easedRun(spinId,turns,calm?150:950,()=>{},i=>{setReel("universePrev","universeCurrent","universeNext",list,start+i);tintReel(list[(start+i)%list.length]);if(i)mainFx("sfx","tick");},spinHero);
+  $("message").textContent="Choosing a universe...";$("heroMeta").textContent="Choosing a universe";
+  /* the universe first: it spins past in the big window, stops for a moment, then the heroes from it spin */
+  const turns=Math.max(6,list.length),n=list.length,start=((list.indexOf(home)-turns)%n+n)%n,uni=i=>list[(start+i)%n];
+  strip.innerHTML=Array.from({length:turns+1},(_,i)=>`<div class="uni-card" data-uni="${uni(i).toLowerCase()}"><b>${uni(i)}</b></div>`).join("");
+  slide(0);reveal.classList.add("spinning");
+  line.forEach(h=>{const u=portraitData(h);if(u&&!u.startsWith("data:"))new Image().src=u;}); // their pictures load while the universe spins
+  easedRun(spinId,turns,600,slide,i=>{setReel("universePrev","universeCurrent","universeNext",list,start+i);tintReel(uni(i));$("heroName").textContent=uni(i);if(i)mainFx("sfx","tick");},()=>{
+    strip.lastElementChild.classList.add("won");$("heroMeta").textContent="Your universe";$("message").textContent=`${home} it is.`;mainFx("sfx","universe",home);
+    setTimeout(()=>{if(spinId===spinRunId)spinHero();},300);
+  });
 }
 function spin(){
   if(spinning||current||categories.every(c=>board[c]))return;lockFilter();const pool=availableHeroes();
