@@ -1242,8 +1242,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <div class="changelog-entry-head"><div class="changelog-version">V12.6.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">Fairer Auction</div>
 <ul>
-<li><b>Same size teams:</b> everyone still starts with $30 and fills the same number of spots: 12 heroes each, or fewer when a universe doesn't have enough for everyone. Nobody walks away with everything for $1 each.</li>
-<li><b>Passing is fair:</b> you always keep enough money to finish your team, and spots still empty at the end are filled with leftover heroes for free.</li>
+<li><b>No more clean sweeps:</b> still 18 heroes and $30 each, but one player can own at most 12 heroes, or 10 with 4 players.</li>
 <li><b>Nobody misses the first hero:</b> a new auction waits until every player is connected, and shows who it's waiting for.</li>
 <li><b>Faster reconnect:</b> every online mode reconnects right away when you come back from another app or a locked phone.</li>
 </ul>
@@ -8198,7 +8197,7 @@ function warmPortraits(list){
       <div class="auc-top-btns"><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button><button type="button" class="auc-close" id="aucClose">CLOSE</button></div>
     </div>
     <div id="aucLobby">
-      <div class="auc-note">2 to 4 players, $30 each. Everyone fills the same number of spots, and the strongest team wins. Bids start at $1 and go up $1, and every bid resets a 10-second clock. Passing is fine: a full team can't buy more, and any spots still empty at the end are filled with leftover heroes for free.</div>
+      <div class="auc-note">2 to 4 players. 18 random heroes. Everyone starts with $30. Bids start at $1 and go up $1. Every bid resets a 10-second clock. When everyone else passes, the lot sells right away. One player can own up to 12 heroes, or 10 with 4 players.</div>
       <div class="auc-row">
         <input id="aucName" maxlength="12" placeholder="NAME" style="text-transform:none">
         <button type="button" class="auc-btn" id="aucCreate">CREATE ROOM</button>
@@ -8371,10 +8370,8 @@ function warmPortraits(list){
   let serverOffset=0, offsetRef=null, aucUnsub=null, shownSale=null, soldTimer=null;
   const CLOCK=10000, GAP=1500; // GAP: each lot opens for bids a moment after it appears
   const GATHER=30000, READY=1500; // the first hero waits until every screen is back, for this long at most
-  /* Everyone fills the same number of spots, so the best team wins and not the biggest one.
-     Everyone starts with $30, there are two spare lots, and small universes share out what they have. */
-  const SPOTS=12, CASH=30;
-  function plan(n,size){ const spots=Math.min(SPOTS,Math.floor(size/n)); return {spots, lots:Math.min(size,spots*n+2), cash:CASH}; }
+  /* 18 heroes and $30 each, however many play. One player can own at most 12, or 10 with four players. */
+  const LOTS=18, CASH=30, limit=n=>n>3?10:12;
   /* Rooms are tagged with the room format and the game version. Copies of the game from before
      v11.12.1 only look for mode "auction", so they can't join these rooms, and players on two
      different versions are told to refresh instead of playing with mismatched screens. */
@@ -8470,9 +8467,9 @@ function warmPortraits(list){
     return rawOwned(p).map(h=>{ const full=(window.heroes||[]).find(x=>x.name===h.name); return Object.assign({},h,{power:full?power(full):0}); });
   }
 
-  /* empty spots left on a team, and the most a player may bid: $1 stays put aside for each other empty spot */
-  function room4(val,p){ return Math.max(0,(Number(val.spots)||99)-rawOwned(p).length); }
-  function maxBid(val,p){ const gap=room4(val,p); return gap?(Number(p.cash)||0)-(val.spots?gap-1:0):0; }
+  /* a full team can't buy any more */
+  function full(val,p){ return !!val.cap && rawOwned(p).length>=val.cap; }
+  function maxBid(val,p){ return full(val,p)?0:Number(p.cash)||0; }
   /* players whose screen hasn't confirmed it is showing this round yet */
   function missing(val){ return seatList(val).filter(p=>(val.here||{})[p.uid]!==val.round); }
 
@@ -8492,16 +8489,6 @@ function warmPortraits(list){
     if(val.bidder) return ids.every(id=>id===val.bidder || isOut(val,id,i));
     return ids.every(id=>isOut(val,id,i));
   }
-  /* Empty spots at the end go to the heroes nobody bought, weakest first, one each in turn. */
-  function fillTeams(val,lot){
-    if(!val.spots) return;
-    const seats=seatList(val), taken=new Set(seats.flatMap(p=>rawOwned(p).map(h=>h.name)));
-    const rest=lot.filter(h=>h&&!taken.has(h.name)).sort((a,b)=>power(fullHero(a))-power(fullHero(b))||(a.name<b.name?-1:1));
-    for(let given=true;given&&rest.length;){
-      given=false;
-      seats.forEach(p=>{ if(!room4(val,p)||!rest.length) return; const owned=rawOwned(p); owned.push({name:rest.shift().name,price:0,free:true}); val.players[p.uid].owned=owned; p.owned=owned; given=true; });
-    }
-  }
   function closeLot(val){
     const lot=lotList(val), i=val.index||0, hero=lot[i], now=srvNow();
     if(hero && val.bidder && val.players && val.players[val.bidder]){
@@ -8519,7 +8506,7 @@ function warmPortraits(list){
     const anyoneCanBid=Object.values(val.players||{}).some(p=>maxBid(val,p)>=1);
     if(next>=lot.length || !anyoneCanBid){
       val.status="done"; val.endsAt=0; val.finishedAt=now;
-      fillTeams(val,lot);
+      val.unsold=anyoneCanBid?0:lot.length-next;
     }
     else { val.index=next; val.openAt=now; val.endsAt=now+GAP+CLOCK; }
     return val;
@@ -8599,8 +8586,7 @@ function warmPortraits(list){
     $("aucLive").style.display="none";
     $("aucTitle").textContent="AUCTION · "+String(val.universe||league()).toUpperCase();
     const seats=seatList(val);
-    const deal=seats.length>1?plan(seats.length,pool().length):null;
-    $("aucLobbyStatus").textContent="Room "+code+" · "+seats.length+"/4 · "+(val.universe||"")+(deal&&iAmHost?" · "+deal.spots+" heroes and $"+deal.cash+" each":"");
+    $("aucLobbyStatus").textContent="Room "+code+" · "+seats.length+"/4 · "+(val.universe||"");
     $("aucSeats").innerHTML=seats.map((p,n)=>`<div class="auc-seat ${p.uid===uid?"me":""}"><span class="auc-paddle">${n+1}</span><b>${esc(p.name)}</b><span>${p.uid===val.hostUid?"HOST":"PLAYER"}${val.round&&(val.here||{})[p.uid]!==val.round?" · RECONNECTING":""}</span></div>`).join("") || "<div class='auc-note'>Waiting for players.</div>";
     const start=$("aucStart");
     const stale=staleSeats(val);
@@ -8619,7 +8605,7 @@ function warmPortraits(list){
      show.power: each hero's power (only once the auction is over) */
   function chips(owned,show){
     show=show||{};
-    return (owned||[]).map(h=>`<div class="auc-chip">${img(h)}<span>${esc(h.name)}</span>${show.power?`<strong class="auc-chip-power">${Number(h.power)||0} PWR</strong>`:""}${show.price&&h.price!=null?`<em>${h.free?"Free":"$"+(Number(h.price)||0)}</em>`:""}</div>`).join("");
+    return (owned||[]).map(h=>`<div class="auc-chip">${img(h)}<span>${esc(h.name)}</span>${show.power?`<strong class="auc-chip-power">${Number(h.power)||0} PWR</strong>`:""}${show.price&&h.price!=null?`<em>$${Number(h.price)||0}</em>`:""}</div>`).join("");
   }
   function showSold(val){
     const s=val.lastSale;
@@ -8641,17 +8627,17 @@ function warmPortraits(list){
     const jewel=winners.length?ownedList(winners[0].p).slice().sort((a,b)=>(b.power||0)-(a.power||0))[0]:null;
     const topSale=all.slice().sort((a,b)=>(b.price||0)-(a.price||0))[0];
     const steal=all.filter(h=>h.price>0).sort((a,b)=>(b.power/b.price)-(a.power/a.price))[0];
-    const sold=all.filter(h=>!h.free).length;
+    const sold=all.length;
     const title=!winners.length?"NO ONE TAKES THE CROWN":winners.length>1?winners.map(r=>esc(r.p.name)).join(" &amp; ")+" SHARE THE CROWN":esc(winners[0].p.name)+" WINS THE AUCTION";
     fin.innerHTML=`
       <div class="auc-fin-head">
         <svg class="auc-gavel" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="8" width="26" height="14" rx="3" transform="rotate(35 33 15)"/><path d="M28 24L12 46"/><path d="M8 56h30"/></g></svg>
         <div class="auc-fin-kicker">THE GAVEL FALLS</div>
         <div class="auc-fin-title">${title}</div>
-        <div class="auc-fin-sub">${sold} heroes bought. The strongest team wins.</div>
-        ${all.length>sold?`<div class="auc-fin-sub">${all.length-sold===1?"1 empty spot was":(all.length-sold)+" empty spots were"} filled with leftover heroes.</div>`:""}
+        <div class="auc-fin-sub">${sold} of ${lotList(val).length} heroes sold. The most total power wins.</div>
+        ${val.unsold?`<div class="auc-fin-sub">Nobody could buy any more, so the last ${val.unsold===1?"hero":val.unsold+" heroes"} went unsold.</div>`:""}
       </div>
-      ${jewel?`<div class="auc-jewel"><div class="auc-jewel-pic">${img(jewel)}</div><div><div class="auc-label">CROWN JEWEL</div><div class="auc-jewel-name">${esc(jewel.name)}</div><div class="auc-fin-sub">${jewel.power} power · ${jewel.free?"free for":`bought for $${jewel.price||0} by`} ${esc(winners[0].p.name)}</div></div></div>`:""}
+      ${jewel?`<div class="auc-jewel"><div class="auc-jewel-pic">${img(jewel)}</div><div><div class="auc-label">CROWN JEWEL</div><div class="auc-jewel-name">${esc(jewel.name)}</div><div class="auc-fin-sub">${jewel.power} power · bought for $${jewel.price||0} by ${esc(winners[0].p.name)}</div></div></div>`:""}
       <div class="auc-podium">${ranked.map(r=>`<div class="auc-pod ${r.place===1&&r.power>0?"first":""} ${r.p.uid===uid?"me":""}">
           <div class="auc-medal p${r.place}">${PLACE[r.place]||r.place+"TH"}</div>
           <b>${esc(r.p.name)}${r.p.uid===uid?" (YOU)":""}</b>
@@ -8720,7 +8706,7 @@ function warmPortraits(list){
       $("aucStage").style.display="";
       $("aucFinale").style.display="none"; $("aucFinale").dataset.key="";
       $("aucTitle").textContent="AUCTION · "+(val.universe||"").toUpperCase();
-      $("aucLiveStatus").textContent="Lot "+(i+1)+" / "+lot.length+(val.spots?" · Everyone fills "+val.spots+" spots":"");
+      $("aucLiveStatus").textContent="Lot "+(i+1)+" / "+lot.length;
       warm(val);
       if(val.gather){ paintGather(val); }else{
       $("aucPlaque").textContent="LOT "+String(i+1).padStart(2,"0");
@@ -8735,16 +8721,16 @@ function warmPortraits(list){
       const btn=$("aucBidBtn");
       btn.style.display="inline-block";
       const iPassed=!!(val.passes && val.passes[uid]===i);
-      const most=me?maxBid(val,me):0, full=!!me && !room4(val,me), broke=!!me && most<next;
+      const most=me?maxBid(val,me):0, isFull=!!me && full(val,me), broke=!!me && most<next;
       const opening=srvNow()<(Number(val.openAt)||0)+GAP;
-      btn.textContent=opening?"NEXT LOT…":mineBid?"YOU ARE HIGH":iPassed?"PASSED":full?"TEAM FULL":broke?(Number(me.cash)>=next?"KEEP $1 PER SPOT":"OUT OF CASH"):(bid?"RAISE $"+next:"BID $1");
+      btn.textContent=opening?"NEXT LOT…":mineBid?"YOU ARE HIGH":iPassed?"PASSED":isFull?"TEAM FULL":broke?"OUT OF CASH":(bid?"RAISE $"+next:"BID $1");
       btn.disabled=opening || !(me && most>=next && val.bidder!==uid && val.status==="live" && !iPassed);
       clearTimeout(paintLive.openTimer);
       if(opening) paintLive.openTimer=setTimeout(()=>{ if(room && room.status==="live" && (room.index||0)===i) paintLive(room); }, (Number(val.openAt)||0)+GAP-srvNow()+30);
       btn.classList.toggle("mine",mineBid);
       const passBtn=$("aucPassBtn");
-      passBtn.style.display="inline-block"; passBtn.disabled=opening||iPassed||mineBid||full;
-      $("aucMine").innerHTML="CASH $"+(me?Number(me.cash)||0:0)+(me&&val.spots?`<small>${full?"Your team is full. Watch the rest.":`${rawOwned(me).length} of ${val.spots} spots filled. You can bid up to $${Math.max(0,most)}.`}</small>`:"");
+      passBtn.style.display="inline-block"; passBtn.disabled=opening||iPassed||mineBid||isFull;
+      $("aucMine").innerHTML="CASH $"+(me?Number(me.cash)||0:0)+(me&&val.cap?`<small>${isFull?`Your team is full at ${val.cap}. Watch the rest.`:`You own ${rawOwned(me).length} of up to ${val.cap} heroes.`}</small>`:"");
       }
     }
     showSold(val);
@@ -8755,7 +8741,7 @@ function warmPortraits(list){
       const label=finished?(PLACE[r.place]||(r.place+"TH")):"PADDLE "+(seats.indexOf(r.p)+1);
       const bidding=!finished && val.bidder===r.p.uid;
       const passed=!finished && val.passes && val.passes[r.p.uid]===i;
-      return `<div class="auc-seat ${r.p.uid===uid?"me":""} ${finished&&r.place===1?"lead":""} ${bidding?"bidding":""}"><div class="auc-place">${label}${r.p.uid===uid?" · YOU":""}${finished?" · "+r.power+" POWER":""}</div><b>${esc(r.p.name)}</b>${finished||!val.spots?"":`<div class="auc-seat-cash">${rawOwned(r.p).length} of ${val.spots} heroes</div>`}${finished?"":`<div class="auc-seat-cash">${r.p.uid===uid?"$"+(Number(r.p.cash)||0)+(bidding||passed?" · ":""):""}${bidding?"HIGH BID":passed?"PASSED":(r.p.uid===uid?"":"&nbsp;")}</div>`}<div class="auc-owned">${chips(ownedList(r.p),{price:finished||r.p.uid===uid, power:finished})}</div></div>`;
+      return `<div class="auc-seat ${r.p.uid===uid?"me":""} ${finished&&r.place===1?"lead":""} ${bidding?"bidding":""}"><div class="auc-place">${label}${r.p.uid===uid?" · YOU":""}${finished?" · "+r.power+" POWER":""}</div><b>${esc(r.p.name)}</b>${finished?"":`<div class="auc-seat-cash">${r.p.uid===uid?"$"+(Number(r.p.cash)||0)+(bidding||passed?" · ":""):""}${bidding?"HIGH BID":passed?"PASSED":(r.p.uid===uid?"":"&nbsp;")}</div>`}<div class="auc-owned">${chips(ownedList(r.p),{price:finished||r.p.uid===uid, power:finished})}</div></div>`;
     }).join("");
     room=val;
   }
@@ -8841,15 +8827,15 @@ function warmPortraits(list){
     if(!roomRef||!iAmHost) return;
     if(room && staleSeats(room).length) return;
     const picks=[], seats=seatList(room);
-    const bag=pool().slice(), deal=plan(seats.length,bag.length);
-    while(picks.length<deal.lots && bag.length){
+    const bag=pool().slice();
+    while(picks.length<LOTS && bag.length){
       picks.push(slim(bag.splice(Math.floor(Math.random()*bag.length),1)[0]));
     }
     if(picks.length<5){ $("aucLobbyStatus").textContent="Not enough heroes in this universe."; return; }
     const now=srvNow(), up={
-      status:"live", lot:picks, spots:deal.spots, round:now, here:{[uid]:now}, gather:now+GATHER, index:0, bid:0, bidder:"", passes:{}, lastSale:null, bidStamp:0, finishedAt:0, openAt:0, endsAt:0, universe:league()
+      status:"live", lot:picks, cap:limit(seats.length), unsold:0, round:now, here:{[uid]:now}, gather:now+GATHER, index:0, bid:0, bidder:"", passes:{}, lastSale:null, bidStamp:0, finishedAt:0, openAt:0, endsAt:0, universe:league()
     };
-    seats.forEach(p=>{ up["players/"+p.uid+"/cash"]=deal.cash; });
+    seats.forEach(p=>{ up["players/"+p.uid+"/cash"]=CASH; });
     await roomRef.update(up);
   }
   async function rematch(){
@@ -8857,7 +8843,7 @@ function warmPortraits(list){
     await roomRef.transaction(val=>{
       if(!val || val.status!=="done") return val;
       Object.values(val.players||{}).forEach(p=>{ p.cash=0; p.owned=[]; });
-      val.round=srvNow(); val.here={[uid]:val.round}; val.gather=0; val.spots=0;
+      val.round=srvNow(); val.here={[uid]:val.round}; val.gather=0; val.unsold=0;
       val.status="lobby"; val.lot={}; val.index=0; val.bid=0; val.bidder=""; val.passes={}; val.lastSale=null; val.endsAt=0; val.bidStamp=0; val.finishedAt=0; val.openAt=0;
       return val;
     });
