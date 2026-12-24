@@ -769,8 +769,8 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 /* ---- mode launcher ---- */
 #perfectHeroLauncher{display:none;max-width:none!important;margin:0 0 16px;padding:0;border:0;background:none;box-shadow:none}
-#perfectHeroLauncher.show{display:grid;grid-template-columns:3fr 3fr 5fr;gap:10px}
-#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:4.2fr 3fr 5fr}
+#perfectHeroLauncher.show{display:grid;grid-template-columns:3fr 4fr 5fr;gap:10px}
+#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:4fr 4fr 5fr}
 .ml-group{min-width:0;margin:0;padding:10px;border:var(--bd);border-radius:var(--r);background:var(--pan);box-shadow:var(--sh)}
 .ml-group h2{margin:0 0 8px 2px;font:700 14px "Outfit",sans-serif;color:#fff}
 .ml-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
@@ -788,6 +788,32 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .mix-row button[data-uni="all"][aria-pressed="true"]{background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8);border-color:transparent;background-origin:border-box}
 .mix-row button:focus-visible{outline:3px solid #fff;outline-offset:2px}.mix-row button:disabled{cursor:not-allowed}.mix-row button:disabled[aria-pressed="false"]{opacity:.45}
 @media(hover:hover){.mix-row button:hover:not(:disabled):not([aria-pressed="true"]){border-color:var(--u1)}}
+.mix{grid-template-columns:auto 1fr auto}
+.mix-friend{min-height:44px;margin:-4px 0;padding:4px 18px;border:0;border-radius:999px;background:#fff;color:#14141c;font:700 15px/1.1 "Outfit",sans-serif;cursor:pointer;align-self:center}
+.mix-friend:focus-visible,#buildOnline button:focus-visible,#buildOnline input:focus-visible,.bo-bar button:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.mix.versus>:not(.bo-bar){display:none}
+.bo-bar{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;gap:4px 14px;align-items:center;color:#fff;font:500 15px/1.3 "Outfit",sans-serif}
+.bo-bar[hidden],#buildOnline[hidden],#buildOnline [hidden]{display:none}
+.bo-bar div{min-width:0}.bo-bar b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;font-weight:800}.bo-bar span{color:rgba(255,255,255,.8)}
+.bo-bar i{display:block;height:8px;margin-top:5px;border-radius:99px;background:linear-gradient(#4cc3ff,#4cc3ff) 0 0/calc(var(--p)*100%) 100% no-repeat rgba(255,255,255,.16)}
+.bo-bar .foe{text-align:right}.bo-bar .foe i{background:linear-gradient(#ff8a3d,#ff8a3d) 100% 0/calc(var(--p)*100%) 100% no-repeat rgba(255,255,255,.16)}
+.bo-bar em{font:900 22px/1 "Anton",Impact,sans-serif;font-style:normal}
+.bo-bar p{grid-column:1/3;margin:6px 0 0;font-size:14px}.bo-bar button{justify-self:end;min-height:40px;margin-top:6px;padding:4px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:600 14px "Outfit",sans-serif;cursor:pointer}
+#buildGame.versus #resetBtn,#buildGame.versus #arenaFromComplete{display:none}
+#buildOnline{position:fixed;inset:0;z-index:99970;overflow:auto;overscroll-behavior:contain;padding:18px 12px 40px;background:rgba(4,6,12,.9)}
+.bo-box{max-width:640px;margin:0 auto;padding:18px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:#10121d;color:#fff;font:400 16px/1.45 "Outfit",sans-serif}
+.bo-box p{margin:0 0 12px;color:rgba(255,255,255,.84)}.bo-box h3{margin:0 0 2px;font:700 18px/1.3 "Outfit",sans-serif;color:#fff}
+.bo-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bo-top h2{flex:1;margin:0;font:400 32px/1 "Anton",Impact,sans-serif;color:#fff}
+#boClose{min-height:44px;padding:4px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font:600 15px "Outfit",sans-serif;cursor:pointer}
+.bo-box label{display:block;margin-bottom:5px;font-weight:600}.bo-box input{width:100%;min-height:48px;padding:8px 14px;border:2px solid rgba(255,255,255,.3);border-radius:12px;background:#05060c;color:#fff;font:600 17px "Outfit",sans-serif}
+.bo-box input::placeholder{color:rgba(255,255,255,.55);opacity:1}#boCode{text-transform:uppercase;letter-spacing:.08em}#boCode::placeholder{text-transform:none;letter-spacing:0}
+.bo-part{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}.bo-part .mix-row{grid-template-columns:repeat(4,minmax(0,1fr))}.bo-part .mix-row button{font-size:clamp(12.5px,3.7vw,15px);padding:4px 1px}
+.bo-go{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(100deg,#d91c5c,#7a3cff 55%,#1f6fe8);color:#fff;font:700 18px "Outfit",sans-serif;cursor:pointer}
+.bo-join{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:8px}.bo-join .bo-go{width:auto;min-width:110px;margin:0}
+#boWait{text-align:center;padding:14px 0}#boRoom{display:block;margin:4px 0 14px;font:400 56px/1.1 "Anton",Impact,sans-serif;letter-spacing:.14em;user-select:all;-webkit-user-select:all}
+#boStatus{min-height:1.45em;margin:14px 0 0;font-weight:600}
+#tournamentFinal.duel #finalSummary{margin-inline:auto;text-align:center}
+#tournamentRounds .round.duel{grid-template-columns:1fr auto}
 #buildGame .card{border:var(--bd);border-radius:var(--r);background:var(--pan);box-shadow:var(--sh);padding:14px}
 #buildGame .left{position:sticky;top:12px}
 .reveal{position:relative;overflow:hidden;border-radius:calc(var(--r)*.7);background:#05060c}
@@ -951,7 +977,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   #perfectHeroLauncher.show{gap:7px;margin-bottom:10px}.ml-group{padding:8px}.ml-group h2{margin-bottom:6px;font-size:13px}
   .ml-row{gap:5px}#perfectHeroLauncher .ml-row button{min-height:50px;font-size:12px!important;padding:4px 3px}
   /* the hero and the spin button stay on screen while you pick a slot further down */
-  .mix{padding:9px 10px;margin-bottom:9px;grid-template-columns:1fr}.mix-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.mix-row button{font-size:clamp(12.5px,3.7vw,14px);padding:4px 1px}
+  .mix{padding:9px 10px;margin-bottom:9px;grid-template-columns:1fr auto}.mix>p{grid-row:2}.mix-friend{grid-row:1/3;grid-column:2;padding:4px 14px;margin:0}.mix-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.mix-row button{font-size:clamp(12.5px,3.7vw,14px);padding:4px 1px}
   #buildGame{display:block}#buildGame .card{padding:10px}#buildGame .board{margin-top:9px}
   #buildGame .left{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:7px;background:linear-gradient(var(--pan),var(--pan)),#07070d}
   #buildGame.finished .left{position:static}
@@ -1026,14 +1052,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 </header>
 <div id="perfectHeroLauncher" data-uni="all">
   <section class="ml-group g-solo"><h2>Solo</h2><div class="ml-row"><button type="button" id="doomsdayMarvel" aria-label="Doomsday, limited time Marvel mode">Doomsday</button><button type="button" id="perfectHeroOpen"></button><button type="button" id="heroTeamOpen"></button><button type="button" id="arenaOpen"></button></div></section>
-  <section class="ml-group g-online"><h2>Online</h2><div class="ml-row"><button type="button" id="pvpOpen"></button><button type="button" id="arenaOnlineOpen"></button><button type="button" id="auctionOpen"></button></div></section>
+  <section class="ml-group g-online"><h2>Online</h2><div class="ml-row"><button type="button" id="buildOnlineOpen">Build 1V1</button><button type="button" id="pvpOpen"></button><button type="button" id="arenaOnlineOpen"></button><button type="button" id="auctionOpen"></button></div></section>
   <section class="ml-group g-duo"><h2>2v2</h2><div class="ml-row"><button type="button" id="duoDraftOpen"></button><button type="button" id="duoBlindOpen"></button><button type="button" id="duoRelayOpen"></button><button type="button" id="duoStealOpen"></button><button type="button" id="duoCaptainOpen"></button></div></section>
   <div hidden><button type="button" id="perfectHeroDcOpen">PERFECT HERO — DC</button><button type="button" id="heroTeamDcOpen">HERO TEAM — DC</button><button type="button" id="pvpDcOpen">1V1 ONLINE — DC</button><button type="button" id="perfectHeroAnimeOpen">PERFECT HERO — ANIME</button><button type="button" id="heroTeamAnimeOpen">HERO TEAM — ANIME</button><button type="button" id="pvpAnimeOpen">1V1 ONLINE — ANIME</button><button type="button" id="perfectHeroGamingOpen">PERFECT HERO — GAMING</button><button type="button" id="heroTeamGamingOpen">HERO TEAM — GAMING</button><button type="button" id="pvpGamingOpen">1V1 ONLINE — GAMING</button><button type="button" id="perfectHeroComicsOpen">PERFECT HERO — COMICS</button><button type="button" id="heroTeamComicsOpen">HERO TEAM — COMICS</button><button type="button" id="pvpComicsOpen">1V1 ONLINE — COMICS</button><button type="button" id="perfectHeroCartoonsOpen">PERFECT HERO — CARTOONS</button><button type="button" id="heroTeamCartoonsOpen">HERO TEAM — CARTOONS</button><button type="button" id="pvpCartoonsOpen">1V1 ONLINE — CARTOONS</button><button type="button" id="perfectHeroFantasyOpen">PERFECT HERO — FANTASY</button><button type="button" id="heroTeamFantasyOpen">HERO TEAM — FANTASY</button><button type="button" id="pvpFantasyOpen">1V1 ONLINE — FANTASY</button><button type="button" id="perfectHeroAllOpen">PERFECT HERO — ALL</button><button type="button" id="heroTeamAllOpen">HERO TEAM — ALL</button><button type="button" id="pvpAllOpen">1V1 ONLINE — ALL</button></div>
 </div>
 <main class="game" id="buildGame" data-uni="all">
 <section class="mix" id="mix" aria-labelledby="mixHead">
-  <h2 id="mixHead">Universes in this build</h2><p>Tap as many as you like to mix them.</p>
+  <h2 id="mixHead">Universes in this build</h2><p>Tap as many as you like to mix them.</p><button type="button" class="mix-friend" id="mixFriend">Play a friend</button>
   <div class="mix-row"><button type="button" data-mix="All" data-uni="all" aria-pressed="true">All</button><button type="button" data-mix="Marvel" data-uni="marvel" aria-pressed="false">Marvel</button><button type="button" data-mix="DC" data-uni="dc" aria-pressed="false">DC</button><button type="button" data-mix="Anime" data-uni="anime" aria-pressed="false">Anime</button><button type="button" data-mix="Gaming" data-uni="gaming" aria-pressed="false">Gaming</button><button type="button" data-mix="Comics" data-uni="comics" aria-pressed="false">Comics</button><button type="button" data-mix="Cartoons" data-uni="cartoons" aria-pressed="false">Cartoons</button><button type="button" data-mix="Fantasy" data-uni="fantasy" aria-pressed="false">Fantasy</button></div>
+  <div class="bo-bar" id="boBar" aria-live="polite" hidden></div>
 </section>
 <section class="card left" aria-label="Hero reel">
   <div class="reveal" id="reveal" data-uni="all">
@@ -1084,6 +1111,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     <p>Pick one universe, a few or all of them, then spin. Your first spin locks them in for the build. The universe buttons at the top of the page still choose the universe for every other mode.</p>
     <p>Each hero goes into one open slot, for good, and is used once. Ratings stay hidden until you place them. Then you see the score and the best slot you had open.</p>
     <p>Weakness is a vulnerability rating, so a low number is good. You get one character respin, plus one universe respin when more than one universe is in play.</p>
+    <p>Play a friend starts an online match. You both build from the same universes, and then your two heroes fight each other.</p>
   </details>
 </section>
 </main>
@@ -1253,9 +1281,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
     <div class="changelog-entry current">
 <div class="changelog-entry-head"><div class="changelog-version">V12.7.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
-<div class="changelog-subtitle">Mix Your Universes</div>
+<div class="changelog-subtitle">Mix Universes, Build 1V1 and a New Arena</div>
 <ul>
 <li><b>Pick any universes for your build:</b> tap Marvel and DC, or Marvel, Anime and Fantasy, or any mix you like. The new row is right above the reel.</li>
+<li><b>Build 1V1:</b> play the main game online. You and a friend build from the same universes, then your two heroes fight five rounds.</li>
+<li><b>Arena 1V1 and Arena Online:</b> the hero you made now does the fighting, and the fight plays out by itself with no offense or defense to pick.</li>
+<li><b>Arena respins:</b> one character respin and one universe respin per build, and the hero you just placed stays in the picture.</li>
+<li><b>Arena on desktop:</b> the reel and your build sit side by side, so it all fits on one screen</li>
+<li><b>Mystery Hero clues:</b> every guess now compares universe, sex, level, type and the year they first appeared. Green is right and yellow is close.</li>
+<li><b>Mystery Hero picture:</b> it starts brighter and less blurry, and every miss clears it up a lot more. There are three new hints, and color still opens on guess 5.</li>
 <li><b>Even chances:</b> every universe in your mix comes up equally often, even the smaller ones.</li>
 <li><b>Universe respin</b> now works in any mix, and swaps to another universe you picked.</li>
 </ul>
@@ -1788,6 +1822,19 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   </div>
 </div>
 
+<div id="buildOnline" role="dialog" aria-modal="true" aria-labelledby="boTitle" hidden>
+  <div class="bo-box">
+    <div class="bo-top"><h2 id="boTitle">Build 1V1</h2><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button><button type="button" id="boClose">Close</button></div>
+    <div id="boSetup">
+      <p>You and a friend each build a hero from the same universes. When you're both done, your two heroes fight five rounds.</p>
+      <label for="boName">Your name</label><input id="boName" maxlength="12" autocomplete="nickname" placeholder="Player">
+      <div class="bo-part"><h3>Start a match</h3><p>Pick the universes you'll both build from.</p><div class="mix-row"><button type="button" data-mix="All" data-uni="all" aria-pressed="true">All</button><button type="button" data-mix="Marvel" data-uni="marvel" aria-pressed="false">Marvel</button><button type="button" data-mix="DC" data-uni="dc" aria-pressed="false">DC</button><button type="button" data-mix="Anime" data-uni="anime" aria-pressed="false">Anime</button><button type="button" data-mix="Gaming" data-uni="gaming" aria-pressed="false">Gaming</button><button type="button" data-mix="Comics" data-uni="comics" aria-pressed="false">Comics</button><button type="button" data-mix="Cartoons" data-uni="cartoons" aria-pressed="false">Cartoons</button><button type="button" data-mix="Fantasy" data-uni="fantasy" aria-pressed="false">Fantasy</button></div><button type="button" class="bo-go" id="boCreate">Create room</button></div>
+      <div class="bo-part"><h3>Join a friend</h3><div class="bo-join"><input id="boCode" maxlength="6" placeholder="Room code" aria-label="Room code" autocapitalize="characters" autocomplete="off"><button type="button" class="bo-go" id="boJoin">Join</button></div></div>
+    </div>
+    <div id="boWait" hidden><p>Send this code to your friend:</p><b id="boRoom"></b><p>You'll both build from <span id="boMix"></span>. The match starts as soon as they join.</p></div>
+    <p id="boStatus" aria-live="polite"></p>
+  </div>
+</div>
 <div class="tournament-overlay" id="tournamentOverlay" data-uni="all">
   <div class="tournament-modal" role="dialog" aria-modal="true" aria-labelledby="tournamentTitle">
     <div class="tournament-header">
@@ -3186,6 +3233,8 @@ function availableHeroes(){
 const SLOT_HINT={Build:"Size and physique",Strength:"Raw power",Speed:"Movement and reactions",Durability:"Taking hits",Combat:"Fighting skill","Battle IQ":"Tactics mid-fight",Intelligence:"Planning and science",Leadership:"Command and morale",Stamina:"Keeping it up",Powers:"Power set",Magic:"Magical ability",Hax:"Rule-breaking abilities",Weakness:"Lower is better here"};
 const mainFx=(fn,...a)=>{const m=window.BAS_MAIN;if(m&&m[fn])m[fn](...a);};
 let selectedSlot=null,justPlaced=null,finishTimer=0;
+// during an online match, runs that step of it and says so; otherwise does nothing
+const match=(step,...a)=>{const m=window.BAS_BUILD1;if(!m||!m.live())return false;m[step](...a);return true;};
 
 function tierName(avg){return avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";}
 function render(){
@@ -3239,7 +3288,7 @@ function universeChoices(pool){
   const available=new Set(pool.map(heroCategory));
   return order.filter(x=>available.has(x));
 }
-function updateFilterButtons(){document.querySelectorAll(".mode,#mix button").forEach(b=>b.disabled=filterLocked);}
+function updateFilterButtons(){document.querySelectorAll(".mode,#mix [data-mix]").forEach(b=>b.disabled=filterLocked);}
 function updateRespinButtons(){
   const u=$("universeRespinBtn"),c=$("characterRespinBtn"),all=buildUni()==="All";
   u.hidden=!all;c.classList.toggle("wide",!all);
@@ -3269,6 +3318,7 @@ function easedRun(spinId,count,ms,move,step,done){
 }
 function animateHeroSpin(finalHero,pool,animateUniverse=true){
   {const u=portraitData(finalHero);if(u&&!u.startsWith("data:"))new Image().src=u;} // the hero being landed on loads first
+  match("push",finalHero.name);
   const spinId=++spinRunId,calm=!!(window.BAS_MAIN&&BAS_MAIN.calm);
   spinning=true;$("spinBtn").disabled=true;updateRespinButtons();
   const reveal=$("reveal"),strip=$("reelStrip");
@@ -3344,7 +3394,7 @@ function place(cat){
   $("spinBtn").disabled=false;
   updateRespinButtons();
   render();justPlaced=null;
-  if(categories.every(c=>board[c]))finish();
+  if(categories.every(c=>board[c]))finish();else match("push");
 }
 function resetBoard(){
   clearTimeout(finishTimer);
@@ -3367,6 +3417,8 @@ function finish(){
   $("complete").classList.add("show");$("finalScore").textContent=avg;$("finalTier").textContent=`${tierName(avg)} build`;
   $("message").textContent=`Your hero is complete: ${me.name}. The tournament is about to start.`;
   mainFx("pulse",1);mainFx("sfx","done");
+  $("replayTournament").textContent=match("done")?"Watch the fight":"Enter the tournament";
+  if(window.BAS_BUILD1&&BAS_BUILD1.live())return;
   if(window.arenaPending && typeof window.startArenaFight==="function"){
     finishTimer=setTimeout(()=>window.startArenaFight(),350);
   }else{
@@ -3725,9 +3777,10 @@ function showRound(){
   $("customFighterAvatar").classList.add("custom-build-avatar");
   $("customFighterName").textContent=me.name;
   $("customBuildLabel").textContent=`Your build, ${me.avg} overall`;
-  $("opponentAvatar").innerHTML=`<img src="${portraitData(r.opponent)}" alt="${escapeHtml(r.opponent.name)}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="repairPortrait(this)">`;
+  $("opponentAvatar").innerHTML=r.opponent.pic||`<img src="${portraitData(r.opponent)}" alt="${escapeHtml(r.opponent.name)}" data-hero-name="${escapeHtml(r.opponent.name)}" onerror="repairPortrait(this)">`;
   $("opponentName").textContent=r.opponent.name;
-  $("opponentBuildLabel").textContent=`${heroSourceLabel(r.opponent)}, ${Math.round(heroOverall(r.opponent))} overall`;
+  $("opponentAvatar").classList.toggle("custom-build-avatar",!!r.opponent.pic);
+  $("opponentBuildLabel").textContent=r.opponent.label||`${heroSourceLabel(r.opponent)}, ${Math.round(heroOverall(r.opponent))} overall`;
   $("theirScoreName").textContent=r.opponent.name;
   $("scenarioName").textContent=r.scenario.name;
   $("scenarioDesc").textContent=r.scenario.desc;
@@ -3761,6 +3814,9 @@ function revealBattle(){
   setTimeout(()=>mainFx("sfx",r.result==="WIN"?"win":r.result==="LOSS"?"lose":"draw"),330);
 }
 function finalTournament(){
+  $("tournamentFinal").classList.toggle("duel",!!tournamentState.duel);
+  if(tournamentState.duel){BAS_BUILD1.final();return;}
+  $("newBuildFromTournament").textContent="New build";$("newBuildFromTournament").disabled=false;
   const t=tournamentState,w=t.rounds.filter(r=>r.result==="WIN").length,l=t.rounds.filter(r=>r.result==="LOSS").length,d=t.rounds.filter(r=>r.result==="DRAW").length;
   const avg=safeStat(t.avg,0),margin=Math.round(t.rounds.reduce((a,r)=>a+Math.abs(r.ours-r.theirs),0)/t.rounds.length);
   const score=Math.round(Math.max(0,Math.min(100,avg*.55+w*8+d*4-margin*.20)));
@@ -3777,8 +3833,7 @@ function finalTournament(){
   document.querySelector(".tournament-modal").scrollTop=0;
   mainFx("pulse",1);mainFx("sfx",w>=3?"done":w>=1?"draw":"lose");
 }
-function runTournament(avg){
-  const scenarios=[
+const SCENARIOS=[
     {name:"Close-Quarters Chaos",desc:"No distance and no setup. Technique, strength, reactions, toughness and the ability to win exchanges decide the fight.",tags:["COMBAT","STRENGTH","DURABILITY"],w:{Strength:4,Speed:2,Durability:3,Combat:5,"Battle IQ":3}},
     {name:"Blitz Protocol",desc:"The opening seconds matter most. Speed only matters if it can be converted into a decisive attack before the opponent settles in.",tags:["SPEED","COMBAT","BATTLE IQ"],w:{Speed:5,"Battle IQ":3,Combat:4,Hax:2,Durability:2}},
     {name:"Last One Standing",desc:"The fight keeps going until someone breaks. Endurance, recovery, durability and resistance to exploitable weaknesses are heavily tested.",tags:["STAMINA","DURABILITY","RESILIENCE"],w:{Durability:5,Stamina:5,Strength:2,Weakness:2}},
@@ -3792,9 +3847,10 @@ function runTournament(avg){
     {name:"Unbreakable Defense",desc:"The objective is simple: survive everything the opponent can throw at you. Durability, stamina, recovery and reliable defenses are paramount.",tags:["DURABILITY","STAMINA","SURVIVAL"],w:{Durability:5,Stamina:5,Weakness:3,Build:2,Powers:2}},
     {name:"Command War",desc:"Victory depends on turning individual strengths into a coordinated strategy. Leadership, intelligence, tactical awareness and consistency take center stage.",tags:["LEADERSHIP","INTELLIGENCE","BATTLE IQ"],w:{Leadership:5,Intelligence:4,"Battle IQ":5,Stamina:2,Powers:1}},
     {name:"Chaos Theory",desc:"The rules are deliberately unpredictable. Hax and versatility are valuable, but intelligence and the ability to adapt keep a team from falling apart.",tags:["HAX","VERSATILITY","ADAPTATION"],w:{Hax:4,Powers:3,Intelligence:3,"Battle IQ":3,Speed:2,Weakness:2}}
-  ];
+];
+function runTournament(avg){
   const rounds=[],excluded=new Set();
-  const shuffledScenarios=shuffleArray(scenarios).slice(0,5);
+  const shuffledScenarios=shuffleArray(SCENARIOS).slice(0,5);
   const safeAvg=safeStat(avg,buildOverall());
   for(let i=0;i<shuffledScenarios.length;i++){
     const scenario=shuffledScenarios[i];
@@ -3865,7 +3921,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&changelogOverlay.cl
 /* Puts these universes in the build and shows it. All seven is the same as All. */
 function setPicks(list){
   picks=new Set(list.length<MIX_UNIS.length?list:[]);
-  document.querySelectorAll("#mix button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mix==="All"?!picks.size:picks.has(b.dataset.mix))));
+  document.querySelectorAll("[data-mix]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mix==="All"?!picks.size:picks.has(b.dataset.mix))));
   $("buildGame").setAttribute("data-uni",buildUni().toLowerCase());$("tournamentOverlay").setAttribute("data-uni",buildUni().toLowerCase());tintReel();
   $("universeCurrent").textContent=picks.size?`Any of ${picks.size} universes`:"Any universe";
   $("heroMeta").textContent=pickNames()||"All characters";
@@ -3879,7 +3935,7 @@ function togglePick(u){
   const next=new Set(picks);if(!next.delete(u))next.add(u);
   setPicks([...next]);
 }
-document.querySelectorAll("#mix button").forEach(b=>b.addEventListener("click",()=>togglePick(b.dataset.mix)));
+document.querySelectorAll("[data-mix]").forEach(b=>b.addEventListener("click",()=>togglePick(b.dataset.mix)));
 function selectUniverse(btn){
   if(!btn||filterLocked)return;
   const f=btn.dataset.filter;
@@ -3905,13 +3961,13 @@ bindTap($("spinBtn"),spin);
 bindTap($("universeRespinBtn"),universeRespin);
 bindTap($("characterRespinBtn"),characterRespin);
 bindTap($("resetBtn"),resetBoard);
-bindTap($("replayTournament"),()=>{clearTimeout(finishTimer);runTournament(buildOverall());});
+bindTap($("replayTournament"),()=>{clearTimeout(finishTimer);if(match("fight"))return;runTournament(buildOverall());});
 $("arenaFromComplete").addEventListener("pointerdown",()=>clearTimeout(finishTimer));
 $("arenaFromComplete").addEventListener("click",()=>clearTimeout(finishTimer));
 bindTap($("startRoundBtn"),revealBattle);
 bindTap($("nextRoundBtn"),()=>{if(tournamentState.index<tournamentState.rounds.length-1){tournamentState.index++;showRound()}else finalTournament()});
 bindTap($("closeTournament"),()=>$("tournamentOverlay").classList.remove("show"));
-bindTap($("newBuildFromTournament"),()=>{ $("tournamentOverlay").classList.remove("show");resetBoard(); });
+bindTap($("newBuildFromTournament"),()=>{ if(tournamentState&&tournamentState.duel&&match("again"))return; $("tournamentOverlay").classList.remove("show");resetBoard(); });
 
 resetBoard();
 
@@ -5709,12 +5765,34 @@ function warmPortraits(list){
 .arena-modal .arena-fighter{bottom:22px}
 .arena-modal .arena-fighter img,.arena-modal .arena-ph{width:96px;height:120px;border-radius:14px;object-position:top;border:3px solid var(--you)}
 .arena-modal .arena-fighter.foe img,.arena-modal .arena-fighter.foe .arena-ph{border-color:var(--them)}
-.arena-modal .arena-fighter b{font-family:var(--uf);font-weight:400;font-size:16px}
-.arena-fighter.ok-hit img{animation:okShake .35s}
-.arena-fighter.ok-strike img{animation:okLunge .35s}
+.arena-modal .arena-fighter b{font-family:var(--uf);font-weight:400;font-size:17px;line-height:1.15}
+.arena-modal .arena-fighter small{display:block;margin-top:3px;font:500 13px/1.25 "Outfit",sans-serif;color:rgba(255,255,255,.82)}
+.arena-modal .arena-fighter .arena-ph{width:132px;height:132px;margin:0 auto 6px;overflow:hidden;background:#0a0d16}.arena-modal .arena-ph svg{display:block;width:100%;height:100%}
+.arena-modal{max-width:1040px}
+.arena-hero-pic i,.arena-ph i{display:grid;place-items:center;height:100%;font:400 84px/1 var(--uf);font-style:normal;color:var(--u1)}
+.arena-modal .arena-field{height:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:16px 8px;align-items:start;padding:14px 14px 18px}
+.arena-modal .ok-bars{position:static;grid-column:1/-1}.arena-modal .arena-fighter{position:static;width:auto;min-width:0}
+.arena-vs{align-self:center;font:400 30px/1 var(--uf);font-style:normal;color:#fff;opacity:.85}
+.arena-room{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0;font:500 15px "Outfit",sans-serif;color:rgba(255,255,255,.8)}
+.arena-room button,.arena-room input{min-height:46px;border-radius:999px;font:700 16px "Outfit",sans-serif}
+.arena-room button{padding:6px 24px;border:0;background:var(--u1);color:#fff;cursor:pointer}.arena-room #arenaJoin{background:#fff;color:#14141c}
+.arena-room input{width:140px;padding:6px 12px;border:2px solid rgba(255,255,255,.4);background:#05060c;color:#fff;text-align:center;text-transform:uppercase}.arena-room input::placeholder{color:rgba(255,255,255,.65);opacity:1;text-transform:none}
+.arena-lobby .arena-note{font-size:15px;color:rgba(255,255,255,.84)}
+.arena-modal .arena-slot[data-cat="Weakness"]{grid-column:1/-1}
+.arena-modal button:focus-visible,.arena-room input:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+@media(hover:hover){.arena-room button:hover,.arena-modal .arena-engage:not(:disabled):hover,.bo-go:hover,.mix-friend:hover{filter:brightness(1.15)}.arena-respins button:not(:disabled):hover,.bo-bar button:hover,#boClose:hover{background:rgba(255,255,255,.12)}.arena-modal .arena-slot.open:hover{background:#222940}.arena-modal .arena-slot.filled{cursor:default}.mix-friend:hover{background:#ffe9a8}}
+@media(max-width:800px){.arena-modal .arena-draft-grid{grid-template-columns:1fr 1fr}.arena-modal .arena-fighter .arena-ph{width:112px;height:112px}}
+@media(min-width:801px){.arena-modal{padding:18px 20px 22px}.arena-hero-pic{width:220px;height:280px}.arena-modal .arena-note{font-size:14px}.arena-modal .arena-slot b{font-size:12px;letter-spacing:.06em}.arena-modal .arena-slot span{font-size:14px}.arena-modal .arena-row{font-size:14px}
+  .arena-modal .arena-draft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arena-modal .arena-fighter .arena-ph{width:176px;height:176px}.arena-modal .arena-fighter b{font-size:22px}.arena-modal .arena-fighter small{font-size:15px}.arena-vs{font-size:48px}.arena-now{font-size:20px}.arena-now.end{font-size:26px}.arena-modal .arena-log{max-height:178px}}
+.arena-now{min-height:2.7em;margin:10px 0 8px;text-align:center;font:700 17px/1.35 "Outfit",sans-serif;color:#fff}.arena-now.end{font-size:21px}
+.arena-respins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arena-respins button{min-height:48px;padding:5px 6px;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:transparent;color:#fff;font:600 14px/1.25 "Outfit",sans-serif;cursor:pointer}
+.arena-respins small{display:block;font-weight:400;font-size:12.5px}.arena-respins button:disabled{opacity:.5;cursor:not-allowed}.arena-respins button[hidden]{display:none}.arena-respins button[hidden]+button,.arena-respins button:has(+[hidden]){grid-column:1/-1}
+.arena-fighter.ok-hit .arena-ph{animation:okShake .35s}
+.arena-fighter.ok-strike .arena-ph{animation:okLunge .35s}
+.arena-fighter.ok-out .arena-ph{filter:grayscale(1) brightness(.55)}
 @keyframes okShake{25%{transform:translateX(-6px)}50%{transform:translateX(6px);filter:brightness(1.8)}75%{transform:translateX(-3px)}}
 @keyframes okLunge{50%{transform:scale(1.12)}}
-.arena-fighter.foe.ok-strike img{animation:okLunge .35s}
 .arena-modal .arena-engage{background:var(--u1);color:#fff;font-family:var(--uf);font-weight:400;font-size:20px;letter-spacing:.08em;padding:12px 34px;border-radius:999px}
 [data-uni="comics"] .arena-engage,[data-uni="gaming"] .arena-engage{color:#0a0a0a}
 .arena-modal .arena-engage:disabled{opacity:.45}
@@ -7581,11 +7659,11 @@ function warmPortraits(list){
       <div class="ok-head-tools"><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button><button type="button" class="arena-close" id="arenaClose">CLOSE</button></div>
     </div>
     <div id="arenaLobby" class="arena-lobby" style="display:none">
-      <div class="arena-note">Create a room or join a friend. Both of you build 13 slots, then fight first to 11.</div>
-      <div class="arena-tactics">
-        <button type="button" id="arenaCreate">CREATE ROOM</button>
-        <input id="arenaJoinCode" maxlength="6" placeholder="CODE" style="width:90px;text-align:center;text-transform:uppercase">
-        <button type="button" id="arenaJoin">JOIN</button>
+      <div class="arena-note">Create a room or join a friend. You each build a hero, then the two heroes fight on their own. First to 11 wins.</div>
+      <div class="arena-room">
+        <button type="button" id="arenaCreate">Create room</button><span>or</span>
+        <input id="arenaJoinCode" maxlength="6" placeholder="Room code" aria-label="Room code" autocapitalize="characters" autocomplete="off">
+        <button type="button" id="arenaJoin">Join</button>
       </div>
       <div class="arena-note" id="arenaLobbyStatus">Waiting for a room.</div>
     </div>
@@ -7593,10 +7671,11 @@ function warmPortraits(list){
     <div id="arenaDraft" class="arena-build">
       <section class="arena-pane">
         <div class="arena-kicker">Random Hero Generator</div>
-        <div id="arenaDraftFace" class="arena-hero-pic"></div>
+        <div id="arenaDraftFace" class="arena-hero-pic"><i>?</i></div>
         <b id="arenaDraftName">Ready to spin</b>
         <div class="arena-note" id="arenaDraftNote">Spin a hero, then tap an open slot on the right.</div>
         <button type="button" class="arena-engage" id="arenaSpin">SPIN FOR A HERO</button>
+        <div class="arena-respins"><button type="button" id="arenaHeroSkip"></button><button type="button" id="arenaUniSkip"></button></div>
       </section>
       <section class="arena-pane">
         <div class="arena-kicker">Your Superhero Build <span id="arenaCount">0 / 13</span></div>
@@ -7608,24 +7687,11 @@ function warmPortraits(list){
       <div class="arena-field">
         <div class="ok-bars"><div class="ok-bar you" aria-hidden="true"><i id="arenaYouBar"></i></div><div class="arena-score" aria-label="Score, first to 11"><span id="arenaYouScore">0</span> — <span id="arenaFoeScore">0</span></div><div class="ok-bar them" aria-hidden="true"><i id="arenaFoeBar"></i></div></div>
         <div class="arena-fighter you"><div id="arenaYouFace" class="arena-ph"></div><b id="arenaYouName">YOUR BUILD</b></div>
+        <em class="arena-vs" aria-hidden="true">VS</em>
         <div class="arena-fighter foe"><div id="arenaFoeFace" class="arena-ph"></div><b id="arenaFoeName">RIVAL</b></div>
       </div>
-      <div class="arena-note" id="arenaStatus">First to 11. Change tactics whenever you want.</div>
-      <div class="arena-label">OFFENSE</div>
-      <div class="arena-tactics" id="arenaOff">
-        <button type="button" data-off="balanced" class="on">BALANCED</button>
-        <button type="button" data-off="power">POWER</button>
-        <button type="button" data-off="speed">SPEED</button>
-        <button type="button" data-off="mind">MIND / POWERS</button>
-      </div>
-      <div class="arena-label def">DEFENSE</div>
-      <div class="arena-tactics" id="arenaDef">
-        <button type="button" class="def on" data-def="balanced">BALANCED</button>
-        <button type="button" class="def" data-def="tank">TANK</button>
-        <button type="button" class="def" data-def="evade">EVADE</button>
-        <button type="button" class="def" data-def="counter">COUNTER</button>
-      </div>
-      <button type="button" class="arena-engage" id="arenaEngage">ENGAGE</button>
+      <div class="arena-now" id="arenaStatus" aria-live="polite"></div>
+      <button type="button" class="arena-engage" id="arenaEngage">Skip to the result</button>
       <div class="arena-log" id="arenaLog"></div>
       <div class="arena-grades">
         <div class="arena-col" id="arenaYouGrades"></div>
@@ -7660,7 +7726,7 @@ function warmPortraits(list){
     OK.play(hit?"hit":"miss");
   }
   let draft={}, used=new Set(), current=null, spinning=false;
-  let you=null, foe=null, off="balanced", def="balanced", youPts=0, foePts=0, over=false;
+  let you=null, foe=null, youPts=0, foePts=0, over=false, skips={hero:1,uni:1};
 
   function pool(){
     const list=(typeof heroes!=="undefined"?heroes:[]);
@@ -7682,7 +7748,8 @@ function warmPortraits(list){
   }
   function face(el, hero){
     if(!el) return;
-    if(!hero){ el.innerHTML="?"; return; }
+    if(!hero){ el.innerHTML="<i>?</i>"; return; }
+    if(hero.pic){ el.innerHTML=hero.pic; return; }
     const url=src(hero);
     el.innerHTML=url?`<img src="${url}" alt="${escapeHtml(hero.name)}">`:escapeHtml((hero.name||"?")[0]);
   }
@@ -7692,7 +7759,10 @@ function warmPortraits(list){
     const count=document.getElementById("arenaCount");
     if(count) count.textContent=filled+" / 13";
     const spinBtn=document.getElementById("arenaSpin");
-    if(spinBtn) spinBtn.disabled = filled===13 || spinning;
+    if(spinBtn) spinBtn.disabled = filled===13 || spinning || !!current;
+    const all=arenaLeague()==="All", hs=document.getElementById("arenaHeroSkip"), us=document.getElementById("arenaUniSkip");
+    hs.innerHTML=`Character respin <small>${skips.hero?(all?"1 left, same universe":"1 left"):"Used"}</small>`; hs.disabled=!current||spinning||!skips.hero;
+    us.innerHTML=`Universe respin <small>${skips.uni?"1 left, new universe":"Used"}</small>`; us.disabled=!current||spinning||!skips.uni; us.hidden=!all;
     if(filled===13){
       document.getElementById("arenaDraftNote").textContent = (online && roomRef) ? "Build locked. Waiting for your rival to finish..." : "Build complete. Starting the fight...";
     }else{
@@ -7713,14 +7783,28 @@ function warmPortraits(list){
     if(!p.length){ document.getElementById("arenaDraftNote").textContent="No heroes left in this universe."; return; }
     if(CATS.every(c=>draft[c])) return;
     if(spinning||current) return;
-    spinning=true;
+    reel(p);
+  }
+  /* one of each per build, like the main game: another hero from the same universe, or a hero from a different one */
+  function respin(kind){
+    if(spinning||!current||!skips[kind]) return;
+    const old=current, home=heroCategory(old);
+    const p=pool().filter(h=>h!==old&&(heroCategory(h)===home)===(kind==="hero"));
+    if(!p.length){ document.getElementById("arenaDraftNote").textContent="There is nobody left to swap to."; return; }
+    skips[kind]=0; used.add(old.name); current=null; OK.play("skip");
+    reel(p);
+    if(online) pushMine();
+  }
+  let reelTimer=0;
+  function reel(p){
+    clearInterval(reelTimer); spinning=true;
     const btn=document.getElementById("arenaSpin");
-    if(btn) btn.disabled=true;
+    renderDraft();
     document.getElementById("arenaDraftNote").textContent="Spinning...";
     const pick=p[Math.floor(Math.random()*p.length)];
     let ticks=0;
     const max=16+Math.floor(Math.random()*6);
-    const timer=setInterval(()=>{
+    const timer=reelTimer=setInterval(()=>{
       const flash=p[Math.floor(Math.random()*p.length)];
       face(document.getElementById("arenaDraftFace"), flash);
       document.getElementById("arenaDraftName").textContent=flash.name;
@@ -7735,7 +7819,6 @@ function warmPortraits(list){
         face(document.getElementById("arenaDraftFace"), current);
         document.getElementById("arenaDraftName").textContent=current.name;
         spinning=false;
-        if(btn) btn.disabled=false;
         renderDraft();
       }
     },70);
@@ -7745,9 +7828,9 @@ function warmPortraits(list){
     draft[cat]=current;
     OK.play("place");
     used.add(current.name);
+    // the hero you just placed stays in the picture until the next spin
+    document.getElementById("arenaDraftName").textContent=current.name+" goes into "+cat;
     current=null;
-    document.getElementById("arenaDraftName").textContent="Spin again";
-    face(document.getElementById("arenaDraftFace"), null);
     renderDraft();
   }
   function val(build, keys){
@@ -7765,11 +7848,12 @@ function warmPortraits(list){
   function gradesHtml(title, build){
     return `<h3>${title}</h3>`+CATS.map(c=>{
       const h=build[c];
-      const n=h&&h.s?Number(h.s[c])||0:0;
+      const n=h?scoreValue(h,c):0;
       return `<div class="arena-row"><span>${c}<br><b>${h?h.name:"—"}</b></span><b>${grade(n)}</b></div>`;
     }).join("");
   }
-  function lead(build){ return build.Powers||build.Build||build.Strength||build.Combat||Object.values(build)[0]; }
+  /* the hero a finished build turns into, the same one the main game shows */
+  function made(build){ const p=customHeroProfile(build); return {name:p.name, avg:p.avg, pic:customBattleAvatarHtml(build)}; }
   function attackPower(build, style){
     if(style==="power") return val(build,["Strength","Powers","Combat","Durability"]);
     if(style==="speed") return val(build,["Speed","Stamina","Combat"]);
@@ -7787,33 +7871,73 @@ function warmPortraits(list){
     if(style==="counter") return val(build,["Combat","Battle IQ","Hax"]);
     return val(build,["Durability","Speed","Combat"]);
   }
-  const lines={
-    power:["smashes through","lands a crushing blow","overpowers the block"],
-    speed:["blitzes the lane","hits first","outruns the counter"],
-    mind:["bends the exchange","outthinks the defense","warps the fight"],
-    balanced:["wins the clash","finds an opening","converts the exchange"]
+  const lines={ // {d} is the hero being attacked
+    power:["smashes straight through {d}","lands a crushing blow on {d}","overpowers {d}"],
+    speed:["hits {d} before they can react","blitzes {d}","runs circles around {d}"],
+    mind:["outthinks {d}","reads every move {d} makes","turns the attack back on {d}"],
+    balanced:["gets the better of {d}","finds an opening against {d}","wins the clash with {d}"]
   };
-  const miss=["rattles out","can't convert","gets stuffed","whiffs the finish"];
-  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  const miss=["swings at {d} and misses","is blocked by {d}","can't get past {d}","attacks, but {d} dodges it"];
   function log(who, text, pts){
     const div=document.createElement("div");
     div.className="arena-line "+who;
     div.innerHTML=`<span>${text}</span>${pts?`<span class="pts">+${pts}</span>`:""}`;
     document.getElementById("arenaLog").prepend(div);
   }
-  function resolve(attacker, defender, style, defStyle, attackerIsYou){
-    const atk=attackPower(attacker, style);
-    const den=defensePower(defender, defStyle);
-    const chance=Math.min(.88, Math.max(.18, (atk+8)/(atk+den+16)));
-    const hit=Math.random()<chance;
-    const an=lead(attacker), dn=lead(defender);
-    flash(attackerIsYou, hit);
-    if(hit){
-      log(attackerIsYou?"you":"foe", `${an.name} ${pick(lines[style]||lines.balanced)} ${dn.name}.`, 1);
-      return 1;
+  /* Nobody picks tactics: a hero mostly uses its best way to attack and defend, and sometimes its second best. */
+  const OFF=["balanced","power","speed","mind"], DEF=["balanced","tank","evade","counter"];
+  function style(build, list, power){
+    const s=list.slice().sort((a,b)=>power(build,b)-power(build,a));
+    return Math.random()<.7?s[0]:s[1];
+  }
+  /* The whole fight, first to 11. Each step: a = the first hero attacks, h = it lands, s = how, t = which line to show.
+     Attacking first is a small edge, so it is a coin flip. */
+  function simulate(first, second){
+    const steps=[]; let a=Math.random()<.5, x=0, y=0;
+    while(x<11&&y<11){
+      const at=a?first:second, de=a?second:first, s=style(at,OFF,attackPower);
+      const atk=attackPower(at,s), den=defensePower(de,style(de,DEF,defensePower));
+      const h=Math.random()<Math.min(.88,Math.max(.18,(atk+8)/(atk+den+16)));
+      if(h){ if(a) x++; else y++; }
+      steps.push({a,h,s,t:Math.floor(Math.random()*12)});
+      a=!a;
     }
-    log(attackerIsYou?"you":"foe", `${an.name} ${pick(miss)}.`);
-    return 0;
+    return steps;
+  }
+  let run=0, skipOn=null;
+  /* Plays a fight out by itself. first = you are the first hero of simulate(). */
+  function show(mine, theirs, steps, first){
+    you=mine; foe=theirs; youPts=0; foePts=0; over=false;
+    const now=++run, $id=x=>document.getElementById(x), A=made(mine), B=made(theirs), say=$id("arenaStatus"), btn=$id("arenaEngage");
+    $id("arenaDraft").style.display="none"; $id("arenaLobby").style.display="none"; $id("arenaFight").style.display="block";
+    $id("arenaHeading").textContent=online?"Arena online fight":"Arena fight"; $id("arenaLog").innerHTML="";
+    face($id("arenaYouFace"),A); face($id("arenaFoeFace"),B);
+    $id("arenaYouName").innerHTML=`${escapeHtml(A.name)}<small>Your hero, ${A.avg} overall</small>`;
+    $id("arenaFoeName").innerHTML=`${escapeHtml(B.name)}<small>Rival hero, ${B.avg} overall</small>`;
+    $id("arenaYouGrades").innerHTML=gradesHtml("YOUR BUILD", you); $id("arenaFoeGrades").innerHTML=gradesHtml("RIVAL", foe);
+    document.querySelectorAll(".arena-fighter").forEach(e=>e.classList.remove("ok-out","ok-hit","ok-strike"));
+    say.classList.remove("end"); say.textContent=`${A.name} against ${B.name}. First to 11.`; btn.textContent="Skip to the result"; score();
+    overlay.scrollTop=0;
+    let i=0;
+    const step=quiet=>{
+      const e=steps[i++], mineHits=!!e.a===first, at=mineHits?A:B, de=mineHits?B:A, says=e.h?lines[e.s]||lines.balanced:miss;
+      const text=`${at.name} ${says[e.t%says.length].replace("{d}",de.name)}.`;
+      if(e.h){ if(mineHits) youPts++; else foePts++; }
+      log(mineHits?"you":"foe", escapeHtml(text), e.h?1:0);
+      if(!quiet){ say.textContent=text; flash(mineHits,!!e.h); score(); }
+      if(i>=steps.length) end();
+    };
+    const end=()=>{
+      over=true; skipOn=null; score();
+      const won=youPts>foePts; document.querySelector(won?".arena-fighter.foe":".arena-fighter.you").classList.add("ok-out");
+      say.classList.add("end"); say.textContent=won?`YOU WIN ${youPts} TO ${foePts}. ${A.name} takes the arena.`:`RIVAL WINS ${foePts} TO ${youPts}. ${B.name} takes the arena.`;
+      btn.textContent=online?"BACK TO LOBBY":"Build another hero";
+      setTimeout(()=>{ if(now===run) OK.play(won?"win":"lose"); },350);
+      if(online) OK.finished("arena");
+    };
+    skipOn=()=>{ while(!over) step(true); };
+    const tick=()=>{ if(now!==run||over) return; step(false); if(!over) setTimeout(tick,650); };
+    setTimeout(tick,1500);
   }
   function score(){
     document.getElementById("arenaYouScore").textContent=youPts;
@@ -7821,12 +7945,6 @@ function warmPortraits(list){
     const yb=document.getElementById("arenaYouBar"), fb=document.getElementById("arenaFoeBar");
     if(yb) yb.style.width=Math.min(100,youPts/11*100)+"%";
     if(fb) fb.style.width=Math.min(100,foePts/11*100)+"%";
-  }
-  function finish(){
-    over=true;
-    setTimeout(()=>OK.play(youPts>=11?"win":"lose"),350);
-    document.getElementById("arenaStatus").textContent = youPts>=11 ? "YOU WIN THE ARENA." : "RIVAL TAKES THE ARENA.";
-    document.getElementById("arenaEngage").textContent="REMATCH BUILD";
   }
   let mix=null; // the universes of a finished build brought in from the main game
   function makeRival(){
@@ -7855,30 +7973,14 @@ function warmPortraits(list){
     });
     return rival;
   }
-  function startFight(){
-    you=draft; foe=makeRival();
-    youPts=0; foePts=0; over=false;
-    document.getElementById("arenaDraft").style.display="none";
-    document.getElementById("arenaFight").style.display="block";
-    document.getElementById("arenaHeading").textContent="Arena fight";
-    document.getElementById("arenaLog").innerHTML="";
-    document.getElementById("arenaEngage").textContent="ENGAGE";
-    document.getElementById("arenaStatus").textContent="First to 11. Change tactics whenever you want.";
-    face(document.getElementById("arenaYouFace"), lead(you));
-    face(document.getElementById("arenaFoeFace"), lead(foe));
-    document.getElementById("arenaYouName").textContent=lead(you).name;
-    document.getElementById("arenaFoeName").textContent=lead(foe)?lead(foe).name:"RIVAL";
-    document.getElementById("arenaYouGrades").innerHTML=gradesHtml("YOUR BUILD", you);
-    document.getElementById("arenaFoeGrades").innerHTML=gradesHtml("RIVAL", foe);
-    score();
-  }
+  function startFight(){ const rival=makeRival(); show(draft, rival, simulate(draft,rival), true); }
   function openDraft(){
     online=(arguments[0]===true);
     const lobby=document.getElementById("arenaLobby");
     if(lobby && !online) lobby.style.display="none";
-    draft={}; used=new Set(); current=null; you=null; foe=null; mix=null;
+    draft={}; used=new Set(); current=null; you=null; foe=null; mix=null; skips={hero:1,uni:1}; run++; skipOn=null; clearInterval(reelTimer); spinning=false;
     themeArena();
-    document.getElementById("arenaDraft").style.display="block";
+    document.getElementById("arenaDraft").style.display="grid";
     document.getElementById("arenaFight").style.display="none";
     document.getElementById("arenaHeading").textContent="Arena build";
     document.getElementById("arenaDraftName").textContent="Ready to spin";
@@ -7900,37 +8002,16 @@ function warmPortraits(list){
     }
   };
   closeBtn.onclick=()=>{
-    overlay.classList.remove("on");
+    overlay.classList.remove("on"); run++; skipOn=null;
     if(unsub){ unsub(); unsub=null; }
     roomRef=null; online=false; roomLeague=null; OK.left("arena");
   };
   document.getElementById("arenaSpin").onclick=spin;
+  document.getElementById("arenaHeroSkip").onclick=()=>respin("hero");
+  document.getElementById("arenaUniSkip").onclick=()=>respin("uni");
   document.getElementById("arenaDraftGrid").onclick=e=>{
     const b=e.target.closest("button[data-cat]");
     if(b) place(b.dataset.cat);
-  };
-  document.getElementById("arenaOff").onclick=e=>{
-    const b=e.target.closest("button[data-off]"); if(!b) return;
-    off=b.dataset.off;
-    document.querySelectorAll("#arenaOff button").forEach(x=>x.classList.toggle("on", x===b));
-  };
-  document.getElementById("arenaDef").onclick=e=>{
-    const b=e.target.closest("button[data-def]"); if(!b) return;
-    def=b.dataset.def;
-    document.querySelectorAll("#arenaDef button").forEach(x=>x.classList.toggle("on", x===b));
-    if(online && roomRef && iAm && !over) roomRef.child(iAm+"Def").set(def).catch(()=>{});
-  };
-  document.getElementById("arenaEngage").onclick=()=>{
-    if(over){ openDraft(); return; }
-    const foeOff=pick(["balanced","power","speed","mind"]);
-    const foeDef=pick(["balanced","tank","evade","counter"]);
-    youPts+=resolve(you,foe,off,foeDef,true);
-    score();
-    if(youPts>=11){ finish(); return; }
-    foePts+=resolve(foe,you,foeOff,def,false);
-    score();
-    if(foePts>=11){ finish(); return; }
-    document.getElementById("arenaStatus").textContent=`You: ${off.toUpperCase()}  ·  Rival: ${foeOff.toUpperCase()}`;
   };
   const onlineBtn=document.getElementById("arenaOnlineOpen");
   let online=false, roomRef=null, code=null, iAm=null, unsub=null;
@@ -7973,6 +8054,7 @@ function warmPortraits(list){
     const patch={};
     patch[iAm+"Board"]=slim(draft);
     patch[iAm+"Done"]=CATS.every(c=>draft[c]);
+    patch[iAm+"Skips"]=skips;
     await roomRef.update(patch);
   }
   function applyRoom(val){
@@ -7982,65 +8064,12 @@ function warmPortraits(list){
     if(val.guestUid && !prevGuest && applyRoom.seen) OK.play("join");
     applyRoom.seen=true;
     document.getElementById("arenaLobbyStatus").textContent = "Room "+code+" · "+(val.guestUid?"2/2 connected":"waiting for friend");
-    if(val.status==="fighting" || (val.hostDone && val.guestDone)){
-      you=fat(iAm==="host"?val.hostBoard:val.guestBoard);
-      foe=fat(iAm==="host"?val.guestBoard:val.hostBoard);
-      if(document.getElementById("arenaFight").style.display==="none"){
-        document.getElementById("arenaDraft").style.display="none";
-        document.getElementById("arenaLobby").style.display="none";
-        startFightFromOnline(val);
-      }
-      youPts=iAm==="host"?(val.hostPts||0):(val.guestPts||0);
-      foePts=iAm==="host"?(val.guestPts||0):(val.hostPts||0);
-      score();
-      const logN=(val.log||[]).length, seenN=Number(document.getElementById("arenaLog").dataset.n||0);
-      if(logN>seenN){
-        const last=val.log[logN-1]||{};
-        flash(last.who===iAm, !!last.pts);
-      }
-      const eng=document.getElementById("arenaEngage");
-      if(!((val.hostPts||0)>=11 || (val.guestPts||0)>=11)){
-        const mine=val.turn===iAm;
-        eng.disabled=!mine;
-        eng.textContent=mine?"ATTACK":"RIVAL ATTACKING";
-        document.getElementById("arenaStatus").textContent=mine?"Your attack. Pick your offense and defense, then attack.":"Your rival is attacking. You can still change your defense.";
-      }else eng.disabled=false;
-      if(val.log && !document.getElementById("arenaLog").dataset.n || Number(document.getElementById("arenaLog").dataset.n||0)!==(val.log||[]).length){
-        const box=document.getElementById("arenaLog");
-        box.innerHTML="";
-        (val.log||[]).slice().reverse().forEach(line=>{
-          const mine=(line.who==="host" && iAm==="host") || (line.who==="guest" && iAm==="guest");
-          const div=document.createElement("div");
-          div.className="arena-line "+(mine?"you":"foe");
-          const txt=document.createElement("span"); txt.textContent=String(line.text||""); div.appendChild(txt);
-          if(line.pts){ const p=document.createElement("span"); p.className="pts"; p.textContent="+"+Number(line.pts); div.appendChild(p); }
-          box.appendChild(div);
-        });
-        box.dataset.n=String((val.log||[]).length);
-      }
-      if((val.hostPts||0)>=11 || (val.guestPts||0)>=11){
-        const iWon=(iAm==="host"?val.hostPts:val.guestPts)>=11;
-        if(!over) setTimeout(()=>OK.play(iWon?"win":"lose"),350);
-        over=true; OK.finished("arena");
-        document.getElementById("arenaStatus").textContent=iWon?"YOU WIN THE ARENA.":"RIVAL TAKES THE ARENA.";
-        document.getElementById("arenaEngage").textContent="BACK TO LOBBY";
-      }
-    }
-  }
-  function startFightFromOnline(val){
-    youPts=0; foePts=0; over=false;
-    document.getElementById("arenaFight").style.display="block";
-    document.getElementById("arenaHeading").textContent="Arena online fight";
-    document.getElementById("arenaLog").innerHTML="";
-    document.getElementById("arenaLog").dataset.n="0";
-    document.getElementById("arenaEngage").textContent="ENGAGE";
-    face(document.getElementById("arenaYouFace"), lead(you));
-    face(document.getElementById("arenaFoeFace"), lead(foe));
-    document.getElementById("arenaYouName").textContent=lead(you)?lead(you).name:"YOU";
-    document.getElementById("arenaFoeName").textContent=lead(foe)?lead(foe).name:"RIVAL";
-    document.getElementById("arenaYouGrades").innerHTML=gradesHtml("YOUR BUILD", you);
-    document.getElementById("arenaFoeGrades").innerHTML=gradesHtml("RIVAL", foe);
-    score();
+    if(!val.hostDone||!val.guestDone||applyRoom.shown) return;
+    const host=fat(val.hostBoard), guest=fat(val.guestBoard);
+    /* The fight is worked out once and kept in the room, so both screens play the same one. */
+    if(!val.fight){ roomRef.child("fight").transaction(cur=>cur||simulate(host,guest),undefined,false).catch(()=>{}); return; }
+    applyRoom.shown=true;
+    if(iAm==="host") show(host,guest,Object.values(val.fight),true); else show(guest,host,Object.values(val.fight),false);
   }
   async function createOnline(){
     const db=await ensureFb();
@@ -8049,8 +8078,7 @@ function warmPortraits(list){
     await roomRef.set({
       mode:"arena2", ver:OK.VER, universe:arenaLeague(), status:"drafting", createdAt:Date.now(),
       hostUid: firebase.auth().currentUser.uid, guestUid:null,
-      hostBoard:{}, guestBoard:{}, hostDone:false, guestDone:false,
-      hostPts:0, guestPts:0, turn:Math.random()<.5?"host":"guest", log:[] /* attacking first is a small edge, so it is a coin flip */
+      hostBoard:{}, guestBoard:{}, hostDone:false, guestDone:false
     });
     document.getElementById("arenaLobbyStatus").textContent="Room "+code+" created. Share this code.";
     attach();
@@ -8059,7 +8087,7 @@ function warmPortraits(list){
   }
   function attach(){
     if(unsub) unsub();
-    applyRoom.seen=false; applyRoom.guest=false;
+    applyRoom.seen=false; applyRoom.guest=false; applyRoom.shown=false;
     const ref=roomRef;
     OK.entered("arena", code);
     const cb=ref.on("value", snap=>applyRoom(snap.val()));
@@ -8086,7 +8114,7 @@ function warmPortraits(list){
     const mine=fat(sv[iAm+"Board"]), was=arenaLeague();
     roomLeague=sv.universe||null;
     if(Object.keys(mine).length || arenaLeague()!==was){ // coming back after a reload, or the wrong universe
-      draft=mine; used=new Set(Object.values(mine).map(h=>h.name)); current=null;
+      draft=mine; used=new Set(Object.values(mine).map(h=>h.name)); current=null; skips=Object.assign({hero:1,uni:1},sv[iAm+"Skips"]);
       document.getElementById("arenaDraftName").textContent="Ready to spin";
       face(document.getElementById("arenaDraftFace"), null);
       themeArena();
@@ -8134,50 +8162,12 @@ function warmPortraits(list){
     }
     _startFight();
   };
-  const _engage=document.getElementById("arenaEngage").onclick;
-  let arenaBusy=false;
-  document.getElementById("arenaEngage").onclick=async function(){
-    if(!online){ _engage(); return; }
-    if(over){
-      if(unsub){ unsub(); unsub=null; }
-      roomRef=null; code=null; iAm=null; roomLeague=null; OK.left("arena");
-      openOnline();
-      return;
-    }
-    if(!roomRef || arenaBusy) return;
-    arenaBusy=true;
-    let notMine=false;
-    const me=iAm, myOff=off, myDef=def;
-    try{
-      await roomRef.transaction(val=>{
-        if(!val) return val;
-        if(val.turn!==me || val.status==="done"){ notMine=true; return; }
-        notMine=false;
-        const myBuild=fat(me==="host"?val.hostBoard:val.guestBoard);
-        const their=fat(me==="host"?val.guestBoard:val.hostBoard);
-        const theirDef=val[(me==="host"?"guest":"host")+"Def"]||"balanced";
-        const atk=attackPower(myBuild, myOff);
-        const den=defensePower(their, theirDef);
-        const chance=Math.min(.88, Math.max(.18, (atk+8)/(atk+den+16)));
-        const hit=Math.random()<chance;
-        const an=lead(myBuild), dn=lead(their);
-        const text=hit? `${an.name} ${["wins the clash","breaks through","converts the exchange"][Math.floor(Math.random()*3)]} ${dn.name}.` : `${an.name} can't convert.`;
-        const pts=hit?1:0;
-        const hostPts=(val.hostPts||0)+(me==="host"?pts:0);
-        const guestPts=(val.guestPts||0)+(me==="guest"?pts:0);
-        Object.assign(val,{
-          hostPts, guestPts,
-          log:(val.log||[]).concat([{who:me,text,pts}]),
-          turn: me==="host"?"guest":"host",
-          status: (hostPts>=11||guestPts>=11)?"done":"fighting",
-          [me+"Off"]: myOff,
-          [me+"Def"]: myDef
-        });
-        return val;
-      });
-    }catch(e){ console.warn("arena attack failed", e); }
-    finally{ arenaBusy=false; }
-    if(notMine) document.getElementById("arenaStatus").textContent="Wait — rival is attacking.";
+  document.getElementById("arenaEngage").onclick=()=>{
+    if(!over){ if(skipOn) skipOn(); return; }
+    if(!online){ openDraft(); return; }
+    if(unsub){ unsub(); unsub=null; }
+    roomRef=null; code=null; iAm=null; roomLeague=null; OK.left("arena");
+    openOnline();
   };
 
   document.querySelectorAll(".mode").forEach(btn=>btn.addEventListener("click", ()=>{
@@ -8190,10 +8180,11 @@ function warmPortraits(list){
 
 <script id="v88UnifyModeClicks">
 (function(){
-  const ids=["perfectHeroOpen","heroTeamOpen","pvpOpen","arenaOpen","arenaOnlineOpen","auctionOpen","duoDraftOpen","duoBlindOpen","duoRelayOpen","duoStealOpen","duoCaptainOpen"];
+  const ids=["perfectHeroOpen","heroTeamOpen","buildOnlineOpen","pvpOpen","arenaOpen","arenaOnlineOpen","auctionOpen","duoDraftOpen","duoBlindOpen","duoRelayOpen","duoStealOpen","duoCaptainOpen"];
   const titles={
     perfectHeroOpen:"Perfect Hero",
     heroTeamOpen:"Hero Team",
+    buildOnlineOpen:"Build 1V1",
     pvpOpen:"1V1 Online",
     arenaOpen:"Arena 1V1",
     arenaOnlineOpen:"Arena Online",
@@ -9658,9 +9649,10 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .dl-link{max-width:640px}.dl-link summary{padding:10px 0;font-weight:600;cursor:pointer}.dl-link .dl-end{margin-top:6px}
 .dl-guesses{display:grid;gap:8px;margin:0;padding:0;list-style:none}.dl-guess{padding:8px;background:var(--card)}.dl-guess.hit{box-shadow:inset 0 0 0 4px var(--good)}
 .dl-guess .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}.dl-guess .who img{width:32px;height:40px;object-fit:cover;object-position:top}.dl-guess .who b{flex:1;min-width:0;font-size:17px}
-.uni{padding:2px 8px;font-size:14px;font-weight:600;color:#fff;background:#565b6b}.uni.g{background:#157a42}.uni.r{background:var(--bad)}
-.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cells>span{padding:4px 2px;text-align:center;background:var(--cell)}.cells .g{background:#157a42;color:#fff}.cells .y{background:var(--y);color:#14141c}
-.cells small{display:block;font-size:12px;line-height:1.2}.cells small i{font-style:normal}.cells u{display:none;text-decoration:none}.cells b{font-size:17px;font-variant-numeric:tabular-nums}.cells s{margin-left:3px;font-size:13px;text-decoration:none}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cells>span{grid-column:span 2;display:grid;align-content:center;min-height:48px;padding:5px 4px;text-align:center;background:var(--cell)}.cells>span:nth-child(n+4){grid-column:span 3}.cells .g{background:#157a42;color:#fff}.cells .y{background:var(--y);color:#14141c}
+.cells small{display:block;font-size:13px;line-height:1.25}.cells b{font-size:16px;line-height:1.2}.cells s{margin-left:4px;font-size:13px;text-decoration:none}
+@media(min-width:900px){.cells{grid-template-columns:.9fr .8fr .8fr 1.35fr 1fr}.cells>span,.cells>span:nth-child(n+4){grid-column:auto}}
+#dlHidden.sharpen{animation:dlSharpen .9s ease-out}@keyframes dlSharpen{from{filter:blur(16px)}}
 .dl-boss{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;margin-bottom:12px}.dl-boss h3{font-size:38px}
 .dl-hp{height:22px;margin:8px 0 10px;border:3px solid var(--ink);background:var(--card)}.dl-hp i{display:block;height:100%;background:var(--bad);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 .dl-boss ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.dl-boss li b{display:inline-block;margin-right:6px}
@@ -9679,7 +9671,7 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
 .daily :focus-visible,#dailyOverlay :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 @media(max-width:700px){#dailyOverlay{padding:0}.dl-sheet{min-height:100dvh;padding:10px 12px calc(24px + env(safe-area-inset-bottom));border-radius:0}.dl-tabs{margin:8px 0 10px;gap:4px}.dl-tabs button{padding:5px 6px;font-size:13.5px}.dl-quiz h3{font-size:20px}.dl-tabs small{font-size:12px}
   .dl-two{grid-template-columns:1fr;gap:10px}.dl-now{display:grid;grid-template-columns:98px minmax(0,1fr);gap:12px}.dl-now .dl-btn{min-height:44px;padding:4px 14px}.dl-now .dl-cap p{margin-bottom:6px}.dl-now .dl-cap{margin:0}.dl-cap h3{font-size:26px}.dl-lead{margin-bottom:8px;font-size:15px}.dl-say{font-size:16px;margin-bottom:8px}.dl-slots{gap:5px}.dl-slot{min-height:45px;padding:2px 10px;font-size:16px}.dl-slot.full img{width:28px;height:35px}
-  .dl-panel.tall{width:150px;justify-self:center}.cells i{display:none}.cells u{display:inline}.cells b{font-size:15px}.cells s{margin-left:1px;font-size:11px}
+  .dl-panel.tall{width:150px;justify-self:center}.cells b{font-size:15px}
   .dl-boss{grid-template-columns:112px minmax(0,1fr);gap:12px}.dl-boss .dl-panel{align-self:start}.dl-boss h3{font-size:28px}.dl-boss li{font-size:15px;line-height:1.3}.dl-trio{gap:6px}.dl-trio b{font-size:15px}.dl-team{gap:5px}.dl-team li{font-size:11.5px}.dl-end .dl-btn{flex:1}.dl-table th,.dl-table td{padding:7px 6px;font-size:14px}.dl-sum{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.daily *,#dailyOverlay *{animation:none!important;transition:none!important}}
 </style>
@@ -9769,19 +9761,34 @@ i.g{background:var(--good)}i.y{background:var(--y)}i.r{background:var(--bad)}
   }
 
   /* ---------- Mystery Hero ---------- */
-  const CLUES=["Strength","Speed","Durability","Intelligence","Powers","Magic"];
   const mysteryPuzzle=day=>({hero:rotate(heroes.map(h=>h.name).sort(),day,"mystery")});
   const TRIES=8, MYSTERY_SCORE=[100,90,80,70,60,50,35,20];
   /* what the hints say: the kind of hero, and the year this version first appeared (comics go by the date on the cover) */
   const KIND={h:"Human",p:"Human with powers",x:"Mutant",a:"Alien",m:"Magic user",g:"God or mythical being",r:"Robot or cyborg",s:"Supernatural being",f:"Fantasy race",l:"Made in a lab",n:"Animal hero",t:"Half Atlantean",i:"Half alien"};
-  const FACTS={}; "Spider-Man p1962|Thor g1962|Hulk p1962|Iron Man h1963|Captain America p1941|Doctor Strange m1963|Scarlet Witch m1964|Black Panther p1966|Deadpool p1991|Loki g1962|Venom a1988|Mister Fantastic p1961|Invisible Woman p1961|Human Torch p1961|The Thing p1961|Silver Surfer a1966|Luke Cage p1972|Wolverine x1974|Magneto x1963|Storm x1975|Jean Grey x1963|Cyclops x1963|Beast x1963|Nightcrawler x1975|Gambit x1990|Professor X x1963|Rogue x1981|Colossus x1975|Star-Lord i1976|Drax a1973|Nebula a1985|Mantis a1973|Rocket Raccoon n1976|Adam Warlock l1967|Groot a1960|Ikaris g1976|Sersi g1976|Makkari g1976|Ghost Rider s1972|Shang-Chi h1973|Moon Knight h1975|Ant-Man h1979|Captain Marvel p1968|Namor t1939|The Punisher h1974|Vision r1968|Quicksilver p1964|Daredevil p1964|Hawkeye h1964|Black Widow h1964|Superman a1938|Batman h1939|The Flash p1956|Wonder Woman g1941|Green Lantern p1959|Aquaman t1941|Martian Manhunter a1955|Black Adam p1945|Shazam p1940|Green Arrow h1941|Cyborg r1980|Nightwing h1984|Raven s1980|John Constantine m1985|Starfire a1980|Zatanna m1964|Beast Boy p1965|Blue Beetle p2006|Catwoman h1940|Hawkman p1940|Captain Atom p1960|Doctor Fate m1940|Mister Terrific h1997|Plastic Man p1941|Firestorm p1978|Swamp Thing s1971|Black Canary p1947|Supergirl a1959|Steel h1993|Peacemaker h1966|Metamorpho p1965|Captain Boomerang h1960|Static p1993|Robin (Damian Wayne) h2006|Hawkgirl p1940|Black Lightning p1977|Poison Ivy p1966|Booster Gold h1986|Katana h1983|Red Tornado r1968|Red Hood (Jason Todd) h2005|Big Barda g1971|Power Girl a1976|Etrigan s1972|Red Arrow h2007|Lobo a1983|Harley Quinn h1992|Goku a1984|Saitama p2009|Luffy p1997|Naruto p1999|Ichigo s2001|Killua p1998|Tanjiro Kamado h2016|Alucard s1997|Vegeta a1988|Kenpachi Zaraki s2002|Sasuke p1999|Gojo m2017|Piccolo a1988|Krillin p1985|Deku p2014|Gon Freecss p1998|Yuji Itadori p2018|Sung Jin-Woo p2016|Roronoa Zoro h1997|Kakashi p1999|Master Chief p2001|Kratos g2005|Doom Slayer p1993|Dante s2001|Link f1986|Samus Aran p1986|Mega Man r1987|Geralt of Rivia p1986|Liu Kang p1992|Sub-Zero p1992|Aloy h2017|Cloud Strife p1997|Mario h1981|Kirby a1992|Sonic n1991|Johnny Cage p1992|Sonya Blade h1992|Solid Snake h1987|Lara Croft h1996|Sun Wukong g2024|Leonardo n1984|Raphael n1984|Donatello n1984|Michelangelo n1984|Invincible i2003|Omni-Man a2003|Atom Eve p2003|Rex Splode p2003|Spawn s1992|Hellboy s1993|Queen Maeve p2006|Kimiko p2006|M.M. h2006|Starlight p2006|Hancock g2008|Bionic Woman r1975|Rorschach h1986|Kick-Ass h2008|The Crow (Eric Draven) s1989|Billy Butcher h2006|Mr. Incredible p2004|Elastigirl p2004|Violet p2004|Dash Parr p2004|Aang p2005|Korra p2012|Ben 10 p2005|Danny Phantom s2004|Samurai Jack h2001|Jimmy Neutron h1998|Optimus Prime r1984|Jenny (My Life as a Teenage Robot) r1999|Blossom l1995|Buttercup l1995|Bubbles l1995|Rick Sanchez h2013|Captain Planet g1990|Kim Possible h2002|Mermaid Man p1999|Barnacle Boy p1999|Yoda a1980|Luke Skywalker p1977|Leia Organa p1977|Obi-Wan Kenobi p1977|Anakin Skywalker p1977|Han Solo h1977|Chewbacca a1977|Rey p2015|Ahsoka Tano a2008|Din Djarin h2019|Harry Potter m1997|Hermione Granger m1997|Ron Weasley m1997|Albus Dumbledore m1997|Sirius Black m1999|Neville Longbottom m1997|Luna Lovegood m2003|Minerva McGonagall m1997|Aragorn h1954|Legolas f1954|Gandalf m1937|Gimli f1954|Mace Windu p1999|Rubeus Hagrid f1997|Frodo f1954".split("|").forEach(x=>{ const i=x.lastIndexOf(" "); FACTS[x.slice(0,i)]={kind:KIND[x[i+1]],year:x.slice(i+2)}; });
+  /* one letter per hero, in the order of the list below: A street, B city, C world, D cosmic, and small letters for women */
+  const LEVELS=["Street","City","World","Cosmic"], WHO="ADCCBDdBADBCcCCDABCcdBBBBCcBDDddDDDDdDCBABdCACBAAaDACcDCCCCACAcBccBBaCCDBBCCadBABABAcBbBaCAddCADaDDCCCBBCDCCCDCBBBDBCDDDCCdBACBbCCDCAaAaDAAAACCcBDCbbAbCaAAAABbbBCcCBBBCbbbbDCaAACCaBCAAcbABbACBAabBBCBBBA";
+  const FACTS={}; "Spider-Man p1962|Thor g1962|Hulk p1962|Iron Man h1963|Captain America p1941|Doctor Strange m1963|Scarlet Witch m1964|Black Panther p1966|Deadpool p1991|Loki g1962|Venom a1988|Mister Fantastic p1961|Invisible Woman p1961|Human Torch p1961|The Thing p1961|Silver Surfer a1966|Luke Cage p1972|Wolverine x1974|Magneto x1963|Storm x1975|Jean Grey x1963|Cyclops x1963|Beast x1963|Nightcrawler x1975|Gambit x1990|Professor X x1963|Rogue x1981|Colossus x1975|Star-Lord i1976|Drax a1973|Nebula a1985|Mantis a1973|Rocket Raccoon n1976|Adam Warlock l1967|Groot a1960|Ikaris g1976|Sersi g1976|Makkari g1976|Ghost Rider s1972|Shang-Chi h1973|Moon Knight h1975|Ant-Man h1979|Captain Marvel p1968|Namor t1939|The Punisher h1974|Vision r1968|Quicksilver p1964|Daredevil p1964|Hawkeye h1964|Black Widow h1964|Superman a1938|Batman h1939|The Flash p1956|Wonder Woman g1941|Green Lantern p1959|Aquaman t1941|Martian Manhunter a1955|Black Adam p1945|Shazam p1940|Green Arrow h1941|Cyborg r1980|Nightwing h1984|Raven s1980|John Constantine m1985|Starfire a1980|Zatanna m1964|Beast Boy p1965|Blue Beetle p2006|Catwoman h1940|Hawkman p1940|Captain Atom p1960|Doctor Fate m1940|Mister Terrific h1997|Plastic Man p1941|Firestorm p1978|Swamp Thing s1971|Black Canary p1947|Supergirl a1959|Steel h1993|Peacemaker h1966|Metamorpho p1965|Captain Boomerang h1960|Static p1993|Robin (Damian Wayne) h2006|Hawkgirl p1940|Black Lightning p1977|Poison Ivy p1966|Booster Gold h1986|Katana h1983|Red Tornado r1968|Red Hood (Jason Todd) h2005|Big Barda g1971|Power Girl a1976|Etrigan s1972|Red Arrow h2007|Lobo a1983|Harley Quinn h1992|Goku a1984|Saitama p2009|Luffy p1997|Naruto p1999|Ichigo s2001|Killua p1998|Tanjiro Kamado h2016|Alucard s1997|Vegeta a1988|Kenpachi Zaraki s2002|Sasuke p1999|Gojo m2017|Piccolo a1988|Krillin p1985|Deku p2014|Gon Freecss p1998|Yuji Itadori p2018|Sung Jin-Woo p2016|Roronoa Zoro h1997|Kakashi p1999|Master Chief p2001|Kratos g2005|Doom Slayer p1993|Dante s2001|Link f1986|Samus Aran p1986|Mega Man r1987|Geralt of Rivia p1986|Liu Kang p1992|Sub-Zero p1992|Aloy h2017|Cloud Strife p1997|Mario h1981|Kirby a1992|Sonic n1991|Johnny Cage p1992|Sonya Blade h1992|Solid Snake h1987|Lara Croft h1996|Sun Wukong g2024|Leonardo n1984|Raphael n1984|Donatello n1984|Michelangelo n1984|Invincible i2003|Omni-Man a2003|Atom Eve p2003|Rex Splode p2003|Spawn s1992|Hellboy s1993|Queen Maeve p2006|Kimiko p2006|M.M. h2006|Starlight p2006|Hancock g2008|Bionic Woman r1975|Rorschach h1986|Kick-Ass h2008|The Crow (Eric Draven) s1989|Billy Butcher h2006|Mr. Incredible p2004|Elastigirl p2004|Violet p2004|Dash Parr p2004|Aang p2005|Korra p2012|Ben 10 p2005|Danny Phantom s2004|Samurai Jack h2001|Jimmy Neutron h1998|Optimus Prime r1984|Jenny (My Life as a Teenage Robot) r1999|Blossom l1995|Buttercup l1995|Bubbles l1995|Rick Sanchez h2013|Captain Planet g1990|Kim Possible h2002|Mermaid Man p1999|Barnacle Boy p1999|Yoda a1980|Luke Skywalker p1977|Leia Organa p1977|Obi-Wan Kenobi p1977|Anakin Skywalker p1977|Han Solo h1977|Chewbacca a1977|Rey p2015|Ahsoka Tano a2008|Din Djarin h2019|Harry Potter m1997|Hermione Granger m1997|Ron Weasley m1997|Albus Dumbledore m1997|Sirius Black m1999|Neville Longbottom m1997|Luna Lovegood m2003|Minerva McGonagall m1997|Aragorn h1954|Legolas f1954|Gandalf m1937|Gimli f1954|Mace Windu p1999|Rubeus Hagrid f1997|Frodo f1954".split("|").forEach((x,k)=>{ const i=x.lastIndexOf(" "); const c=WHO[k]; FACTS[x.slice(0,i)]={k:x[i+1],kind:KIND[x[i+1]],year:x.slice(i+2),sex:c>"Z"?"Female":"Male",level:"ABCD".indexOf(c.toUpperCase())}; });
   /* wrong guesses needed. On screen: hints open on guess 3, 5 and 6 of 8, and color on guess 5. */
-  const HINT_AT=[2,4,5], HINTS=3, COLOR_AT=4;
+  const HINT_AT=[2,4,5], COLOR_AT=4;
   const hintsOpen=miss=>HINT_AT.filter(n=>miss>=n).length, hintsUsed=(g,miss)=>Math.max(0,Math.min(Math.floor(Number(g.hint))||0,hintsOpen(miss)));
-  /* same number, close (within 10), or further off, and which way the answer is */
+  /* What each guess tells you. near 2 is right, 1 is close; dir says which way the answer is. */
+  const KIN=["hp","px","pl","pi","pt","ai","ms","mf","gs"], SAY={h:"Human",p:"Powered human",x:"Mutant",a:"Alien",m:"Magic user",g:"God or myth",r:"Robot or cyborg",s:"Supernatural",f:"Fantasy race",l:"Made in a lab",n:"Animal",t:"Half Atlantean",i:"Half alien"};
   function compare(guess,answer){
-    const g=byName(guess),a=byName(answer);
-    return {uni:uniOf(g)===uniOf(a),stats:CLUES.map(c=>{ const x=g.s[c],y=a.s[c]; return {v:x,dir:Math.sign(y-x),near:x===y?2:Math.abs(x-y)<=10?1:0}; })};
+    const g=FACTS[guess], a=FACTS[answer], u=uniOf(byName(guess)), lv=a.level-g.level, yr=a.year-g.year;
+    return [
+      ["Universe",u,u===uniOf(byName(answer))?2:0],
+      ["Sex",g.sex,g.sex===a.sex?2:0],
+      ["Level",LEVELS[g.level],lv?Math.abs(lv)===1?1:0:2,Math.sign(lv)],
+      ["Type",SAY[g.k],g.k===a.k?2:KIN.some(p=>p.includes(g.k)&&p.includes(a.k))?1:0],
+      ["First seen",g.year,yr?Math.abs(yr)<=10?1:0:2,Math.sign(yr)]
+    ].map(([name,v,near,dir])=>({name,v,near,dir:dir||0}));
+  }
+  /* The hints say things a guess never shows. */
+  let usual=null;
+  function hintsFor(name){
+    const s=byName(name).s, rate=STATS.filter(x=>x!=="Weakness"); usual=usual||Object.fromEntries(rate.map(x=>[x,heroes.reduce((t,o)=>t+o.s[x],0)/heroes.length]));
+    const top=Math.max(...rate.map(x=>s[x])), best=rate.filter(x=>s[x]>=top-6).sort((x,y)=>(s[y]-usual[y])-(s[x]-usual[x]))[0], /* one of their very best ratings, whichever is rarest */ plainName=name.replace(/ \(.*\)/,""), words=plainName.split(/[ -]/).length, letters=plainName.replace(/[^A-Za-z0-9]/g,"").length;
+    return [["Stands out for",best],["Name",`${words} word${words>1?"s":""}, ${letters} letters`],["Starts with",plainName.replace(/^The /,"")[0]]];
   }
 
   /* ---------- Daily Boss ---------- */
@@ -10438,7 +10445,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   }
 
   /* drawn tiny and stretched, so the page never holds a clear picture under the blur */
-  const GRAIN=[4,5,6,8,11,15,21,30], drawn=new WeakMap();
+  const GRAIN=[8,10,13,17,23,32,44,64], drawn=new WeakMap();
   function blur(cv,name,level,clear,color){
     const im=new Image(), turn=(drawn.get(cv)||0)+1; drawn.set(cv,turn); // the latest request wins
     im.onload=()=>{
@@ -10449,8 +10456,17 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
       /* halve step by step so the tiny version is a true average */
       let sw=im.naturalWidth||600, sh=im.naturalHeight||750, src=im;
       while(sw/2>w){ const c=document.createElement("canvas"); c.width=sw=Math.round(sw/2); c.height=sh=Math.round(sh/2); c.getContext("2d").drawImage(src,0,0,sw,sh); src=c; }
-      t.width=w; t.height=h; const x=t.getContext("2d"); x.drawImage(src,0,0,w,h);
-      if(!color){ x.globalCompositeOperation="saturation"; x.fillStyle="#000"; x.fillRect(0,0,w,h); } // black and white
+      t.width=w; t.height=h; const x=t.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(src,0,0,w,h);
+      /* Lift dark pictures so there is always something to see. Black and white until color is opened. */
+      try{ const d=x.getImageData(0,0,w,h), a=d.data, lum=i=>a[i]*.3+a[i+1]*.59+a[i+2]*.11, all=[];
+      for(let i=0;i<a.length;i+=4) all.push(lum(i));
+      all.sort((m,n)=>m-n); const low=all[Math.floor(all.length*.03)], high=Math.max(low+40,all[Math.floor(all.length*.97)]);
+      const mid=Math.min(.95,Math.max(.05,(all[all.length>>1]-low)/(high-low))), bend=Math.min(1,Math.max(.45,Math.log(.5)/Math.log(mid)));
+      for(let i=0;i<a.length;i+=4){
+        const l=lum(i), to=22+Math.pow(Math.min(1,Math.max(0,(l-low)/(high-low))),bend)*215, k=Math.min(1.4,to/Math.max(l,6)), keep=color?1:0;
+        for(let c=0;c<3;c++) a[i+c]=to+(a[i+c]-l)*k*keep;
+      }
+      x.putImageData(d,0,0); }catch(e){} // a page opened straight from a file may not read its own pictures
       g.drawImage(t,0,0,cv.width,cv.height);
     };
     im.onerror=()=>{ if(!im.dataset.again){ im.dataset.again="1"; setTimeout(()=>{ im.src=pic(name)+"?retry=1"; },900); } };
@@ -10547,29 +10563,30 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   }
 
   /* ---- Mystery Hero ---- */
-  const SHORT={Strength:"Str",Speed:"Spd",Durability:"Dur",Intelligence:"Int",Powers:"Pow",Magic:"Mag"};
-  function guessRow(p,n,uni){
-    const c=compare(n,p.hero), u=uniOf(byName(n));
-    return `<li class="dl-guess${n===p.hero?" hit":""}"><div class="who">${face(n)}<b>${esc(n)}</b><span class="uni ${uni?c.uni?"g":"r":""}">${esc(u)}${uni?c.uni?" is right":" is wrong":""}</span></div>
-      <div class="cells">${c.stats.map((s,i)=>`<span class="${s.near===2?"g":s.near?"y":""}" aria-label="${CLUES[i]} ${s.v}, ${s.dir?`the answer is ${s.dir>0?"higher":"lower"}`:"exact"}"><small><i>${CLUES[i]}</i><u>${SHORT[CLUES[i]]}</u></small><b>${s.v}<s>${s.dir>0?"▲":s.dir<0?"▼":"="}</s></b></span>`).join("")}</div></li>`;
+  function guessRow(p,n){
+    const tip=s=>s.near===2?"right":(s.near?"close":"wrong")+(s.dir?s.name==="Level"?`, the answer is ${s.dir>0?"higher":"lower"}`:`, the answer is ${s.dir>0?"newer":"older"}`:"");
+    return `<li class="dl-guess${n===p.hero?" hit":""}"><div class="who">${face(n)}<b>${esc(n)}</b></div>
+      <div class="cells">${compare(n,p.hero).map(s=>`<span class="${s.near===2?"g":s.near?"y":""}" aria-label="${s.name} ${esc(s.v)}, ${tip(s)}"><small>${s.name}</small><b>${esc(s.v)}${s.dir?`<s>${s.dir>0?"▲":"▼"}</s>`:""}</b></span>`).join("")}</div></li>`;
   }
   function mysteryView(st,note){
-    const g=game(st,at.day,"mystery"), p=g.p, r=played(st,at.day,"mystery"), a=byName(p.hero), miss=g.g.filter(n=>n!==p.hero).length;
+    const g=game(st,at.day,"mystery"), p=g.p, r=played(st,at.day,"mystery"), miss=g.g.filter(n=>n!==p.hero).length;
     const f=FACTS[p.hero]||{}, used=hintsUsed(g,miss), open=hintsOpen(miss), lit=!!g.col&&miss>=COLOR_AT;
-    const told=[["Type",f.kind],["First appeared",f.year],["Universe",uniOf(a)]].slice(0,used).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const told=hintsFor(p.hero).slice(0,used).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     const hintBtn=used<open?'<button type="button" class="dl-btn" data-act="hint">Show a hint</button>':"", colorBtn=miss>=COLOR_AT&&!lit?'<button type="button" class="dl-btn" data-act="color">Show color</button>':"";
     const help=(told?`<dl class="dl-facts">${told}</dl>`:"")+(hintBtn||colorBtn?`<div class="dl-end">${hintBtn}${colorBtn}</div>`:"");
-    const rows=g.g.length?`<ol class="dl-guesses">${g.g.slice().reverse().map(n=>guessRow(p,n,!!r||used===HINTS)).join("")}</ol>`:"";
+    const rows=g.g.length?`<ol class="dl-guesses">${g.g.slice().reverse().map(n=>guessRow(p,n)).join("")}</ol>`:"";
     if(r) return `<div class="dl-two"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="${esc(p.hero)}"></canvas></div><div><div class="dl-big small"><strong>${esc(p.hero)}</strong><span>${r.n?`Got it in ${r.n} of ${TRIES}`:"That was the mystery hero"}</span></div>${f.kind?`<p class="dl-key">${esc(f.kind)}. First appeared in ${f.year}.</p>`:""}${r.q?sqRow(r.q):""}${endBar(st,"mystery")}${rows}</div></div>`;
     return `<div class="dl-two mys"><div class="dl-panel tall"><canvas id="dlHidden" width="480" height="600" role="img" aria-label="Blurry ${lit?"":"black and white "}picture of today's hero"></canvas></div>
       <div><p class="dl-say" aria-live="polite">${note||"Guess the hero. The picture clears up with every miss."}</p>${help}
       <form class="dl-ask" autocomplete="off"><label for="dlGuess">Guess ${g.g.length+1} of ${TRIES}</label><div><input id="dlGuess" type="text" role="combobox" aria-expanded="false" aria-controls="dlList" aria-autocomplete="list" placeholder="Type a hero's name" spellcheck="false" autocapitalize="words" enterkeyhint="done"><button class="dl-btn main" type="submit">Guess</button></div><ul id="dlList" role="listbox" aria-label="Heroes" hidden></ul></form>
-      ${g.g.length?'<p class="dl-key">Each number is your guess\'s rating. ▲ means the mystery hero is higher, ▼ means lower. Green is exact and yellow is within 10.</p>':'<p class="dl-key">Each guess shows whether six ratings are higher or lower. Hints open on guesses 3, 5 and 6, and color on guess 5. All 202 heroes can come up.</p>'.replace("202",heroes.length)}${rows}</div></div>`;
+      <p class="dl-key">${g.g.length?"Green is right and yellow is close. ▲ means the mystery hero has a higher level or came out later, ▼ means lower or earlier.":`Every guess compares universe, sex, level, type and the year they first appeared. Level goes from Street to City, World and Cosmic. Hints open on guesses 3, 5 and 6, and color on guess 5. All ${heroes.length} heroes can come up.`}</p>${rows}</div></div>`;
   }
   const plain=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"");
+  let focusIn=false; // after a miss, the new picture comes into focus so the change is easy to see
   function mysteryWire(st){
     const g=st.play.mystery, r=played(st,at.day,"mystery"), miss=g.g.filter(n=>n!==g.p.hero).length;
-    blur(body.querySelector("#dlHidden"),g.p.hero,miss,!!r,!!g.col&&miss>=COLOR_AT);
+    const cv=body.querySelector("#dlHidden"); blur(cv,g.p.hero,miss,!!r,!!g.col&&miss>=COLOR_AT);
+    if(focusIn){ focusIn=false; if(!calm) cv.classList.add("sharpen"); }
     const f=body.querySelector(".dl-ask"); if(!f) return;
     const inp=f.querySelector("input"), ul=f.querySelector("ul"); let found=[], sel=-1;
     const show=()=>{
@@ -10593,7 +10610,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   function guess(n){
     const st=read(); if(played(st,at.day,"mystery")) return draw(); const g=game(st,at.day,"mystery"), a=g.p.hero;
     if(!byName(n)) return warn("Pick a hero from the list. That name isn't in the game."); if(g.g.includes(n)) return warn("You already tried "+n+".");
-    g.g.push(n); const won=n===a;
+    g.g.push(n); focusIn=true; const won=n===a;
     if(won||g.g.length>=TRIES){
       const q=g.g.map(x=>x===a?"g":uniOf(byName(x))===uniOf(byName(a))?"y":"r").join("");
       finish(st,at.day,"mystery",{s:won?MYSTERY_SCORE[g.g.length-1]:0,n:won?g.g.length:0,q}); play(won?"win":"lose"); draw(); box.scrollTop=0; box.querySelector("#dlTitle").focus({preventScroll:true}); return;
@@ -10603,7 +10620,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   function help(what){
     const st=read(); if(played(st,at.day,"mystery")) return draw(); const g=game(st,at.day,"mystery"), miss=g.g.length;
     if(what==="hint"&&hintsUsed(g,miss)<hintsOpen(miss)) g.hint=hintsUsed(g,miss)+1; else if(what==="color"&&miss>=COLOR_AT) g.col=true; else return draw();
-    write(st); play("reveal"); draw(what==="color"?"Now in color.":g.hint===1?"Here is their type.":g.hint===2?"Here is the year they first appeared.":"Here is their universe.");
+    write(st); play("reveal"); draw(what==="color"?"Now in color.":g.hint===1?"Here is what they stand out for.":g.hint===2?"Here is how long the name is.":"Here is the first letter.");
   }
   function warn(t){ const e=body.querySelector(".dl-say"); if(e) e.textContent=t; const i=body.querySelector("#dlGuess"); if(i) i.focus({preventScroll:true}); }
 
@@ -10817,7 +10834,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     if(m){ history.replaceState(null,"",location.pathname+location.search); open("save"); at.link=true; draw(); body.querySelector("#dlCode").value=m[1].toUpperCase(); bringBack(m[1]); }
     else if(read().code) setTimeout(()=>sync().then(hub,()=>{}),APP&&!Object.keys(read().days).length?0:2500);
   })();
-  window.BAS_DAILY={facts:FACTS,open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,triviaPuzzle,ask,correct,hintFor,theme,read,shareText,compareLine};
+  window.BAS_DAILY={facts:FACTS,compare,hintsFor,open,today,startOf,draftPuzzle,mysteryPuzzle,bossPuzzle,bossOdds,bossResult,perfectBuild,triviaPuzzle,ask,correct,hintFor,theme,read,shareText,compareLine};
 })();
 </script>
 <style id="basNetCss">
@@ -10856,6 +10873,222 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   setTimeout(check,4000);
   setInterval(check,5*60*1000);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) check(); });
+})();
+</script>
+<script id="build1Js">
+/* BUILD 1V1: two players build a hero on the main build screen, from the same universes, then the two heroes fight five rounds.
+   Room: {mode,ver,hostUid,guestUid,picks,round,seed:{sc,v},host:{name,b,cur,cr,ur,done,on,left},guest:{...},again:{host,guest}}
+   The battlefields and the luck of each fight are drawn once and kept in the room, so both screens always show the same result. */
+(function(){
+  const OK=window.BAS_ONLINE, el=id=>document.getElementById(id), KIND="build1", CATN=categories.length;
+  let ref=null, database=null, code="", me="", room=null, round=0, shown=0, stops=[], sure=0;
+  const esc=OK.esc, them=()=>me==="host"?"guest":"host", rival=()=>(room&&room[them()])||{}, foeName=()=>rival().name||"Your friend";
+  const count=s=>Object.keys((s&&s.b)||{}).length, live=()=>!!ref&&round>0;
+  const say=t=>{ el("boStatus").textContent=t; };
+  const newSeed=()=>({sc:shuffleArray(SCENARIOS.map((_,i)=>i)).slice(0,5), v:Array.from({length:10},()=>Math.round((Math.random()*5-2.5)*100)/100)});
+
+  /* ---- lobby ---- */
+  function open(){
+    if(live()){ el("buildGame").scrollIntoView({behavior:"smooth"}); return; }
+    el("buildOnline").hidden=false; document.body.style.overflow="hidden";
+    let n=""; try{ n=localStorage.getItem("basName")||""; }catch(e){}
+    if(!el("boName").value) el("boName").value=n;
+    view(false);
+    say(OK.offerBack(KIND,el("boCode"))||(Object.keys(board).length?"Starting a match clears the build you have now.":""));
+  }
+  function shut(){ el("buildOnline").hidden=true; document.body.style.overflow=""; }
+  function view(waiting){
+    el("boSetup").hidden=waiting; el("boWait").hidden=!waiting;
+    el("boClose").textContent=waiting?"Cancel":"Close";
+  }
+  function close(){
+    if(ref&&!round){ const r=ref; r.child(me+"/on").onDisconnect().cancel(); detach(); r.remove().catch(()=>{}); OK.finished(KIND); }
+    shut();
+  }
+  function name(){
+    const n=el("boName").value.trim().slice(0,12)||"Player";
+    try{ localStorage.setItem("basName",n); }catch(e){}
+    return n;
+  }
+  async function connect(){
+    await OK.ready();
+    if(!firebase.apps.length) firebase.initializeApp({apiKey:"AIzaSyBMsSy3ev4VqaxTQPevWGaW06AIkLgR25I",authDomain:"superhero-game-286e7.firebaseapp.com",databaseURL:"https://superhero-game-286e7-default-rtdb.firebaseio.com",projectId:"superhero-game-286e7"});
+    const user=await OK.signIn();
+    database=firebase.database(); OK.watch(database);
+    return user.uid;
+  }
+  async function create(){
+    say("Making your room...");
+    const uid=await connect(), abc="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let c, r;
+    do{ c=Array.from({length:6},()=>abc[Math.floor(Math.random()*abc.length)]).join(""); r=database.ref("rooms/"+c); }while((await r.get()).exists());
+    await r.set({mode:KIND, ver:OK.VER, createdAt:Date.now(), hostUid:uid, picks:[...picks], round:1, seed:newSeed(), host:{name:name(),on:true}});
+    attach(r,c,"host");
+    el("boRoom").textContent=c; el("boMix").textContent=pickNames()||"all universes";
+    view(true); say("");
+  }
+  async function join(){
+    const c=el("boCode").value.trim().toUpperCase();
+    if(!c){ say("Type the code your friend sent you."); return; }
+    say("Joining...");
+    const uid=await connect(), r=database.ref("rooms/"+c), v=(await r.get()).val();
+    if(!v){ OK.finished(KIND); say("No room with that code. Check it with your friend."); return; }
+    if(v.mode!==KIND){ say("That code belongs to a different game mode. Open that mode to join it."); return; }
+    const bad=OK.versionProblem(v.ver); if(bad){ say(bad); return; }
+    let seat="host";
+    if(v.hostUid!==uid){
+      seat="guest";
+      const t=await r.child("guestUid").transaction(cur=>cur&&cur!==uid?undefined:uid);
+      if(!t.committed){ say("That room already has two players."); return; }
+    }
+    await r.child(seat).update({name:name(),on:true,left:null});
+    attach(r,c,seat); say("");
+    if(seat==="host"&&!v.guest){ el("boRoom").textContent=c; el("boMix").textContent=(v.picks||[]).join(", ")||"all universes"; view(true); }
+  }
+
+  /* ---- the room ---- */
+  function attach(r,c,seat){
+    detach(); ref=r; code=c; me=seat; round=0; shown=0;
+    OK.entered(KIND,c);
+    const see=r.on("value",s=>update(s.val())), con=database.ref(".info/connected"), mine=r.child(seat+"/on");
+    const up=con.on("value",s=>{ if(s.val()){ mine.onDisconnect().set(false); mine.set(true).catch(()=>{}); } });
+    stops=[()=>r.off("value",see),()=>con.off("value",up)];
+  }
+  function detach(){ stops.forEach(f=>f()); stops=[]; ref=null; room=null; round=0; OK.left(KIND); }
+  function update(v){
+    if(!v||!ref) return;
+    const joined=room&&!room.guest&&v.guest; room=v;
+    if(!v.guest||!v.guest.name||!v.host) return;
+    if(v.round!==round){ if(joined||round) OK.play("join"); begin(v); }
+    if(rival().left){ gone(); return; }
+    paint();
+    if(v.host.done&&v.guest.done&&shown!==round){
+      shown=round; const now=round;
+      $("message").textContent=`Both heroes are ready. Time to fight ${foeName()}.`;
+      setTimeout(()=>{ if(live()&&round===now) fight(); },1400);
+    }
+  }
+  function begin(v){
+    round=v.round; shut();
+    $("tournamentOverlay").classList.remove("show");
+    resetBoard(); setPicks(v.picks||[]); lockFilter();
+    $("buildGame").classList.add("versus"); el("mix").classList.add("versus"); el("boBar").hidden=false;
+    const s=v[me]||{};
+    Object.entries(s.b||{}).forEach(([c,n])=>{ const h=heroes.find(x=>x.name===n); if(h&&categories.includes(c)){ board[c]=h; usedHeroes.add(n); } });
+    if(s.cr) characterRespinsLeft=0;
+    if(s.ur) universeRespinsLeft=0;
+    const cur=s.cur&&heroes.find(x=>x.name===s.cur);
+    if(cur){ // came back with a hero still in hand
+      current=cur; currentUniverse=heroCategory(cur); $("spinBtn").disabled=true;
+      setAvatar(cur); tintReel(currentUniverse); $("universeCurrent").textContent=currentUniverse;
+      $("heroName").textContent=cur.name; $("heroMeta").textContent=heroSourceLabel(cur);
+    }
+    $("message").textContent=cur?`${cur.name} is yours. Pick an open slot.`:`You're building against ${foeName()}. Spin for a hero.`;
+    updateRespinButtons(); render();
+    el("buildGame").scrollIntoView({block:"start"});
+    if(categories.every(c=>board[c])) finish();
+  }
+  function push(inHand){
+    const b={}; categories.forEach(c=>{ if(board[c]) b[c]=board[c].name; });
+    ref.child(me).update({b, cur:inHand||(current&&current.name)||"", cr:characterRespinsLeft?0:1, ur:universeRespinsLeft?0:1, done:categories.every(c=>board[c])}).catch(()=>{});
+  }
+  function paint(){
+    const mine=room[me]||{}, r=rival(), full=categories.every(c=>board[c]);
+    const side=(cls,n,s,k)=>`<div class="${cls}"><b>${esc(n)}</b><span>${s}</span><i style="--p:${k/CATN}"></i></div>`;
+    const k=categories.filter(c=>board[c]).length, rk=count(r);
+    const theirs=r.done?"Hero ready":r.on===false?"Reconnecting":`${rk} of ${CATN}`;
+    el("boBar").innerHTML=`${side("me",mine.name||"You",full?"Hero ready":`${k} of ${CATN}`,k)}<em>VS</em>${side("foe",foeName(),theirs,rk)}
+      <p>Room ${esc(code)}. ${esc(pickNames()||"All universes")}.</p><button type="button" id="boLeave">${sure?"Tap again to leave":"Leave match"}</button>`;
+    el("boLeave").onclick=leave;
+    $("progress").textContent=`${k} / ${CATN}`;
+    if(full&&!r.done) $("message").textContent=`Your hero is ready. Waiting for ${foeName()}, ${theirs===`${rk} of ${CATN}`?`who has ${theirs}`:"who is reconnecting"}.`;
+    if(tournamentState&&tournamentState.duel) rematchButton();
+  }
+
+  /* ---- leaving ---- */
+  function leave(){
+    if(!sure){ sure=setTimeout(()=>{ sure=0; if(live()) paint(); },3500); paint(); return; }
+    clearTimeout(sure); sure=0;
+    const r=ref; r.child(me+"/on").onDisconnect().cancel(); r.child(me).update({left:true}).catch(()=>{});
+    solo(); resetBoard();
+  }
+  function solo(){
+    detach(); OK.finished(KIND);
+    $("buildGame").classList.remove("versus"); el("mix").classList.remove("versus"); el("boBar").hidden=true;
+  }
+  function gone(){
+    const n=foeName(), fought=shown===round, full=categories.every(c=>board[c]);
+    ref.child(me+"/on").onDisconnect().cancel(); solo();
+    if(fought){ if(tournamentState&&tournamentState.duel) rematchButton(n); $("message").textContent=`${n} left the match.`; return; }
+    $("message").textContent=full?`${n} left before finishing. You can still take your hero into the tournament.`:`${n} left the match. Keep building and take your hero into the tournament.`;
+  }
+
+  /* ---- the fight ---- */
+  function fighter(b){
+    const p=customHeroProfile(b), s={}; categories.forEach(c=>{ s[c]=safeStat(b[c].s[c],0); });
+    return {name:p.name, s, avg:p.avg, pic:customBattleAvatarHtml(b)};
+  }
+  function score(h,scenario,luck){
+    const vals=categories.map(c=>scoreValue(h,c)), even=Math.max(70,100-(Math.max(...vals)-Math.min(...vals))*.06);
+    return Math.round(Math.max(35,Math.min(97,scenarioScore(scenario,h)*.7+heroOverall(h)*.3+(even-80)*.08+luck)));
+  }
+  function fight(){
+    const b={}; Object.entries(rival().b||{}).forEach(([c,n])=>{ const h=heroes.find(x=>x.name===n); if(h) b[c]=h; });
+    if(!categories.every(c=>b[c]&&board[c])) return;
+    const mine=fighter(board), foe=fighter(b), v=room.seed.v, mo=me==="host"?0:5, fo=5-mo;
+    foe.label=`${foeName()}'s build, ${foe.avg} overall`;
+    const rounds=room.seed.sc.map((k,i)=>{
+      const scenario=SCENARIOS[k], ours=score(mine,scenario,v[mo+i]), theirs=score(foe,scenario,v[fo+i]);
+      const paper=h=>scenarioScore(scenario,h)*.7+heroOverall(h)*.3, result=ours>theirs?"WIN":ours<theirs?"LOSS":"DRAW";
+      return {scenario, opponent:foe, ours, theirs, previewDiff:Math.round(paper(mine)-paper(foe)), result, cls:result.toLowerCase()};
+    });
+    tournamentState={rounds, index:0, avg:mine.avg, duel:{mine:mine.name, foe:foeName()}};
+    $("tournamentOverlay").classList.add("show"); mainFx("sfx","turn"); showRound();
+  }
+  function final(){
+    const t=tournamentState, n=t.duel.foe, foe=t.rounds[0].opponent, sum=k=>t.rounds.reduce((a,r)=>a+r[k],0);
+    const w=t.rounds.filter(r=>r.cls==="win").length, l=t.rounds.filter(r=>r.cls==="loss").length, a=sum("ours"), z=sum("theirs");
+    const win=Math.sign(w-l)||Math.sign(a-z);
+    $("tournamentStage").textContent="The fight is over"; roundPips(t.rounds.length);
+    $("tournamentTitle").textContent=win>0?"YOU WIN":win<0?`${n.toUpperCase()} WINS`:"IT'S A DRAW";
+    $("tournamentSummary").textContent=`${t.duel.mine}, ${t.avg} overall, against ${foe.name}, ${foe.avg} overall.`;
+    $("tournamentScore").textContent=`${w} to ${l}`;
+    $("tournamentTier").textContent="Rounds won";
+    $("finalSummary").textContent=w===l?(win?`Rounds were tied, so total points decide it: ${a} to ${z}.`:`Rounds and total points were both tied at ${a}.`):`Total points were ${a} to ${z}.`;
+    $("tournamentRounds").innerHTML=t.rounds.map(r=>`<div class="round duel"><div class="round-match"><strong>${esc(r.scenario.name)}</strong><span>You ${r.ours}, ${esc(n)} ${r.theirs}</span></div><div class="${r.cls}">${r.result}</div></div>`).join("");
+    $("battleVersus").hidden=true;
+    $("battleIntro").style.display="none"; $("battleResult").style.display="none"; $("tournamentFinal").style.display="block";
+    document.querySelector(".tournament-modal").scrollTop=0;
+    rematchButton(live()?"":n);
+    mainFx("pulse",1); mainFx("sfx",win>0?"done":win<0?"lose":"draw");
+  }
+  function rematchButton(left){
+    const b=$("newBuildFromTournament"), g=(room&&room.again)||{};
+    if(left||!live()){ b.textContent="New build"; b.disabled=false; if(left) $("finalSummary").textContent=`${left} left the match.`; return; }
+    const asked=g[me]===round; b.disabled=asked;
+    b.textContent=asked?`Waiting for ${foeName()}`:g[them()]===round?`Rematch, ${foeName()} is in`:"Rematch";
+  }
+  function again(){
+    const who=me;
+    ref.transaction(v=>{
+      if(!v) return v;
+      v.again=v.again||{}; v.again[who]=v.round;
+      if(v.again.host===v.round&&v.again.guest===v.round){
+        v.round++; v.again=null; v.seed=newSeed();
+        ["host","guest"].forEach(k=>{ v[k]={name:v[k].name,on:v[k].on!==false,left:v[k].left||null}; });
+      }
+      return v;
+    }).catch(()=>{});
+  }
+
+  window.BAS_BUILD1={live,push,fight,final,again,done(){ push(); paint(); }};
+  el("buildOnlineOpen").addEventListener("click",open);
+  el("mixFriend").addEventListener("click",open);
+  el("boClose").addEventListener("click",close);
+  el("boCreate").addEventListener("click",OK.once(create,say));
+  el("boJoin").addEventListener("click",OK.once(join,say));
+  el("boCode").addEventListener("keydown",e=>{ if(e.key==="Enter") el("boJoin").click(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!el("buildOnline").hidden&&!el("boSetup").hidden) close(); });
 })();
 </script>
 </body>
