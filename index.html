@@ -8,7 +8,7 @@
 /* The game's one home is build-a-superhero.com, because a browser keeps scores separately for every address.
    The old address, nstickz.github.io, hands its scores over in the link (docs/index.html). They are taken in here, before anything reads them. */
 (function(){
-  if(/^(www\.build-a-superhero\.com|build-a-superhero\.pages\.dev)$/.test(location.hostname)){ location.replace("https://build-a-superhero.com/"+location.search+location.hash); return; }
+  if(/^(www\.build-a-superhero\.com|build-superhero\.pages\.dev)$/.test(location.hostname)){ location.replace("https://build-a-superhero.com/"+location.search+location.hash); return; }
   var m=location.hash.match(/^#move=([\w-]+)(&daily=[A-Z2-9]{12})?$/); if(!m) return;
   history.replaceState(null,"",location.pathname+location.search+(m[2]?"#"+m[2].slice(1):""));
   var get=function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, put=function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
