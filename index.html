@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.9.0</title>
+<title>Build-A-Superhero 12.10.0</title>
 <script>
 /* The game's one home is build-a-superhero.com, because a browser keeps scores separately for every address.
    The old address, nstickz.github.io, hands its scores over in the link (docs/index.html). They are taken in here, before anything reads them. */
@@ -963,7 +963,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .fighter.them .fighter-avatar{border-color:var(--u2)}
 .fighter-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
 .custom-build-svg{width:100%;height:100%;display:block}
-.versus{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:44px;color:var(--u1)}
+.battle-versus .versus{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:44px;color:var(--u1)}
 .battle-versus.clash #fighterUs .fighter-avatar{animation:mkHitL .45s cubic-bezier(.5,0,.5,1)}
 .battle-versus.clash #fighterThem .fighter-avatar{animation:mkHitR .45s cubic-bezier(.5,0,.5,1)}
 @keyframes mkHitL{0%,100%{transform:none}35%{transform:translateX(-14px) rotate(-3deg)}58%{transform:translateX(52px) rotate(5deg)}}
@@ -1036,7 +1036,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   .slot-label{font-size:15.5px}[data-uni="gaming"] .slot-label{font-size:12px}.slot-hint{font-size:12px}
   .slot-hero-name{font-size:13px}#slots .filled .slot-label,.fit-badge{font-size:12px}.slot-score{font-size:22px}[data-uni="gaming"] .slot-score{font-size:17px}
   .tournament-overlay{padding:8px;align-items:flex-start}.tournament-modal{padding:14px 12px}
-  .versus{font-size:30px}.result-banner{font-size:38px}.battle-versus{gap:8px}.fighter strong{font-size:16px}
+  .battle-versus .versus{font-size:30px}.result-banner{font-size:38px}.battle-versus{gap:8px}.fighter strong{font-size:16px}
   .complete-hero{grid-template-columns:92px 1fr;gap:12px}.complete-avatar{width:92px;height:92px}.bigscore{font-size:50px}
 }
 @media(max-width:480px){#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr}.limited{gap:10px;padding:7px 7px 7px 10px}.limited h2{width:52px}.limited .doomsday-cat small{padding:0 48px;font-size:12px}.limited .ds-cat-runes svg{width:38px;height:38px}
@@ -1046,6 +1046,64 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 @media(prefers-reduced-motion:reduce){#basMain *,.tournament-modal *{animation:none!important;transition:none!important}}
 </style>
 
+<style id="homeCss">
+/* V12.10.0 front page: three calm tabs. Build is the game itself, Daily and Modes are one tap away. */
+#basMain{max-width:1080px;padding-top:16px}
+#mainHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 28px;text-align:left}
+#mainHead .logo{justify-self:start;font-size:30px!important;line-height:1.1;white-space:nowrap;text-shadow:none!important;letter-spacing:.01em;-webkit-text-stroke:0!important;transform:none!important}
+#mainHead[data-uni="gaming"] .logo{font-size:19px!important}#mainHead[data-uni="dc"] .logo{font-size:23px!important}#mainHead[data-uni="fantasy"] .logo{font-size:22px!important}#mainHead[data-uni="anime"] .logo,#mainHead[data-uni="cartoons"] .logo{font-size:25px!important}
+.head-tools{margin:0;justify-self:end;gap:4px}.who-btn{border-color:transparent;background:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.09)}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:96px;min-height:42px;padding:0 18px;border:0;border-radius:99px;background:none;color:#e4e0ee;font:600 16px/1 "Outfit",sans-serif;cursor:pointer;touch-action:manipulation}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}.tabs button[aria-selected="true"]{background:#fff;color:#14141c}
+.tabs i{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#7a3cff;color:#fff;font:700 12.5px/1 "Outfit",sans-serif}.tabs i:empty{display:none}
+#basMain [role="tabpanel"][hidden]{display:none!important}
+.foot{display:flex;justify-content:center;margin-top:28px}.whats-new-btn{color:#d9d6e4;font-weight:500}.version-pill{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+
+/* Build */
+[data-uni="all"]{--bd:1px solid rgba(255,255,255,.1)}
+#buildGame{gap:16px}.uni-reel,#buildGame[data-uni="all"] .uni-reel{display:none}
+.mix{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:0;border:0;background:none}
+.mix-pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;font:500 16px/1.2 "Outfit",sans-serif;text-align:left;cursor:pointer}
+.mix-pick b{font-weight:700}.mix-pick svg{flex:none;width:12px;height:12px;transition:transform .2s}.mix-pick[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mix-pick:disabled{cursor:default}.mix-pick:disabled svg{display:none}
+.mix-friend{min-height:44px;margin:0 0 0 auto;padding:0 4px;border-radius:8px;background:none;color:#fff;font:600 16px/1.2 "Outfit",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.mix-friend:hover{text-decoration-color:#fff}
+.mix .bo-bar{flex:1 0 100%;min-width:0}.mix-more{flex-basis:100%;padding-top:8px}.mix-more[hidden]{display:none}.mix-more p{margin:0 0 2px;font-size:14px}
+.pips{margin-bottom:14px}#slots .slot{min-height:62px;border-color:transparent}#slots .slot.open:not(.clickable) .slot-hint{display:none}
+#buildGame .board.fresh .stats,#buildGame .board.idle .reset{display:none}
+/* the respins take the spin button's place while a hero is waiting for a slot, and leave with them */
+#buildGame .respin-grid{min-height:58px}#buildGame .respin-btn{min-height:58px}
+#buildGame:not(.inhand) .respin-btn,#buildGame.inhand #spinBtn{display:none}
+.instructions{margin-top:14px}
+
+/* Daily and Modes */
+.daily{margin:0}.dl-strip{gap:12px}
+.limited{margin:0 0 20px}#viewModes:not([data-uni="all"]) .limited{display:none}
+.modebar{margin:0 0 12px}.mode{min-height:48px;box-shadow:none}
+#viewModes .subtitle{margin:0 2px 14px;font-size:15px;line-height:1.4;color:#d9d6e4}
+#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.ml-group{padding:14px 12px 10px}.ml-group h2{margin:0 0 6px 8px;font-size:17px}
+#perfectHeroLauncher .ml-row,#perfectHeroLauncher[data-uni="marvel"] .g-solo .ml-row{display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:2px}
+#perfectHeroLauncher .ml-row button{min-height:62px;padding:9px 8px;background:none!important;box-shadow:none!important;text-align:left;font:700 16px/1.25 "Outfit",sans-serif!important}
+#perfectHeroLauncher .ml-row button:hover{background:var(--sl)!important}
+#perfectHeroLauncher .ml-row button::after{content:attr(data-d);display:block;margin-top:2px;font-size:14px;font-weight:400;line-height:1.35;color:#c9c5d6}
+#perfectHeroLauncher .ml-row #doomsdayMarvel{padding-left:12px;font-family:"Cinzel",serif!important;background:radial-gradient(120% 140% at 50% 0%,#12703f,#06261a 70%)!important}#perfectHeroLauncher .ml-row #doomsdayMarvel::after{color:#b9f5d2}
+
+@media(max-width:1000px){#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+  #basMain{padding-top:10px}
+  #mainHead{grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:16px}#mainHead .logo{font-size:clamp(21px,6.4vw,28px)!important}
+  #mainHead[data-uni="gaming"] .logo{font-size:clamp(12px,3.7vw,17px)!important}#mainHead[data-uni="dc"] .logo{font-size:clamp(15px,4.7vw,21px)!important}#mainHead[data-uni="fantasy"] .logo{font-size:clamp(14px,4.4vw,20px)!important}#mainHead[data-uni="anime"] .logo,#mainHead[data-uni="cartoons"] .logo{font-size:clamp(17px,5.2vw,23px)!important}
+  .tabs{grid-column:1/-1;grid-row:2}.tabs button{flex:1;min-width:0;padding:0 6px}
+  .who-btn{max-width:104px;padding:0 8px}
+  .mix{margin-bottom:8px}.mix-pick,.mix-friend{font-size:15px}
+  #buildGame .left .spin,#buildGame .respin-btn{min-height:50px}#buildGame .respin-btn{grid-column:span 2;margin-bottom:0}#buildGame .respin-btn.wide{grid-column:3/-1}
+  .pips{margin-bottom:10px}#slots .slot{min-height:56px}#slots .slot:last-child{min-height:52px}
+  .modebar{gap:6px}.limited{margin-bottom:14px}#perfectHeroLauncher.show{gap:10px}
+}
+@media(max-width:700px){#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr}.ml-group,.ml-group.g-duo{display:block;padding:12px 8px 8px}#perfectHeroLauncher .g-duo .ml-row button,#perfectHeroLauncher .g-duo .ml-row button:nth-child(n+4){grid-column:auto}#perfectHeroLauncher .ml-row button{min-height:58px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cogIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol></svg>
@@ -1068,9 +1126,11 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.9.0</span></button><button type="button" class="who-btn" id="acctBtn">Log in</button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
-  <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
+  <div class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="tabBuild" aria-controls="viewBuild" aria-selected="true">Build</button><button type="button" role="tab" id="tabDaily" aria-controls="viewDaily" aria-selected="false" tabindex="-1">Daily<i id="tabLeft"></i></button><button type="button" role="tab" id="tabModes" aria-controls="viewModes" aria-selected="false" tabindex="-1">Modes</button></div>
+  <div class="head-tools"><button type="button" class="who-btn" id="acctBtn">Log in</button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+</header>
+<div id="viewDaily" role="tabpanel" aria-labelledby="tabDaily" hidden>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
   <div class="dl-head"><h2 id="dlNum">Daily</h2><p>New in <b class="dl-left">--:--:--</b></p><p id="dlStreak"></p><button type="button">Keep my scores</button></div>
   <div class="dl-strip">
@@ -1080,6 +1140,8 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     <button type="button" data-daily="trivia"><span class="dl-art" aria-hidden="true"><svg viewBox="0 0 92 112" preserveAspectRatio="xMidYMid slice"><g fill="#fff" stroke="#14141c" stroke-width="3" stroke-linejoin="round"><path d="M8 88h16v14H8zM23 76h16v26H23zM38 62h16v40H38zM53 46h16v56H53zM68 28h16v74H68z"/><path fill="#14141c" d="M76 6l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g></svg></span><span class="dl-words"><b>Daily Trivia</b><small></small><span class="dl-state">Play</span></span></button>
   </div>
 </section>
+</div>
+<div id="viewModes" role="tabpanel" aria-labelledby="tabModes" data-uni="all" hidden>
 <section class="limited" aria-labelledby="limitedHead">
   <h2 id="limitedHead">Limited time</h2>
   <button type="button" class="doomsday-cat" id="doomsdayOpen" aria-label="Doomsday mode: build an Avengers Doomsday team to stop Doctor Doom"><span>DOOMSDAY</span><small>Avengers: Doomsday. Stop the incursions.</small></button>
@@ -1094,17 +1156,21 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 <button type="button" class="mode" data-filter="Cartoons" data-uni="cartoons">Cartoons</button>
 <button type="button" class="mode" data-filter="Fantasy" data-uni="fantasy">Fantasy</button>
   </div>
-</header>
+  <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <div id="perfectHeroLauncher" data-uni="all">
-  <section class="ml-group g-solo"><h2>Solo</h2><div class="ml-row"><button type="button" id="doomsdayMarvel" aria-label="Doomsday, limited time Marvel mode">Doomsday</button><button type="button" id="perfectHeroOpen"></button><button type="button" id="heroTeamOpen"></button><button type="button" id="arenaOpen"></button></div></section>
-  <section class="ml-group g-online"><h2>Online</h2><div class="ml-row"><button type="button" id="buildOnlineOpen">Build 1V1</button><button type="button" id="pvpOpen"></button><button type="button" id="arenaOnlineOpen"></button><button type="button" id="auctionOpen"></button></div></section>
-  <section class="ml-group g-duo"><h2>2v2</h2><div class="ml-row"><button type="button" id="duoDraftOpen"></button><button type="button" id="duoBlindOpen"></button><button type="button" id="duoRelayOpen"></button><button type="button" id="duoStealOpen"></button><button type="button" id="duoCaptainOpen"></button></div></section>
+  <section class="ml-group g-solo"><h2>Solo</h2><div class="ml-row"><button type="button" id="doomsdayMarvel" data-d="Limited time. Stop Doctor Doom." aria-label="Doomsday, limited time Marvel mode">Doomsday</button><button type="button" id="perfectHeroOpen" data-d="Five stats, no respins. Try to reach rank 1."></button><button type="button" id="heroTeamOpen" data-d="Draft five roles, then face a rival team."></button><button type="button" id="arenaOpen" data-d="Build a hero and watch it fight a rival."></button></div></section>
+  <section class="ml-group g-online"><h2>Online</h2><div class="ml-row"><button type="button" id="buildOnlineOpen" data-d="You both build a hero, then they battle.">Build 1V1</button><button type="button" id="pvpOpen" data-d="Take turns drafting a hero or a team."></button><button type="button" id="arenaOnlineOpen" data-d="Your hero fights a friend's hero."></button><button type="button" id="auctionOpen" data-d="Bid on 18 heroes with $30. 2 to 4 players."></button></div></section>
+  <section class="ml-group g-duo"><h2>2v2</h2><div class="ml-row"><button type="button" id="duoDraftOpen" data-d="Two pairs draft teams, one hero at a time."></button><button type="button" id="duoBlindOpen" data-d="You can't see what your teammate picks."></button><button type="button" id="duoRelayOpen" data-d="Perfect Hero in pairs, taking turns."></button><button type="button" id="duoStealOpen" data-d="Hand the other pair a hero they must use."></button><button type="button" id="duoCaptainOpen" data-d="Pick your captain first, then draft the rest."></button></div></section>
   <div hidden><button type="button" id="perfectHeroDcOpen">PERFECT HERO — DC</button><button type="button" id="heroTeamDcOpen">HERO TEAM — DC</button><button type="button" id="pvpDcOpen">1V1 ONLINE — DC</button><button type="button" id="perfectHeroAnimeOpen">PERFECT HERO — ANIME</button><button type="button" id="heroTeamAnimeOpen">HERO TEAM — ANIME</button><button type="button" id="pvpAnimeOpen">1V1 ONLINE — ANIME</button><button type="button" id="perfectHeroGamingOpen">PERFECT HERO — GAMING</button><button type="button" id="heroTeamGamingOpen">HERO TEAM — GAMING</button><button type="button" id="pvpGamingOpen">1V1 ONLINE — GAMING</button><button type="button" id="perfectHeroComicsOpen">PERFECT HERO — COMICS</button><button type="button" id="heroTeamComicsOpen">HERO TEAM — COMICS</button><button type="button" id="pvpComicsOpen">1V1 ONLINE — COMICS</button><button type="button" id="perfectHeroCartoonsOpen">PERFECT HERO — CARTOONS</button><button type="button" id="heroTeamCartoonsOpen">HERO TEAM — CARTOONS</button><button type="button" id="pvpCartoonsOpen">1V1 ONLINE — CARTOONS</button><button type="button" id="perfectHeroFantasyOpen">PERFECT HERO — FANTASY</button><button type="button" id="heroTeamFantasyOpen">HERO TEAM — FANTASY</button><button type="button" id="pvpFantasyOpen">1V1 ONLINE — FANTASY</button><button type="button" id="perfectHeroAllOpen">PERFECT HERO — ALL</button><button type="button" id="heroTeamAllOpen">HERO TEAM — ALL</button><button type="button" id="pvpAllOpen">1V1 ONLINE — ALL</button></div>
 </div>
+</div>
+<div id="viewBuild" role="tabpanel" aria-labelledby="tabBuild">
 <main class="game" id="buildGame" data-uni="all">
 <section class="mix" id="mix" aria-labelledby="mixHead">
-  <h2 id="mixHead">Universes in this build</h2><p>Tap as many as you like to mix them.</p><button type="button" class="mix-friend" id="mixFriend">Play a friend</button>
+  <button type="button" class="mix-pick" id="mixPick" aria-expanded="false" aria-controls="mixMore"><span id="mixHead">Universes: <b id="mixNow">All</b></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.500 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="mix-friend" id="mixFriend">Play a friend</button>
+  <div class="mix-more" id="mixMore" hidden><p>Tap as many as you like to mix them.</p>
   <div class="mix-row"><button type="button" data-mix="All" data-uni="all" aria-pressed="true">All</button><button type="button" data-mix="Marvel" data-uni="marvel" aria-pressed="false">Marvel</button><button type="button" data-mix="DC" data-uni="dc" aria-pressed="false">DC</button><button type="button" data-mix="Anime" data-uni="anime" aria-pressed="false">Anime</button><button type="button" data-mix="Gaming" data-uni="gaming" aria-pressed="false">Gaming</button><button type="button" data-mix="Comics" data-uni="comics" aria-pressed="false">Comics</button><button type="button" data-mix="Cartoons" data-uni="cartoons" aria-pressed="false">Cartoons</button><button type="button" data-mix="Fantasy" data-uni="fantasy" aria-pressed="false">Fantasy</button></div>
+  </div>
   <div class="bo-bar" id="boBar" aria-live="polite" hidden></div>
 </section>
 <section class="card left" aria-label="Hero reel">
@@ -1128,7 +1194,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   <p class="message" id="message" aria-live="polite">You do not choose the hero. You only choose where they go.</p>
 </section>
 
-<section class="card board" aria-label="Your build">
+<section class="card board fresh idle" aria-label="Your build">
   <div class="board-head">
     <h2>Your build</h2>
     <div class="progress" id="progress">0 / 13</div>
@@ -1153,13 +1219,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   </div>
   <button type="button" class="reset" id="resetBtn">Reset build</button>
   <details class="instructions"><summary>How to play</summary>
-    <p>Pick one universe, a few or all of them, then spin. Your first spin locks them in for the build. The universe buttons at the top of the page still choose the universe for every other mode.</p>
+    <p>Pick one universe, a few or all of them, then spin. Your first spin locks them in for the build. The Modes tab has its own universe buttons for every other mode.</p>
     <p>Each hero goes into one open slot, for good, and is used once. Ratings stay hidden until you place them. Then you see the score and the best slot you had open.</p>
     <p>Weakness is a vulnerability rating, so a low number is good. You get one character respin, plus one universe respin when more than one universe is in play.</p>
     <p>Play a friend starts an online match. You both build from the same universes, and then your two heroes fight each other.</p>
   </details>
 </section>
 </main>
+</div>
+<footer class="foot"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.10.0</span></button></footer>
 </div>
 
 
@@ -1325,6 +1393,18 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.10.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
+<div class="changelog-subtitle">A Cleaner Front Page</div>
+<ul>
+<li><b>Three tabs:</b> Build opens first, with Daily and Modes one tap away. Every mode is still here.</li>
+<li><b>Daily:</b> the number on the tab is how many dailies you have left today.</li>
+<li><b>Modes:</b> every mode now has a short line saying what it is. You can switch universe there in the middle of a build without losing it.</li>
+<li><b>Universes:</b> tap Universes above the reel to pick or mix them.</li>
+<li><b>Only what you need:</b> respins, scores and reset show up when you can use them.</li>
+<li><b>Calmer backgrounds:</b> fewer moving lines and shapes behind the page, and the dots behind the daily games are gone.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.9.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">New Home</div>
 <ul>
@@ -3303,6 +3383,7 @@ const match=(step,...a)=>{const m=window.BAS_BUILD1;if(!m||!m.live())return fals
 function tierName(avg){return avg>=96?"COSMIC":avg>=90?"GOD-TIER":avg>=82?"ELITE":avg>=72?"SUPERHUMAN":"STREET";}
 function render(){
   const filled=categories.filter(c=>board[c]);
+  document.querySelector("#buildGame .board").classList.toggle("fresh",!filled.length);
   $("progress").textContent=`${filled.length} / ${categories.length}`;
   $("buildPips").innerHTML=categories.map(c=>`<i class="${board[c]?fitLabel(board[c].s[c],c).cls:""}"></i>`).join("");
   $("slots").innerHTML=categories.map(c=>{
@@ -3352,9 +3433,10 @@ function universeChoices(pool){
   const available=new Set(pool.map(heroCategory));
   return order.filter(x=>available.has(x));
 }
-function updateFilterButtons(){document.querySelectorAll(".mode,#mix [data-mix]").forEach(b=>b.disabled=filterLocked);}
+function updateFilterButtons(){document.querySelectorAll("#mix [data-mix]").forEach(b=>b.disabled=filterLocked);$("mixPick").disabled=filterLocked;if(filterLocked)openMix(false);document.querySelector("#buildGame .board").classList.toggle("idle",!filterLocked);}
 function updateRespinButtons(){
   const u=$("universeRespinBtn"),c=$("characterRespinBtn"),all=buildUni()==="All";
+  $("buildGame").classList.toggle("inhand",!!current&&!spinning);
   u.hidden=!all;c.classList.toggle("wide",!all);
   u.disabled=spinning||!current||universeRespinsLeft<=0||!all;
   u.innerHTML=`Universe respin <small>${universeRespinsLeft?"1 left, new universe":"Used"}</small>`;
@@ -3989,13 +4071,28 @@ bindTap($("changelogClose"),closeChangelog);
 changelogOverlay.addEventListener("click",e=>{if(e.target===changelogOverlay)closeChangelog()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&changelogOverlay.classList.contains("show"))closeChangelog()});
 
+/* Build, Daily and Modes. A reload stays on the tab you were on. */
+const TABS=["Build","Daily","Modes"];
+function showTab(t,focus){
+  TABS.forEach(n=>{const on=n===t,b=$("tab"+n);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;$("view"+n).hidden=!on;if(on&&focus)b.focus();});
+  try{sessionStorage.setItem("basTab",t);}catch(e){}
+}
+window.basShowTab=showTab;
+TABS.forEach((n,i)=>{
+  $("tab"+n).addEventListener("click",()=>{showTab(n);scrollTo(0,0);});
+  $("tab"+n).addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();showTab(TABS[(i+d+3)%3],true);}});
+});
+{let t="";try{t=sessionStorage.getItem("basTab");}catch(e){}if(TABS.includes(t))showTab(t);}
+function openMix(on){$("mixMore").hidden=!on;$("mixPick").setAttribute("aria-expanded",String(on));}
+$("mixPick").addEventListener("click",()=>openMix($("mixMore").hidden));
+
 /* Puts these universes in the build and shows it. All seven is the same as All. */
 function setPicks(list){
   picks=new Set(list.length<MIX_UNIS.length?list:[]);
   document.querySelectorAll("[data-mix]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mix==="All"?!picks.size:picks.has(b.dataset.mix))));
   $("buildGame").setAttribute("data-uni",buildUni().toLowerCase());$("tournamentOverlay").setAttribute("data-uni",buildUni().toLowerCase());tintReel();
   $("universeCurrent").textContent=picks.size?`Any of ${picks.size} universes`:"Any universe";
-  $("heroMeta").textContent=pickNames()||"All characters";
+  $("heroMeta").textContent=pickNames()||"All characters";$("mixNow").textContent=pickNames()||"All";
   $("message").textContent=!picks.size?"Every universe is in play. Your first spin locks it in.":picks.size===1?`${pickNames()} it is. Your first spin locks it in.`:`${pickNames()} are in play. Your first spin locks them in.`;
   updateRespinButtons();
   warmRun++;const now=pickNames();if(picks.size&&picks.size<4)setTimeout(()=>{if(pickNames()===now)warmPortraits(heroes.filter(inPlay));},400);
@@ -4008,18 +4105,15 @@ function togglePick(u){
 }
 document.querySelectorAll("[data-mix]").forEach(b=>b.addEventListener("click",()=>togglePick(b.dataset.mix)));
 function selectUniverse(btn){
-  if(!btn||filterLocked)return;
-  const f=btn.dataset.filter;
+  const f=btn&&btn.dataset.filter;
   if(!f)return;
   const changed=f!==activeFilter;
   document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   activeFilter=f;
   window.basLeague=f;
-  if(changed){
-    mainFx("universe",f);setAvatar(null);
-  }
-  setPicks(f==="All"?[]:[f]);
+  if(changed)mainFx("universe",f,false,filterLocked); // a build under way keeps its own universes and look
+  if(!filterLocked){if(changed)setAvatar(null);setPicks(f==="All"?[]:[f]);}
   const leagueClass={All:"all-mode",Marvel:null,DC:"dc-mode",Anime:"anime-mode",Gaming:"gaming-mode",Comics:"comics-mode",Cartoons:"cartoons-mode",Fantasy:"fantasy-mode"}[f];
   if(typeof window.showLeague==="function") window.showLeague(leagueClass||null);
   if(typeof window.basRetitle==="function") window.basRetitle(f);
@@ -6281,13 +6375,13 @@ function warmPortraits(list){
     /* Every universe at once: seven colours of light pouring out of one point, with drifting shards. */
     All(){
       const col=["#ff3b43","#4a94ff","#ff5fa6","#2bff88","#ffd400","#ff9a3d","#9f7bff"], bg=layer(W,H,(x,w,h)=>{ const q=x.createRadialGradient(w/2,h*.4,0,w/2,h*.4,Math.hypot(w,h)*.62); q.addColorStop(0,"#4a2291"); q.addColorStop(.4,"#1d0f4a"); q.addColorStop(1,"#070414"); x.fillStyle=q; x.fillRect(0,0,w,h); });
-      const L=()=>Math.hypot(W,H)*.6, ray=Array.from({length:Math.round(170*S)},(_,i)=>({a:R(0,TAU),d:Math.random(),v:R(.10,.34),c:col[i%7]}));
-      const sh=Array.from({length:14},(_,i)=>({a:i*TAU/14+R(-.2,.2),d:R(.42,.98),s:R(26,72),r:R(0,TAU),v:R(-.3,.3),c:col[i%7],k:[R(.5,1),R(.5,1),R(.5,1),R(.5,1)]}));
+      const L=()=>Math.hypot(W,H)*.6, ray=Array.from({length:Math.round(46*S)},(_,i)=>({a:R(0,TAU),d:Math.random(),v:R(.10,.34),c:col[i%7]}));
+      const sh=Array.from({length:6},(_,i)=>({a:i*TAU/6+R(-.2,.2),d:R(.42,.98),s:R(26,72),r:R(0,TAU),v:R(-.3,.3),c:col[i%7],k:[R(.5,1),R(.5,1),R(.5,1),R(.5,1)]}));
       return dt=>{
         put(bg); const cx=W/2,cy=H*.4,M=L(); g.lineCap="round";
-        for(const s of sh){ s.r+=s.v*dt*boost; s.a+=.02*dt*boost; const x=cx+Math.cos(s.a)*M*s.d,y=cy+Math.sin(s.a)*M*s.d; g.save(); g.translate(x,y); g.rotate(s.r); g.beginPath(); s.k.forEach((k,i)=>g.lineTo(Math.cos(i*TAU/4)*s.s*k,Math.sin(i*TAU/4)*s.s*k)); g.closePath(); g.globalAlpha=.2+pulse*.3; g.fillStyle=s.c; g.fill(); g.globalAlpha=.75; g.lineWidth=1.6; g.strokeStyle=s.c; g.stroke(); g.restore(); }
+        for(const s of sh){ s.r+=s.v*dt*boost; s.a+=.02*dt*boost; const x=cx+Math.cos(s.a)*M*s.d,y=cy+Math.sin(s.a)*M*s.d; g.save(); g.translate(x,y); g.rotate(s.r); g.beginPath(); s.k.forEach((k,i)=>g.lineTo(Math.cos(i*TAU/4)*s.s*k,Math.sin(i*TAU/4)*s.s*k)); g.closePath(); g.globalAlpha=.07+pulse*.3; g.fillStyle=s.c; g.fill(); g.globalAlpha=.2+pulse*.4; g.lineWidth=1.6; g.strokeStyle=s.c; g.stroke(); g.restore(); }
         g.globalCompositeOperation="lighter";
-        for(const p of ray){ p.d+=dt*p.v*(.4+p.d*1.8)*boost; if(p.d>1){ p.d=R(.02,.14); p.a=R(0,TAU); } const d0=p.d*M,d1=d0+(8+p.d*46)*(.6+boost*.5); g.globalAlpha=Math.min(1,p.d*2.4); g.strokeStyle=p.c; g.lineWidth=.8+p.d*2.4; g.beginPath(); g.moveTo(cx+Math.cos(p.a)*d0,cy+Math.sin(p.a)*d0); g.lineTo(cx+Math.cos(p.a)*d1,cy+Math.sin(p.a)*d1); g.stroke(); }
+        for(const p of ray){ p.d+=dt*p.v*(.4+p.d*1.8)*boost; if(p.d>1){ p.d=R(.02,.14); p.a=R(0,TAU); } const d0=p.d*M,d1=d0+(8+p.d*46)*(.6+boost*.5); g.globalAlpha=Math.min(.45+pulse*.5,p.d*2.4); g.strokeStyle=p.c; g.lineWidth=.8+p.d*2.4; g.beginPath(); g.moveTo(cx+Math.cos(p.a)*d0,cy+Math.sin(p.a)*d0); g.lineTo(cx+Math.cos(p.a)*d1,cy+Math.sin(p.a)*d1); g.stroke(); }
         g.globalAlpha=1; g.globalCompositeOperation="source-over";
       };
     }
@@ -6315,10 +6409,10 @@ function warmPortraits(list){
     if(t-last<30) return;                       // about 30 frames a second
     const dt=Math.min(.06,(t-last)/1000); last=t; frame(dt); painted++;
   }
-  function universe(u){
+  function universe(u,busy){
     if(!SCENES[u]) u="All";
     const slug=u.toLowerCase();
-    ["mainHead","buildGame","reveal","tournamentOverlay","perfectHeroLauncher"].forEach(id=>{ const e=document.getElementById(id); if(e) e.setAttribute("data-uni",slug); });
+    (busy?["mainHead","viewModes","perfectHeroLauncher"]:["mainHead","viewModes","buildGame","reveal","tournamentOverlay","perfectHeroLauncher"]).forEach(id=>{ const e=document.getElementById(id); if(e) e.setAttribute("data-uni",slug); });
     const line=document.getElementById("uniLine"); if(line&&window.BAS_ONLINE) line.textContent=BAS_ONLINE.uni(u).line;
     if(u===cur&&sc) return;
     const had=!!sc; cur=u; if(!g) return;
@@ -6355,7 +6449,7 @@ function warmPortraits(list){
   const muted=()=>!BAS_SET.sound();
 
   window.BAS_MAIN={
-    universe(u,quiet){ voice=VOICE[u]?u:"All"; universe(u); if(!quiet) sfx("universe"); },
+    universe(u,quiet,busy){ if(!busy) voice=VOICE[u]?u:"All"; universe(u,busy); if(!quiet) sfx("universe",u); },
     spin(on){ want=on?5:1; }, pulse(n){ pulse=Math.min(1,n||1); }, sfx, calm,
     state:()=>({universe:cur,painted,covered,boost,W,H})
   };
@@ -9643,8 +9737,8 @@ if(typeof document!=="undefined"){
 </script>
 <style id="dailyCss">
 /* V12.2.0 DAILY. A newspaper comic strip: three panels, each printed in its own ink. */
-.daily,#dailyOverlay{--paper:#e6eaee;--ink:#14141c;--soft:#4b4f5c;--c:#17b4ea;--m:#d6006c;--y:#ffd21a;--good:#1c9a54;--bad:#d3263c;--card:#fff;--onink:#fff;--fill:#d3d9e0;--cell:#dde2e8;--line:#c9ced6;--mute:#a8adb8;--dash:#8d93a0;--ring:#1457ff;--done:#14141c;--donet:#fff;--gbg:#fff;--gt:#1f1f1f;--gl:#747775;--gh:#f2f5f9}
-[data-look="dark"] .daily,[data-look="dark"] #dailyOverlay{--paper:#262631;--ink:#f1eff7;--soft:#b6b4c4;--card:#15151d;--onink:#14141c;--fill:#3a3a49;--cell:#2f2f3c;--line:#3c3c4b;--mute:#5d5d70;--dash:#77778c;--ring:#8fb0ff;--done:#3a3a49;--donet:#f1eff7;--gbg:#131314;--gt:#e3e3e3;--gl:#8e918f;--gh:#26272b;color-scheme:dark}
+.daily,#dailyOverlay{--desk:#c3c9d6;--paper:#e6eaee;--ink:#14141c;--soft:#4b4f5c;--c:#17b4ea;--m:#d6006c;--y:#ffd21a;--good:#1c9a54;--bad:#d3263c;--card:#fff;--onink:#fff;--fill:#d3d9e0;--cell:#dde2e8;--line:#c9ced6;--mute:#a8adb8;--dash:#8d93a0;--ring:#1457ff;--done:#14141c;--donet:#fff;--gbg:#fff;--gt:#1f1f1f;--gl:#747775;--gh:#f2f5f9}
+[data-look="dark"] .daily,[data-look="dark"] #dailyOverlay{--desk:#14141c;--paper:#262631;--ink:#f1eff7;--soft:#b6b4c4;--card:#15151d;--onink:#14141c;--fill:#3a3a49;--cell:#2f2f3c;--line:#3c3c4b;--mute:#5d5d70;--dash:#77778c;--ring:#8fb0ff;--done:#3a3a49;--donet:#f1eff7;--gbg:#131314;--gt:#e3e3e3;--gl:#8e918f;--gh:#26272b;color-scheme:dark}
 [data-ink="draft"],[data-daily="draft"]{--k:var(--c);--kt:#04141c}
 [data-ink="mystery"],[data-daily="mystery"]{--k:var(--m);--kt:#fff}
 [data-ink="boss"],[data-daily="boss"]{--k:var(--y);--kt:#1a1400}
@@ -9671,7 +9765,7 @@ if(typeof document!=="undefined"){
 @media(max-width:820px){.dl-strip{gap:6px}.dl-strip button{grid-template-columns:clamp(54px,17vw,92px) minmax(0,1fr);min-height:92px}
   .dl-words{padding:6px 7px}.dl-words b{font-size:clamp(15px,4.9vw,24px)}.dl-words small{font-size:12px;line-height:1.2}.dl-state{margin-top:2px;padding:3px 8px;font-size:13px}.daily{padding:8px}.dl-head{gap:2px 14px}.dl-head button{margin-left:0}}
 
-#dailyOverlay{position:fixed;inset:0;z-index:99980;overflow:auto;overscroll-behavior:contain;padding:18px 14px 40px;background:radial-gradient(rgba(255,255,255,.09) 1.6px,transparent 1.9px) 0 0/12px 12px,#14141c;color:var(--ink);font:500 16px/1.45 "Outfit",system-ui,sans-serif}
+#dailyOverlay{position:fixed;inset:0;z-index:99980;overflow:auto;overscroll-behavior:contain;padding:18px 14px 40px;background:var(--desk);color:var(--ink);font:500 16px/1.45 "Outfit",system-ui,sans-serif}
 #dailyOverlay[hidden]{display:none}
 .dl-sheet{max-width:940px;margin:0 auto;padding:14px 18px 22px;background:var(--paper);border-radius:4px}
 .dl-sheet header{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -10510,6 +10604,8 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     if(shown!==day){ shown=day;
       const i=strip.querySelector("#dlBossPic"); i.onerror=()=>{ i.style.visibility="hidden"; }; i.style.visibility=""; i.src=bossPic(b[0]);
     }
+    const left=MODES.filter(m=>!played(st,day,m)).length, tab=document.getElementById("tabDaily");
+    tab.querySelector("i").textContent=left||""; tab.setAttribute("aria-label",left?`Daily, ${left} left to play today`:"Daily, all done today");
     const known=!!played(st,day,"mystery"); if(tile!==day+":"+known){ tile=day+":"+known; blur(strip.querySelector("#dlBlur"),mysteryPuzzle(day).hero,0,known); } // the full picture once you have finished
     tick();
   }
@@ -11067,7 +11163,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
 
   /* ---- lobby ---- */
   function open(){
-    if(live()){ el("buildGame").scrollIntoView({behavior:"smooth"}); return; }
+    if(live()){ basShowTab("Build"); el("buildGame").scrollIntoView({behavior:"smooth"}); return; }
     el("buildOnline").hidden=false; document.body.style.overflow="hidden";
     let n=""; try{ n=localStorage.getItem("basName")||""; }catch(e){}
     if(!el("boName").value) el("boName").value=n;
@@ -11163,7 +11259,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     }
     $("message").textContent=cur?`${cur.name} is yours. Pick an open slot.`:`You're building against ${foeName()}. Spin for a hero.`;
     updateRespinButtons(); render();
-    el("buildGame").scrollIntoView({block:"start"});
+    basShowTab("Build"); el("buildGame").scrollIntoView({block:"start"});
     if(categories.every(c=>board[c])) finish();
   }
   function push(inHand){
