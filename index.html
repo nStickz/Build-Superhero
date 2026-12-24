@@ -963,7 +963,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .fighter.them .fighter-avatar{border-color:var(--u2)}
 .fighter-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
 .custom-build-svg{width:100%;height:100%;display:block}
-.versus{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:44px;color:var(--u1)}
+.battle-versus .versus{font-family:var(--uf);font-weight:var(--fw);font-style:var(--fst);font-size:44px;color:var(--u1)}
 .battle-versus.clash #fighterUs .fighter-avatar{animation:mkHitL .45s cubic-bezier(.5,0,.5,1)}
 .battle-versus.clash #fighterThem .fighter-avatar{animation:mkHitR .45s cubic-bezier(.5,0,.5,1)}
 @keyframes mkHitL{0%,100%{transform:none}35%{transform:translateX(-14px) rotate(-3deg)}58%{transform:translateX(52px) rotate(5deg)}}
@@ -1036,7 +1036,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
   .slot-label{font-size:15.5px}[data-uni="gaming"] .slot-label{font-size:12px}.slot-hint{font-size:12px}
   .slot-hero-name{font-size:13px}#slots .filled .slot-label,.fit-badge{font-size:12px}.slot-score{font-size:22px}[data-uni="gaming"] .slot-score{font-size:17px}
   .tournament-overlay{padding:8px;align-items:flex-start}.tournament-modal{padding:14px 12px}
-  .versus{font-size:30px}.result-banner{font-size:38px}.battle-versus{gap:8px}.fighter strong{font-size:16px}
+  .battle-versus .versus{font-size:30px}.result-banner{font-size:38px}.battle-versus{gap:8px}.fighter strong{font-size:16px}
   .complete-hero{grid-template-columns:92px 1fr;gap:12px}.complete-avatar{width:92px;height:92px}.bigscore{font-size:50px}
 }
 @media(max-width:480px){#perfectHeroLauncher.show,#perfectHeroLauncher.show[data-uni="marvel"]{grid-template-columns:1fr}.limited{gap:10px;padding:7px 7px 7px 10px}.limited h2{width:52px}.limited .doomsday-cat small{padding:0 48px;font-size:12px}.limited .ds-cat-runes svg{width:38px;height:38px}
@@ -1069,7 +1069,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 .mix-pick:disabled{cursor:default}.mix-pick:disabled svg{display:none}
 .mix-friend{min-height:44px;margin:0 0 0 auto;padding:0 4px;border-radius:8px;background:none;color:#fff;font:600 16px/1.2 "Outfit",sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
 .mix-friend:hover{text-decoration-color:#fff}
-.mix-more{flex-basis:100%;padding-top:8px}.mix-more[hidden]{display:none}.mix-more p{margin:0 0 2px;font-size:14px}
+.mix .bo-bar{flex:1 0 100%;min-width:0}.mix-more{flex-basis:100%;padding-top:8px}.mix-more[hidden]{display:none}.mix-more p{margin:0 0 2px;font-size:14px}
 .pips{margin-bottom:14px}#slots .slot{min-height:62px;border-color:transparent}#slots .slot.open:not(.clickable) .slot-hint{display:none}
 #buildGame .board.fresh .stats,#buildGame .board.idle .reset{display:none}
 /* the respins take the spin button's place while a hero is waiting for a slot, and leave with them */
