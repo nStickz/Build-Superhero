@@ -3,7 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build-A-Superhero 12.8.0</title>
+<title>Build-A-Superhero 12.9.0</title>
+<script>
+/* The game's one home is build-a-superhero.com, because a browser keeps scores separately for every address.
+   The old address, nstickz.github.io, hands its scores over in the link (docs/index.html). They are taken in here, before anything reads them. */
+(function(){
+  if(/^(www\.build-a-superhero\.com|build-superhero\.pages\.dev)$/.test(location.hostname)){ location.replace("https://build-a-superhero.com/"+location.search+location.hash); return; }
+  var m=location.hash.match(/^#move=([\w-]+)(&daily=[A-Z2-9]{12})?$/); if(!m) return;
+  history.replaceState(null,"",location.pathname+location.search+(m[2]?"#"+m[2].slice(1):""));
+  var get=function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, put=function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} };
+  try{
+    var o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),function(c){ return c.charCodeAt(0); })));
+    var n=0; for(var i=0;i<m[1].length;i++) n=(n*31+m[1].charCodeAt(i))|0;
+    if(get("basMoved")===String(n)) return; // already brought over: visiting the old link again changes nothing
+    /* a link from anywhere else could be a prank, so it never touches scores that are already here without asking */
+    if(document.referrer.indexOf("https://nstickz.github.io/")!==0&&get("basDaily")&&!confirm("Add the scores from this link to the ones on this device?")) return;
+    put("basMoved",String(n));
+    var s=o.set||{}, ok={basName:/^[^<>]{1,12}$/,basLook:/^(dark|light|auto)$/,basSound:/^(on|off)$/,basVol:/^\d{1,3}$/,basDailyGuest:/^1$/};
+    Object.keys(ok).forEach(function(k){ if(typeof s[k]==="string"&&ok[k].test(s[k])&&get(k)===null) put(k,s[k]); });
+    if("FCBAS".indexOf(s.dsBestRank||"-")>"FCBAS".indexOf(get("dsBestRank")||"-")&&s.dsBestRank.length===1) put("dsBestRank",s.dsBestRank); // the better Doomsday rank stays
+    window.BAS_MOVED={daily:o.daily&&typeof o.daily==="object"?o.daily:null,account:!!o.account};
+  }catch(e){}
+})();
+</script>
+<meta name="description" content="Spin heroes from every universe and build your own. Four new daily games every night, plus online modes with friends.">
+<link rel="canonical" href="https://build-a-superhero.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build-A-Superhero">
+<meta property="og:title" content="Build-A-Superhero">
+<meta property="og:description" content="Spin heroes from every universe and build your own. Four new daily games every night.">
+<meta property="og:url" content="https://build-a-superhero.com/">
+<meta property="og:image" content="https://build-a-superhero.com/img/app/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&family=Anton&family=Bangers&family=Russo+One&display=swap" rel="stylesheet">
@@ -1037,7 +1068,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
 
 <div class="app" id="basMain">
 <header id="mainHead" data-uni="all">
-  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.8.0</span></button><button type="button" class="who-btn" id="acctBtn">Log in</button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
+  <div class="head-tools"><button type="button" class="whats-new-btn" id="whatsNewBtn">What's new <span class="version-pill">12.9.0</span></button><button type="button" class="who-btn" id="acctBtn">Log in</button><button type="button" class="cog" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cogIcon"/></svg></button></div>
   <h1 class="logo">BUILD-A-<span>SUPERHERO</span></h1>
   <p class="subtitle" id="uniLine">Every hero from every universe in one pool.</p>
 <section class="daily" id="dailyStrip" aria-labelledby="dlNum">
@@ -1294,6 +1325,15 @@ button{font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipul
     </div>
 
     <div class="changelog-entry current">
+<div class="changelog-entry-head"><div class="changelog-version">V12.9.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
+<div class="changelog-subtitle">New Home</div>
+<ul>
+<li><b>New address:</b> the game now lives at build-a-superhero.com.</li>
+<li><b>Your scores come with you:</b> open the old link on each device you play on and it brings your daily scores, streak and settings over.</li>
+<li><b>Accounts:</b> log in once more on the new site.</li>
+</ul>
+</div>
+<div class="changelog-entry">
 <div class="changelog-entry-head"><div class="changelog-version">V12.8.0</div><div class="changelog-date">DECEMBER 24, 2026</div></div>
 <div class="changelog-subtitle">Accounts</div>
 <ul>
@@ -10436,7 +10476,7 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
     const L={
       draft:r=>`${Math.floor(r.s)}% of perfect`, mystery:r=>`Mystery Hero ${r.n||"X"}/${r.n?TRIES:r.q.length||TRIES}`, boss:r=>`Daily Boss ${r.w?"won":"lost"}`, trivia:r=>`Daily Trivia ${marks(r)}/${ASKS}`
     };
-    const url="https://nstickz.github.io/Build-Superhero/";
+    const url="https://build-a-superhero.com/";
     if(which) return [`Build-A-Superhero Daily #${day}`,L[which](d[which])+fire,squares(d[which].q),url].join("\n");
     return [`Build-A-Superhero Daily #${day}`+fire,...MODES.filter(m=>d[m]).flatMap(m=>[(m==="draft"?"Daily Draft ":"")+L[m](d[m]),squares(d[m].q)]),url].join("\n");
   }
@@ -10943,6 +10983,13 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) hub(); });
   setInterval(()=>{ if(!document.hidden) tick(); },1000);
   hub();
+  /* one line for players arriving from the old address */
+  function movedNote(scores,account){
+    const e=document.createElement("div"); e.id="basMovedNote"; e.setAttribute("role","status");
+    e.innerHTML=`<span>This is the game's new home.${scores?" Your scores came with you.":""} ${account?"Log in once more to use your account here.":"Save this address for next time."}</span>${account?'<button type="button" data-in>Log in</button>':""}<button type="button" class="x">OK</button>`;
+    e.onclick=x=>{ const b=x.target.closest("button"); if(!b) return; e.remove(); if("in" in b.dataset) openAccount(); };
+    document.body.append(e);
+  }
   /* missing scores: try this browser's second copy, then the online backup */
   (async()=>{
     let m=location.hash.match(/^#daily=([A-Z2-9]{12})$/i);
@@ -10953,6 +11000,12 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
       let s=null; try{ s=JSON.parse(await vault("readonly",o=>o.get("save"))||"null"); }catch(e){}
       if(s){ write(merge(read(),s)); hub(); }
       else if(!m){ const c=(document.cookie.match(/basDailyCode=([A-Z2-9]{12})/)||[])[1]; if(c) try{ const g=await fetchSave(c); if(g){ write(merge(read(),g)); hub(); } }catch(e){} }
+    }
+    const moved=window.BAS_MOVED;
+    if(moved){
+      const old=clean(moved.daily), mine=read(), n=Object.keys(old.days).length; write(merge(old,mine)); hub();
+      if(old.code&&read().code!==old.code) fetchSave(old.code).then(g=>{ if(g){ g.code=""; write(merge(g,read())); hub(); sync().catch(()=>{}); } }).catch(()=>{});
+      movedNote(n||old.code,moved.account);
     }
     if(m){ history.replaceState(null,"",location.pathname+location.search); open("save"); at.link=true; draw(); body.querySelector("#dlCode").value=m[1].toUpperCase(); bringBack(m[1]); }
     else if(read().code) setTimeout(()=>sync().then(hub,()=>{}),APP&&!Object.keys(read().days).length?0:2500);
@@ -10968,11 +11021,11 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
 .ok-back{margin:0 0 8px;font-weight:600}
 </style>
 <style id="updateBannerCss">
-#basUpdate{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+#basUpdate,#basMovedNote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
   max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:#1b1408;color:#fff3cf;border:1px solid #e3b65c;box-shadow:0 10px 40px rgba(0,0,0,.6);font:700 14px/1.3 "Outfit",system-ui,sans-serif}
-#basUpdate.on{display:flex}
-#basUpdate button{min-height:40px;border-radius:10px;border:0;padding:8px 14px;font-weight:900;letter-spacing:.06em;cursor:pointer;background:linear-gradient(180deg,#ffe7a8,#c99a42);color:#1d1205}
-#basUpdate button.x{background:transparent;color:#fff3cf;border:1px solid rgba(255,243,207,.35)}
+#basUpdate.on,#basMovedNote{display:flex}#basMovedNote{box-sizing:border-box;width:max-content}#basMovedNote span{text-align:center}
+#basUpdate button,#basMovedNote button{min-height:40px;border-radius:10px;border:0;padding:8px 14px;font-weight:900;letter-spacing:.06em;cursor:pointer;background:linear-gradient(180deg,#ffe7a8,#c99a42);color:#1d1205}
+#basUpdate button.x,#basMovedNote button.x{background:transparent;color:#fff3cf;border:1px solid rgba(255,243,207,.35)}
 </style>
 <div id="basUpdate" role="status" aria-live="polite"><span>A new version of the game is out.</span><button type="button" id="basUpdateGo">REFRESH</button><button type="button" class="x" id="basUpdateLater" aria-label="Dismiss">LATER</button></div>
 <script id="updateCheckJs">
@@ -10982,13 +11035,15 @@ Which DC tyrant rules the burning planet Apokolips?|Darkseid|dark side;darkside;
   if(!/^https?:$/.test(location.protocol)) return;
   const box=document.getElementById("basUpdate");
   const mine=Date.parse(document.lastModified)||0;
-  let dismissed=false;
+  let dismissed=false, tag=""; // some hosts send a tag for each version of the page instead of a date
   async function check(){
     if(dismissed||document.hidden) return;
     try{
       const r=await fetch(location.pathname+"?u="+Date.now(),{method:"HEAD",cache:"no-store"});
       const lm=Date.parse(r.headers.get("last-modified")||"")||0;
-      if(lm && mine && lm-mine>60000) box.classList.add("on");
+      const t=r.ok?(r.headers.get("etag")||"").replace(/^W\//,""):"";
+      if(lm ? mine && lm-mine>60000 : t && tag && t!==tag) box.classList.add("on");
+      if(!tag) tag=t;
     }catch(e){}
   }
   document.getElementById("basUpdateGo").onclick=()=>{ location.replace(location.pathname+"?r="+Date.now()+location.hash); };
