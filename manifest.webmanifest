@@ -1,8 +1,8 @@
 {
-  "id": "/Build-Superhero/",
+  "id": "/",
   "name": "Build-A-Superhero",
   "short_name": "Superhero",
-  "description": "Spin heroes, build a team, and play three new dailies every night.",
+  "description": "Spin heroes, build a team, and play four new dailies every night.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

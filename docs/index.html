@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-A-Superhero has moved</title>
+<meta name="referrer" content="origin">
+<meta name="description" content="Build-A-Superhero is now at build-a-superhero.com.">
+<link rel="canonical" href="https://build-a-superhero.com/">
+<meta property="og:title" content="Build-A-Superhero">
+<meta property="og:description" content="Spin heroes from every universe and build your own. Four new daily games every night.">
+<meta property="og:url" content="https://build-a-superhero.com/">
+<meta property="og:image" content="https://build-a-superhero.com/img/app/icon-512.png">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0b0820;color:#fff;font:500 18px/1.5 system-ui,sans-serif}
+main{box-sizing:border-box;width:100%;max-width:460px;padding:24px;text-align:center}
+h1{margin:0 0 8px;font-size:26px;line-height:1.2}p{margin:0 0 20px;color:#d9d6e4}
+a{display:block;padding:14px;border-radius:12px;background:#7a3cff;color:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #8fb0ff;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Build-A-Superhero has moved</h1>
+  <p id="say" role="status">Taking you to the new site with your scores...</p>
+  <a id="go" href="https://build-a-superhero.com/" hidden>Go to build-a-superhero.com</a>
+  <noscript><p>The game is now at <a href="https://build-a-superhero.com/">build-a-superhero.com</a>. Turn on JavaScript to bring your scores along.</p></noscript>
+</main>
+<script>
+/* The old address. Scores live in this browser under nstickz.github.io, where the new site can't see them, so this page
+   passes them along in the part of the link after #, which is never sent to a server. Nothing here is ever deleted or
+   changed: if the new site can't be reached, everything stays put for the next visit. No sign-in details are sent. */
+(async function(){
+  var NEW="https://build-a-superhero.com/", go=document.getElementById("go"), say=document.getElementById("say");
+  if(location.hostname!=="nstickz.github.io"){ location.replace("/"); return; }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  /* the game keeps a second copy of the scores here, for when the first one is cleared */
+  function copy(){
+    return new Promise(function(done){
+      setTimeout(function(){ done(null); },1500);
+      try{
+        var q=indexedDB.open("basDaily",1);
+        q.onupgradeneeded=function(){ q.result.createObjectStore("kv"); };
+        q.onerror=q.onblocked=function(){ done(null); };
+        q.onsuccess=function(){ try{ var r=q.result.transaction("kv","readonly").objectStore("kv").get("save"); r.onsuccess=function(){ q.result.close(); done(r.result||null); }; r.onerror=function(){ done(null); }; }catch(e){ done(null); } };
+      }catch(e){ done(null); }
+    });
+  }
+  function parse(s){ try{ var o=JSON.parse(s); return o&&typeof o==="object"?o:null; }catch(e){ return null; } }
+  function pack(o){ var b=new TextEncoder().encode(JSON.stringify(o)), s=""; b.forEach(function(x){ s+=String.fromCharCode(x); }); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  async function link(){
+    var out={set:{}}, daily=parse(get("basDaily"))||parse(await copy()), code=(document.cookie.match(/basDailyCode=([A-Z2-9]{12})/)||[])[1];
+    if(!daily&&code) daily={code:code}; // only the backup code is left: the new site fetches the rest
+    if(daily) out.daily=daily;
+    ["basName","basLook","basSound","basVol","basDailyGuest","dsBestRank"].forEach(function(k){ var v=get(k); if(v!==null) out.set[k]=v; });
+    if(get("basWho")) out.account=1;
+    var priv=(location.hash.match(/^#daily=([A-Z2-9]{12})$/i)||[])[1], bits=[];
+    if(daily||Object.keys(out.set).length) bits.push("move="+pack(out));
+    if(priv) bits.push("daily="+priv.toUpperCase());
+    return NEW+(bits.length?"#"+bits.join("&"):"");
+  }
+  /* This picture only exists on the version of the new site that knows how to receive scores */
+  function ready(){
+    return new Promise(function(done){
+      var i=new Image(); setTimeout(function(){ done(false); },8000);
+      i.onload=function(){ done(i.naturalWidth>0); }; i.onerror=function(){ done(false); };
+      i.src=NEW+"img/app/ready.png?"+Date.now();
+    });
+  }
+  async function move(){
+    say.textContent="Taking you to the new site with your scores..."; go.hidden=true;
+    var both=await Promise.all([link(),ready()]); go.href=both[0]; go.onclick=null;
+    if(!both[1]){
+      say.textContent="The new site can't be reached right now. Your scores are safe here, so try again in a moment.";
+      go.textContent="Try again"; go.hidden=false; go.onclick=function(e){ e.preventDefault(); move(); }; return;
+    }
+    /* opened from a home screen icon: explain first, because that icon keeps opening this page */
+    if(navigator.standalone===true||matchMedia("(display-mode:standalone)").matches){
+      say.textContent="Open the new site and your scores come with you. Then add it to your home screen and remove this old icon.";
+      go.textContent="Go to build-a-superhero.com"; go.hidden=false; return;
+    }
+    location.replace(both[0]);
+  }
+  addEventListener("online",function(){ if(go.textContent==="Try again") move(); });
+  addEventListener("pageshow",function(e){ if(e.persisted) move(); }); // came back with the back button
+  move();
+})();
+</script>
+</body>
+</html>
